@@ -27,7 +27,11 @@ class AutomationCommandReceiver : BroadcastReceiver() {
 
     private fun connect(context: Context) {
         val serviceIntent = createServiceIntent(context)
-        serviceIntent.action = ACTION_START
+        serviceIntent.action = if (WmimoVpnService.canStartSilently(context)) {
+            WmimoVpnService.ACTION_START_SILENT
+        } else {
+            ACTION_START
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             context.startForegroundService(serviceIntent)
         } else {

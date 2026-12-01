@@ -14,6 +14,7 @@ import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/app/runtime/return_result.dart';
 import 'package:wmimo/app/utils/app_args.dart';
 import 'package:wmimo/app/utils/app_utils.dart';
+import 'package:wmimo/app/utils/desktop_autostart_manager.dart';
 import 'package:wmimo/app/utils/did.dart';
 import 'package:wmimo/app/utils/error_reporter_utils.dart';
 import 'package:wmimo/app/utils/file_utils.dart';
@@ -46,6 +47,7 @@ class VPNService {
   static bool _cancelRequested = false;
   static bool get isOperating => _isOperating;
   static final bool _systemExtension = true;
+  static String _packageAppName = "";
   static List<String> _abis = [];
   static final List<
     void Function(FlutterVpnServiceState state, Map<String, String> params)
@@ -89,6 +91,7 @@ class VPNService {
 
   static Future<void> init() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    _packageAppName = packageInfo.appName;
     if (Platform.isWindows) {
       _runAsAdmin = await FlutterVpnService.isRunAsAdmin();
       FlutterVpnService.firewallAddApp(
@@ -113,6 +116,11 @@ class VPNService {
       appPath: appPath,
       args: [AppArgs.launchStartup],
     );
+    if (Platform.isMacOS || Platform.isLinux) {
+      await DesktopAutoStartManager.syncIfEnabled(
+        legacyAppName: _packageAppName,
+      );
+    }
 
     FlutterVpnService.onStateChanged((
       FlutterVpnServiceState state,
@@ -355,7 +363,29 @@ class VPNService {
       ProxyManager().setExcludeDevices({vpnName});
     }
 
+    if (Platform.isAndroid) {
+      try {
+        await FlutterVpnService.syncAndroidNativeStartConfig();
+      } catch (e) {
+        Log.w("VPNService.syncAndroidNativeStartConfig err: $e");
+      }
+    }
+
     return reinstall;
+  }
+
+  static Future<void> prepareCurrentProfileConfig() async {
+    if (!Platform.isAndroid) return;
+    try {
+      final profile = ProfileManager.getCurrent();
+      if (profile == null) return;
+      final prepareResult = await ProfileManager.prepare(profile);
+      if (prepareResult == null) {
+        await _prepareConfig(profile);
+      }
+    } catch (e) {
+      Log.w("VPNService.prepareCurrentProfileConfig err: $e");
+    }
   }
 
   static Future<ReturnResultError?> install() async {
@@ -739,46 +769,51 @@ class VPNService {
   }
 
   static Future<ReturnResultError?> setLaunchAtStartup(bool enable) async {
-    if (PlatformUtils.isPC()) {
+    if (Platform.isWindows) {
       try {
         if (enable) {
-          if (Platform.isWindows) {
-            bool admin = isRunAsAdmin();
-            await FlutterVpnService.autoStartCreate(
-              getLaunchAtStartupTaskName(),
-              Platform.resolvedExecutable,
-              processArgs: AppArgs.launchStartup,
-              runElevated: admin,
-            );
-            return null;
-          }
-          await launchAtStartup.enable();
-          return null;
+          bool admin = isRunAsAdmin();
+          await FlutterVpnService.autoStartCreate(
+            getLaunchAtStartupTaskName(),
+            Platform.resolvedExecutable,
+            processArgs: AppArgs.launchStartup,
+            runElevated: admin,
+          );
         } else {
           await FlutterVpnService.autoStartDelete(getLaunchAtStartupTaskName());
           await launchAtStartup.disable();
         }
+        return null;
       } catch (err) {
         return ReturnResultError(err.toString());
       }
+    }
+    if (Platform.isMacOS || Platform.isLinux) {
+      return await DesktopAutoStartManager.setEnabled(
+        enable,
+        legacyAppName: _packageAppName,
+      );
     }
     return null;
   }
 
   static Future<bool> getLaunchAtStartup() async {
-    if (PlatformUtils.isPC()) {
+    if (Platform.isWindows) {
       try {
-        if (Platform.isWindows) {
-          if (await FlutterVpnService.autoStartIsActive(
-            getLaunchAtStartupTaskName(),
-          )) {
-            return true;
-          }
+        if (await FlutterVpnService.autoStartIsActive(
+          getLaunchAtStartupTaskName(),
+        )) {
+          return true;
         }
         return await launchAtStartup.isEnabled();
       } catch (err) {
         return false;
       }
+    }
+    if (Platform.isMacOS || Platform.isLinux) {
+      return await DesktopAutoStartManager.isEnabled(
+        legacyAppName: _packageAppName,
+      );
     }
     return false;
   }

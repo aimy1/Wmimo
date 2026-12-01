@@ -500,6 +500,10 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => 'اجرا در راه‌اندازی';
 	@override String get launchAtStartupRunAsAdmin => 'لطفاً Wmimo را به عنوان مدیر راه اندازی مجدد کنید';
+	@override String get launchAtStartupMacTips => 'یک LaunchAgent کاربری در (~/Library/LaunchAgents) ثبت می‌شود. در macOS 13 و جدیدتر، در صورت عدم اجرای خودکار، Wmimo را در System Settings → General → Login Items مجاز کنید.';
+	@override String get launchAtStartupLinuxTips => 'یک ورودی اجرای خودکار XDG در (~/.config/autostart) ثبت می‌شود. در صورت استفاده از AppImage، فایل را در مسیر ثابتی نگه دارید.';
+	@override String get launchAtStartupOpenSystemSettings => 'مدیریت اجرای خودکار';
+	@override String get launchAtStartupMacTranslocationError => 'Wmimo از مسیر موقت App Translocation در macOS اجرا شده است. لطفاً پیش از فعال‌سازی، Wmimo.app را به پوشه Applications منتقل کنید.';
 	@override String get tunModeRunAsAdmin => 'حالت TUN نیازمند مجوز مدیر سیستم می‌باشد لطفا نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید';
 	@override String get tunSwitchToSystemProxy => 'آیا مایلید برای ادامه اتصال، موقتاً به [حالت پروکسی سیستم] تغییر وضعیت دهید؟';
 	@override String get tunCreateAdapterFailedAdmin => 'ایجاد آداپتور شبکه مجازی TUN ناموفق بود: Access is denied.\nحالت TUN نیازمند دسترسی سرپرست (Administrator) است. لطفاً کلیک راست کرده و 【اجرا به عنوان مدیر (Run as administrator)】 را انتخاب کنید، یا در صفحه اصلی/تنظیمات هسته، حالت TUN را غیرفعال کرده و با پروکسی سیستم متصل شوید.';
@@ -1571,6 +1575,10 @@ extension on TranslationsFa {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => 'اجرا در راه‌اندازی',
 			'meta.launchAtStartupRunAsAdmin' => 'لطفاً Wmimo را به عنوان مدیر راه اندازی مجدد کنید',
+			'meta.launchAtStartupMacTips' => 'یک LaunchAgent کاربری در (~/Library/LaunchAgents) ثبت می‌شود. در macOS 13 و جدیدتر، در صورت عدم اجرای خودکار، Wmimo را در System Settings → General → Login Items مجاز کنید.',
+			'meta.launchAtStartupLinuxTips' => 'یک ورودی اجرای خودکار XDG در (~/.config/autostart) ثبت می‌شود. در صورت استفاده از AppImage، فایل را در مسیر ثابتی نگه دارید.',
+			'meta.launchAtStartupOpenSystemSettings' => 'مدیریت اجرای خودکار',
+			'meta.launchAtStartupMacTranslocationError' => 'Wmimo از مسیر موقت App Translocation در macOS اجرا شده است. لطفاً پیش از فعال‌سازی، Wmimo.app را به پوشه Applications منتقل کنید.',
 			'meta.tunModeRunAsAdmin' => 'حالت TUN نیازمند مجوز مدیر سیستم می‌باشد لطفا نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید',
 			'meta.tunSwitchToSystemProxy' => 'آیا مایلید برای ادامه اتصال، موقتاً به [حالت پروکسی سیستم] تغییر وضعیت دهید؟',
 			'meta.tunCreateAdapterFailedAdmin' => 'ایجاد آداپتور شبکه مجازی TUN ناموفق بود: Access is denied.\nحالت TUN نیازمند دسترسی سرپرست (Administrator) است. لطفاً کلیک راست کرده و 【اجرا به عنوان مدیر (Run as administrator)】 را انتخاب کنید، یا در صفحه اصلی/تنظیمات هسته، حالت TUN را غیرفعال کرده و با پروکسی سیستم متصل شوید.',
@@ -1726,12 +1734,12 @@ extension on TranslationsFa {
 			'meta.daysAgo' => ({required Object p}) => '${p} روز پیش',
 			'meta.hoursAgo' => ({required Object p}) => '${p} ساعت پیش',
 			'meta.lessThanOneHourAgo' => 'کمتر از ۱ ساعت پیش',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => 'در حال استفاده',
 			'meta.remoteSubscription' => 'اشتراک از راه دور',
 			'meta.noTrafficData' => 'آمار مصرف ارائه نشده است',
 			'meta.localProfile' => 'فایل محلی',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => 'مشاهده پیکربندی YAML',
 			'meta.editYamlConfig' => 'ویرایش پیکربندی YAML',
 			'meta.copySubscriptionUrl' => 'کپی پیوند اشتراک',

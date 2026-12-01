@@ -3,6 +3,7 @@
     <string name="app_name">Wmimo</string>
     <string name="tile_connected">Подключено</string>
     <string name="tile_disconnected">Отключено</string>
+    <string name="tile_connecting">Подключение…</string>
     <string name="tile_unavailable">Не настроено</string>
     <string name="notif_connected">Подключено</string>
     <string name="notif_vpn_connected">VPN-прокси подключен</string>

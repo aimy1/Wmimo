@@ -31,6 +31,22 @@ object WmimoWidgetUpdater {
     private const val KEY_OVERRIDE_MODE = "override_mode"
     private const val KEY_OVERRIDE_NODE = "override_node"
     private const val KEY_OVERRIDE_VPN_STOPPED = "override_vpn_stopped"
+    private const val KEY_NATIVE_START_CONFIG = "native_start_config"
+
+    data class NativeStartConfig(
+        val configPath: String,
+        val workDir: String,
+        val logPath: String,
+        val mixedPort: Int,
+        val controlPort: Int,
+        val controlSecret: String,
+        val mode: String,
+        val perAppEnable: Boolean,
+        val perAppWhitelist: Boolean,
+        val perAppPackages: ArrayList<String>,
+        val notificationContent: String,
+        val notificationDisconnect: String
+    )
 
     const val ACTION_WIDGET_REFRESH = "com.wmimo.app.widget.ACTION_REFRESH"
     const val ACTION_WIDGET_TOGGLE_VPN = "com.wmimo.app.widget.ACTION_TOGGLE_VPN"
@@ -71,20 +87,25 @@ object WmimoWidgetUpdater {
         prefs(context).edit().putInt(KEY_CORE_PID, pid).apply()
     }
 
-    fun terminateOrphanedCoreIfNeeded(context: Context) {
-        val sp = prefs(context)
-        val pid = sp.getInt(KEY_CORE_PID, 0)
-        if (pid <= 0) return
+    fun terminateOrphanedCoreIfNeeded(context: Context): Boolean {
+        var signaled = false
         try {
-            val cmdlineFile = File("/proc/$pid/cmdline")
-            if (cmdlineFile.exists()) {
-                val cmdline = cmdlineFile.readText()
-                if (cmdline.contains("wmimo") || cmdline.contains("clash") || cmdline.contains("mihomo")) {
-                    android.os.Process.sendSignal(pid, 15) // SIGTERM
+            val sp = prefs(context)
+            val pid = sp.getInt(KEY_CORE_PID, 0)
+            if (pid <= 0) return false
+            try {
+                val cmdlineFile = File("/proc/$pid/cmdline")
+                if (cmdlineFile.exists()) {
+                    val cmdline = cmdlineFile.readText()
+                    if (cmdline.contains("wmimo") || cmdline.contains("clash") || cmdline.contains("mihomo")) {
+                        android.os.Process.sendSignal(pid, 15) // SIGTERM
+                        signaled = true
+                    }
                 }
-            }
+            } catch (_: Throwable) {}
+            sp.edit().putInt(KEY_CORE_PID, 0).apply()
         } catch (_: Throwable) {}
-        sp.edit().putInt(KEY_CORE_PID, 0).apply()
+        return signaled
     }
 
     fun saveSnapshotAndRefresh(context: Context, snapshotJson: String) {
@@ -93,13 +114,104 @@ object WmimoWidgetUpdater {
     }
 
     fun loadSnapshot(context: Context): JSONObject {
-        val raw = prefs(context).getString(KEY_SNAPSHOT, null)
-        if (!raw.isNullOrEmpty()) {
-            try {
+        try {
+            val raw = prefs(context).getString(KEY_SNAPSHOT, null)
+            if (!raw.isNullOrEmpty()) {
                 return JSONObject(raw)
-            } catch (_: Throwable) {}
-        }
+            }
+        } catch (_: Throwable) {}
         return JSONObject()
+    }
+
+    fun saveNativeStartConfig(context: Context, map: Map<String, Any?>) {
+        val configPath = map["configPath"]?.toString()?.trim() ?: ""
+        if (configPath.isEmpty()) return
+        try {
+            val obj = JSONObject()
+            obj.put("configPath", configPath)
+            obj.put("workDir", map["workDir"]?.toString()?.trim() ?: "")
+            obj.put("logPath", map["logPath"]?.toString()?.trim() ?: "")
+            val mixedPort = (map["mixedPort"] as? Number)?.toInt() ?: 7890
+            val controlPort = (map["controlPort"] as? Number)?.toInt() ?: 9090
+            obj.put("mixedPort", if (mixedPort > 0) mixedPort else 7890)
+            obj.put("controlPort", if (controlPort > 0) controlPort else 9090)
+            obj.put("controlSecret", map["controlSecret"]?.toString() ?: "")
+            obj.put("mode", map["mode"]?.toString() ?: "rule")
+            obj.put("perAppEnable", map["perAppEnable"] as? Boolean ?: false)
+            obj.put("perAppWhitelist", map["perAppWhitelist"] as? Boolean ?: false)
+            val pkgArr = JSONArray()
+            val pkgs = map["perAppPackages"] as? Iterable<*>
+            pkgs?.forEach { item ->
+                val s = item?.toString()?.trim() ?: ""
+                if (s.isNotEmpty()) pkgArr.put(s)
+            }
+            obj.put("perAppPackages", pkgArr)
+            obj.put("notificationContent", map["notificationContent"]?.toString() ?: "")
+            obj.put("notificationDisconnect", map["notificationDisconnect"]?.toString() ?: "")
+            prefs(context).edit().putString(KEY_NATIVE_START_CONFIG, obj.toString()).apply()
+        } catch (_: Throwable) {}
+    }
+
+    fun loadNativeStartConfig(context: Context): NativeStartConfig? {
+        return try {
+            val raw = prefs(context).getString(KEY_NATIVE_START_CONFIG, null)
+            if (raw.isNullOrEmpty()) return null
+            val obj = JSONObject(raw)
+            val configPath = obj.optString("configPath", "").trim()
+            if (configPath.isEmpty()) return null
+            val configFile = File(configPath)
+            if (!configFile.exists() || configFile.length() <= 0L) return null
+
+            val pkgs = ArrayList<String>()
+            val pkgArr = obj.optJSONArray("perAppPackages")
+            if (pkgArr != null) {
+                for (i in 0 until pkgArr.length()) {
+                    val s = pkgArr.optString(i, "").trim()
+                    if (s.isNotEmpty()) pkgs.add(s)
+                }
+            }
+            val mixedPort = obj.optInt("mixedPort", 7890).let { if (it > 0) it else 7890 }
+            val controlPort = obj.optInt("controlPort", 9090).let { if (it > 0) it else 9090 }
+            NativeStartConfig(
+                configPath = configPath,
+                workDir = obj.optString("workDir", "").trim(),
+                logPath = obj.optString("logPath", "").trim(),
+                mixedPort = mixedPort,
+                controlPort = controlPort,
+                controlSecret = obj.optString("controlSecret", ""),
+                mode = obj.optString("mode", "rule").ifEmpty { "rule" },
+                perAppEnable = obj.optBoolean("perAppEnable", false),
+                perAppWhitelist = obj.optBoolean("perAppWhitelist", false),
+                perAppPackages = pkgs,
+                notificationContent = obj.optString("notificationContent", ""),
+                notificationDisconnect = obj.optString("notificationDisconnect", "")
+            )
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    fun clearVpnStoppedOverride(context: Context) {
+        try {
+            prefs(context).edit().remove(KEY_OVERRIDE_VPN_STOPPED).apply()
+            val syncIntent = Intent(ACTION_NATIVE_WIDGET_SYNC).apply {
+                setPackage(context.packageName)
+                putExtra("vpnStarted", true)
+            }
+            context.sendBroadcast(syncIntent)
+        } catch (_: Throwable) {}
+    }
+
+    fun onVpnServiceTransitioning(context: Context, connecting: Boolean) {
+        val snap = loadSnapshot(context)
+        try {
+            snap.put("connected", false)
+            snap.put("transitioning", connecting)
+            snap.put("vpnState", if (connecting) "connecting" else "disconnected")
+            snap.put("updatedAt", System.currentTimeMillis())
+            prefs(context).edit().putString(KEY_SNAPSHOT, snap.toString()).apply()
+        } catch (_: Throwable) {}
+        refreshAllWidgets(context)
     }
 
     fun recordNativeOverride(
@@ -151,6 +263,7 @@ object WmimoWidgetUpdater {
             snap.put("connected", isRunning)
             snap.put("transitioning", false)
             snap.put("vpnState", if (isRunning) "connected" else "disconnected")
+            snap.put("updatedAt", System.currentTimeMillis())
             if (!isRunning) {
                 snap.put("upSpeed", 0)
                 snap.put("downSpeed", 0)
@@ -197,8 +310,54 @@ object WmimoWidgetUpdater {
         return if (fromSnap.isNotEmpty()) fromSnap else context.getString(fallbackRes)
     }
 
-    private fun isEffectiveConnected(snap: JSONObject): Boolean {
-        return WmimoVpnService.isServiceRunning || snap.optBoolean("connected", false)
+    private fun isEffectiveConnected(): Boolean = WmimoVpnService.isServiceRunning
+
+    private fun isEffectiveTransitioning(snap: JSONObject): Boolean {
+        if (WmimoVpnService.isServiceRunning) return false
+        if (WmimoVpnService.isStarting) return true
+        if (!snap.optBoolean("transitioning", false)) return false
+        val updatedAt = snap.optLong("updatedAt", 0L)
+        val ageMs = System.currentTimeMillis() - updatedAt
+        return ageMs in 0L..30_000L
+    }
+
+    private fun resolveControlEndpoint(context: Context, snap: JSONObject): Pair<Int, String> {
+        val snapPort = snap.optInt("controlPort", 0)
+        val snapSecret = snap.optString("controlSecret", "")
+        if (snapPort > 0) {
+            if (snapSecret.isNotEmpty()) {
+                return Pair(snapPort, snapSecret)
+            }
+            val nativeCfg = loadNativeStartConfig(context)
+            return Pair(snapPort, nativeCfg?.controlSecret ?: "")
+        }
+        val nativeCfg = loadNativeStartConfig(context)
+        val port = nativeCfg?.controlPort?.takeIf { it > 0 } ?: 9090
+        val secret = if (snapSecret.isNotEmpty()) snapSecret else (nativeCfg?.controlSecret ?: "")
+        return Pair(port, secret)
+    }
+
+    private fun applyToggleButtonStyle(
+        context: Context,
+        views: RemoteViews,
+        viewId: Int,
+        connected: Boolean,
+        transitioning: Boolean
+    ) {
+        when {
+            connected -> {
+                views.setInt(viewId, "setBackgroundResource", R.drawable.widget_toggle_on_bg)
+                views.setInt(viewId, "setColorFilter", 0xFFFFFFFF.toInt())
+            }
+            transitioning -> {
+                views.setInt(viewId, "setBackgroundResource", R.drawable.widget_pill_active_bg)
+                views.setInt(viewId, "setColorFilter", ContextCompat.getColor(context, R.color.widget_accent))
+            }
+            else -> {
+                views.setInt(viewId, "setBackgroundResource", R.drawable.widget_toggle_off_bg)
+                views.setInt(viewId, "setColorFilter", ContextCompat.getColor(context, R.color.widget_text_primary))
+            }
+        }
     }
 
     private fun statusColor(context: Context, connected: Boolean, transitioning: Boolean): Int {
@@ -228,11 +387,11 @@ object WmimoWidgetUpdater {
 
     fun buildStatusRemoteViews(context: Context, snap: JSONObject): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_status)
-        val connected = isEffectiveConnected(snap)
-        val transitioning = snap.optBoolean("transitioning", false)
+        val connected = isEffectiveConnected()
+        val transitioning = isEffectiveTransitioning(snap)
 
         val stateText = when {
-            transitioning -> label(context, snap, "connecting", R.string.tile_connected)
+            transitioning -> label(context, snap, "connecting", R.string.tile_connecting)
             connected -> label(context, snap, "connected", R.string.tile_connected)
             else -> label(context, snap, "disconnected", R.string.tile_disconnected)
         }
@@ -246,16 +405,7 @@ object WmimoWidgetUpdater {
         val mode = snap.optString("mode", "rule")
         views.setTextViewText(R.id.widget_status_mode_btn, modeDisplayText(context, snap, mode))
 
-        views.setInt(
-            R.id.widget_status_toggle_btn,
-            "setBackgroundResource",
-            if (connected) R.drawable.widget_toggle_on_bg else R.drawable.widget_toggle_off_bg
-        )
-        views.setInt(
-            R.id.widget_status_toggle_btn,
-            "setColorFilter",
-            if (connected) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.widget_text_primary)
-        )
+        applyToggleButtonStyle(context, views, R.id.widget_status_toggle_btn, connected, transitioning)
 
         val nodeName = snap.optString("currentNodeDisplay", "").ifEmpty {
             snap.optString("currentNode", "").ifEmpty {
@@ -282,20 +432,21 @@ object WmimoWidgetUpdater {
         views.setTextViewText(R.id.widget_status_up_speed, "↑ $upSpeed")
         views.setTextViewText(R.id.widget_status_down_speed, "↓ $downSpeed")
 
-        // PendingIntents
-        views.setOnClickPendingIntent(
-            R.id.widget_status_root,
-            buildOpenAppPendingIntent(context, "home", 100)
-        )
+        // PendingIntents — perform actions directly on the widget without opening the app UI
         views.setOnClickPendingIntent(
             R.id.widget_status_node_card,
-            buildOpenAppPendingIntent(context, "proxies", 101)
+            buildBroadcastPendingIntent(
+                context,
+                WmimoStatusWidgetProvider::class.java,
+                ACTION_WIDGET_REFRESH,
+                101
+            )
         )
         views.setOnClickPendingIntent(
             R.id.widget_status_mode_btn,
             buildBroadcastPendingIntent(
                 context,
-                 WmimoStatusWidgetProvider::class.java,
+                WmimoStatusWidgetProvider::class.java,
                 ACTION_WIDGET_CYCLE_MODE,
                 102
             )
@@ -311,7 +462,7 @@ object WmimoWidgetUpdater {
         )
         views.setOnClickPendingIntent(
             R.id.widget_status_toggle_btn,
-            if (connected) {
+            if (connected || transitioning || WmimoVpnService.canStartSilently(context)) {
                 buildBroadcastPendingIntent(
                     context,
                     WmimoStatusWidgetProvider::class.java,
@@ -328,8 +479,8 @@ object WmimoWidgetUpdater {
 
     fun buildTrafficRemoteViews(context: Context, snap: JSONObject): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_traffic)
-        val connected = isEffectiveConnected(snap)
-        val transitioning = snap.optBoolean("transitioning", false)
+        val connected = isEffectiveConnected()
+        val transitioning = isEffectiveTransitioning(snap)
 
         views.setInt(
             R.id.widget_traffic_dot,
@@ -389,7 +540,12 @@ object WmimoWidgetUpdater {
 
         views.setOnClickPendingIntent(
             R.id.widget_traffic_root,
-            buildOpenAppPendingIntent(context, "connections", 200)
+            buildBroadcastPendingIntent(
+                context,
+                WmimoTrafficWidgetProvider::class.java,
+                ACTION_WIDGET_REFRESH,
+                200
+            )
         )
         views.setOnClickPendingIntent(
             R.id.widget_traffic_refresh_btn,
@@ -405,8 +561,8 @@ object WmimoWidgetUpdater {
 
     fun buildQuickSwitchRemoteViews(context: Context, snap: JSONObject): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_quick_switch)
-        val connected = isEffectiveConnected(snap)
-        val transitioning = snap.optBoolean("transitioning", false)
+        val connected = isEffectiveConnected()
+        val transitioning = isEffectiveTransitioning(snap)
 
         views.setInt(
             R.id.widget_qs_dot,
@@ -453,19 +609,10 @@ object WmimoWidgetUpdater {
         }
 
         // Power Toggle
-        views.setInt(
-            R.id.widget_qs_toggle_btn,
-            "setBackgroundResource",
-            if (connected) R.drawable.widget_toggle_on_bg else R.drawable.widget_toggle_off_bg
-        )
-        views.setInt(
-            R.id.widget_qs_toggle_btn,
-            "setColorFilter",
-            if (connected) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.widget_text_primary)
-        )
+        applyToggleButtonStyle(context, views, R.id.widget_qs_toggle_btn, connected, transitioning)
         views.setOnClickPendingIntent(
             R.id.widget_qs_toggle_btn,
-            if (connected) {
+            if (connected || transitioning || WmimoVpnService.canStartSilently(context)) {
                 buildBroadcastPendingIntent(
                     context,
                     WmimoQuickSwitchWidgetProvider::class.java,
@@ -478,12 +625,13 @@ object WmimoWidgetUpdater {
         )
 
         views.setOnClickPendingIntent(
-            R.id.widget_qs_root,
-            buildOpenAppPendingIntent(context, "proxies", 300)
-        )
-        views.setOnClickPendingIntent(
             R.id.widget_qs_profile_btn,
-            buildOpenAppPendingIntent(context, "profiles", 303)
+            buildBroadcastPendingIntent(
+                context,
+                WmimoQuickSwitchWidgetProvider::class.java,
+                ACTION_WIDGET_REFRESH,
+                303
+            )
         )
         views.setOnClickPendingIntent(
             R.id.widget_qs_refresh_btn,
@@ -549,7 +697,12 @@ object WmimoWidgetUpdater {
                 views.setInt(boxId, "setBackgroundResource", R.drawable.widget_node_item_bg)
                 views.setOnClickPendingIntent(
                     boxId,
-                    buildOpenAppPendingIntent(context, "proxies", 330 + i)
+                    buildBroadcastPendingIntent(
+                        context,
+                        WmimoQuickSwitchWidgetProvider::class.java,
+                        ACTION_WIDGET_REFRESH,
+                        330 + i
+                    )
                 )
             }
         }
@@ -557,33 +710,19 @@ object WmimoWidgetUpdater {
         return views
     }
 
-    private fun buildOpenAppPendingIntent(
-        context: Context,
-        tab: String,
-        requestCode: Int
-    ): PendingIntent {
+    private fun buildConnectMainActivityIntent(context: Context): Intent {
         val token = getOrCreateToken(context)
-        val uri = Uri.parse("wmimo://widget?action=open&tab=$tab&token=$token")
-        val intent = Intent(Intent.ACTION_VIEW, uri, context, MainActivity::class.java).apply {
+        val uri = Uri.parse("wmimo://widget?action=connect&background=true&token=$token")
+        return Intent(Intent.ACTION_VIEW, uri, context, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
-        return PendingIntent.getActivity(
-            context,
-            requestCode,
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
     }
 
     private fun buildConnectAppPendingIntent(
         context: Context,
         requestCode: Int
     ): PendingIntent {
-        val token = getOrCreateToken(context)
-        val uri = Uri.parse("wmimo://widget?action=connect&background=true&token=$token")
-        val intent = Intent(Intent.ACTION_VIEW, uri, context, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        }
+        val intent = buildConnectMainActivityIntent(context)
         return PendingIntent.getActivity(
             context,
             requestCode,
@@ -631,20 +770,36 @@ object WmimoWidgetUpdater {
             return
         }
 
+        if (action == ACTION_WIDGET_TOGGLE_VPN) {
+            try {
+                if (WmimoVpnService.isServiceRunning || WmimoVpnService.isStarting) {
+                    val stopIntent = Intent(appContext, WmimoVpnService::class.java).apply {
+                        this.action = WmimoVpnService.ACTION_STOP
+                    }
+                    appContext.startService(stopIntent)
+                    recordNativeOverride(appContext, vpnStopped = true)
+                    onVpnServiceStateChanged(appContext, false)
+                } else if (WmimoVpnService.canStartSilently(appContext)) {
+                    onVpnServiceTransitioning(appContext, true)
+                    WmimoVpnService.startSilent(appContext)
+                } else {
+                    try {
+                        appContext.startActivity(buildConnectMainActivityIntent(appContext))
+                    } catch (_: Throwable) {}
+                    refreshAllWidgets(appContext)
+                }
+            } catch (_: Throwable) {
+            } finally {
+                try {
+                    pendingResult?.finish()
+                } catch (_: Throwable) {}
+            }
+            return
+        }
+
         ioExecutor.execute {
             try {
                 when (action) {
-                    ACTION_WIDGET_TOGGLE_VPN -> {
-                        if (WmimoVpnService.isServiceRunning) {
-                            val stopIntent = Intent(appContext, WmimoVpnService::class.java).apply {
-                                this.action = WmimoVpnService.ACTION_STOP
-                            }
-                            appContext.startService(stopIntent)
-                            recordNativeOverride(appContext, vpnStopped = true)
-                            onVpnServiceStateChanged(appContext, false)
-                        }
-                    }
-
                     ACTION_WIDGET_CYCLE_MODE -> {
                         val snap = loadSnapshot(appContext)
                         val cur = snap.optString("mode", "rule").lowercase(Locale.US)
@@ -686,9 +841,8 @@ object WmimoWidgetUpdater {
     }
 
     private fun applyModeFromWidget(context: Context, snap: JSONObject, mode: String) {
-        val port = snap.optInt("controlPort", 9090).let { if (it <= 0) 9090 else it }
-        val secret = snap.optString("controlSecret", "")
-        if (isEffectiveConnected(snap)) {
+        val (port, secret) = resolveControlEndpoint(context, snap)
+        if (isEffectiveConnected()) {
             httpRequest(
                 url = "http://127.0.0.1:$port/configs",
                 method = "PATCH",
@@ -697,6 +851,7 @@ object WmimoWidgetUpdater {
             )
         }
         snap.put("mode", mode)
+        snap.put("updatedAt", System.currentTimeMillis())
         prefs(context).edit().putString(KEY_SNAPSHOT, snap.toString()).apply()
         recordNativeOverride(context, mode = mode)
         refreshAllWidgets(context)
@@ -708,9 +863,8 @@ object WmimoWidgetUpdater {
         groupName: String,
         nodeName: String
     ) {
-        val port = snap.optInt("controlPort", 9090).let { if (it <= 0) 9090 else it }
-        val secret = snap.optString("controlSecret", "")
-        if (isEffectiveConnected(snap)) {
+        val (port, secret) = resolveControlEndpoint(context, snap)
+        if (isEffectiveConnected()) {
             val encodedGroup = URLEncoder.encode(groupName, "UTF-8").replace("+", "%20")
             val body = JSONObject().put("name", nodeName).toString()
             httpRequest(
@@ -746,18 +900,18 @@ object WmimoWidgetUpdater {
             }
         }
         snap.put("currentNodeDisplay", resolvedDisplay)
+        snap.put("updatedAt", System.currentTimeMillis())
         prefs(context).edit().putString(KEY_SNAPSHOT, snap.toString()).apply()
         recordNativeOverride(context, node = nodeName)
         refreshAllWidgets(context)
     }
 
     private fun refreshLiveCoreMetrics(context: Context, snap: JSONObject) {
-        if (!isEffectiveConnected(snap)) {
+        if (!isEffectiveConnected()) {
             onVpnServiceStateChanged(context, false)
             return
         }
-        val port = snap.optInt("controlPort", 9090).let { if (it <= 0) 9090 else it }
-        val secret = snap.optString("controlSecret", "")
+        val (port, secret) = resolveControlEndpoint(context, snap)
 
         // 1. Fetch /connections for session uploadTotal & downloadTotal
         val connStr = httpRequest("http://127.0.0.1:$port/connections", "GET", secret)
@@ -788,22 +942,81 @@ object WmimoWidgetUpdater {
             } catch (_: Throwable) {}
         }
 
+        // 3. Fetch /configs for live outbound routing mode
+        val configsStr = httpRequest("http://127.0.0.1:$port/configs", "GET", secret)
+        if (!configsStr.isNullOrEmpty()) {
+            try {
+                val cfgJson = JSONObject(configsStr)
+                val liveMode = cfgJson.optString("mode", "").lowercase(Locale.US)
+                if (liveMode == "rule" || liveMode == "global" || liveMode == "direct") {
+                    snap.put("mode", liveMode)
+                }
+            } catch (_: Throwable) {}
+        }
+
+        // 4. Fetch /proxies/{groupName} for live selected node and delay
+        val groupName = snap.optString("groupName", "节点选择").ifEmpty { "节点选择" }
+        try {
+            val encodedGroup = URLEncoder.encode(groupName, "UTF-8").replace("+", "%20")
+            val proxyStr = httpRequest("http://127.0.0.1:$port/proxies/$encodedGroup", "GET", secret)
+            if (!proxyStr.isNullOrEmpty()) {
+                val proxyJson = JSONObject(proxyStr)
+                val liveNow = proxyJson.optString("now", "").trim()
+                if (liveNow.isNotEmpty()) {
+                    snap.put("currentNode", liveNow)
+                    var resolvedDisplay = liveNow
+                    var resolvedDelay = 0
+                    val nodes = snap.optJSONArray("nodes")
+                    if (nodes != null) {
+                        for (i in 0 until nodes.length()) {
+                            val item = nodes.optJSONObject(i) ?: continue
+                            val isTarget = item.optString("name") == liveNow
+                            item.put("selected", isTarget)
+                            if (isTarget) {
+                                val disp = item.optString("displayName", "")
+                                if (disp.isNotEmpty()) resolvedDisplay = disp
+                                val d = item.optInt("delay", 0)
+                                if (d > 0) resolvedDelay = d
+                            }
+                        }
+                    }
+                    if (resolvedDelay <= 0) {
+                        val history = proxyJson.optJSONArray("history")
+                        if (history != null && history.length() > 0) {
+                            val lastDelay = history.optJSONObject(history.length() - 1)?.optInt("delay", 0) ?: 0
+                            if (lastDelay > 0) resolvedDelay = lastDelay
+                        }
+                    }
+                    snap.put("currentNodeDisplay", resolvedDisplay)
+                    if (resolvedDelay > 0) {
+                        snap.put("currentDelay", resolvedDelay)
+                    }
+                }
+            }
+        } catch (_: Throwable) {}
+
+        snap.put("connected", true)
+        snap.put("transitioning", false)
+        snap.put("vpnState", "connected")
+        snap.put("updatedAt", System.currentTimeMillis())
         prefs(context).edit().putString(KEY_SNAPSHOT, snap.toString()).apply()
         refreshAllWidgets(context)
     }
 
-    private fun httpRequest(
+    internal fun httpRequest(
         url: String,
         method: String,
         secret: String,
-        body: String? = null
+        body: String? = null,
+        connectTimeoutMs: Int = 1200,
+        readTimeoutMs: Int = 1500
     ): String? {
         var conn: HttpURLConnection? = null
         return try {
             conn = (URL(url).openConnection() as HttpURLConnection).apply {
                 requestMethod = method
-                connectTimeout = 1200
-                readTimeout = 1500
+                connectTimeout = connectTimeoutMs
+                readTimeout = readTimeoutMs
                 if (secret.isNotEmpty()) {
                     setRequestProperty("Authorization", "Bearer $secret")
                 }

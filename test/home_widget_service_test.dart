@@ -1,11 +1,15 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:libclash_vpn_service/state.dart';
+import 'package:libclash_vpn_service/vpn_service.dart';
 import 'package:wmimo/app/clash/clash_config.dart';
+import 'package:wmimo/app/modules/core_watchdog.dart';
 import 'package:wmimo/app/utils/app_scheme_actions.dart';
 import 'package:wmimo/app/utils/app_utils.dart';
 import 'package:wmimo/app/utils/home_widget_service.dart';
+import 'package:wmimo/app/utils/vpn_action_handler.dart';
 import 'package:wmimo/i18n/strings.g.dart';
 
 void main() {
@@ -174,6 +178,116 @@ void main() {
       expect(openCmd!.action, 'open');
       expect(openCmd.tab, 'connections');
     });
+
+    test('Deduplicates rapid identical widget URIs within window', () async {
+      final prevConnect = VpnActionHandler.vpnConnect;
+      final prevDisconnect = VpnActionHandler.vpnDisconnect;
+      addTearDown(() {
+        VpnActionHandler.vpnConnect = prevConnect;
+        VpnActionHandler.vpnDisconnect = prevDisconnect;
+        HomeWidgetService.resetForTesting();
+      });
+
+      HomeWidgetService.resetForTesting();
+      HomeWidgetService.debugActionToken = validToken;
+
+      int connectCalls = 0;
+      int disconnectCalls = 0;
+      VpnActionHandler.vpnConnect = (from, background) => connectCalls++;
+      VpnActionHandler.vpnDisconnect = (from, background) => disconnectCalls++;
+
+      final connectUri = Uri.parse(
+        'wmimo://widget?action=connect&background=true&token=$validToken',
+      );
+      expect(await HomeWidgetService.handleWidgetUri(connectUri), isTrue);
+      expect(await HomeWidgetService.handleWidgetUri(connectUri), isTrue);
+      expect(connectCalls, 1);
+
+      final disconnectUri = Uri.parse(
+        'wmimo://widget?action=disconnect&background=true&token=$validToken',
+      );
+      expect(await HomeWidgetService.handleWidgetUri(disconnectUri), isTrue);
+      expect(disconnectCalls, 1);
+
+      final forgedUri = Uri.parse(
+        'wmimo://widget?action=connect&background=true&token=bad',
+      );
+      expect(await HomeWidgetService.handleWidgetUri(forgedUri), isFalse);
+      expect(connectCalls, 1);
+    });
+
+    test('Queues open tab navigation until HomeScreen registers callback', () async {
+      addTearDown(() {
+        HomeWidgetService.resetForTesting();
+      });
+
+      HomeWidgetService.resetForTesting();
+      HomeWidgetService.debugActionToken = validToken;
+
+      final openUri = Uri.parse(
+        'wmimo://widget?action=open&tab=connections&token=$validToken',
+      );
+      expect(await HomeWidgetService.handleWidgetUri(openUri), isTrue);
+
+      int? navigatedTab;
+      HomeWidgetService.onNavigateToTab = (index) {
+        navigatedTab = index;
+      };
+      expect(navigatedTab, 3);
+
+      final proxiesUri = Uri.parse(
+        'wmimo://widget?action=open&tab=proxies&token=$validToken',
+      );
+      expect(await HomeWidgetService.handleWidgetUri(proxiesUri), isTrue);
+      expect(navigatedTab, 1);
+    });
+
+    test('Native vpnStopped clears CoreWatchdog intent even when already disconnected', () async {
+      addTearDown(() {
+        CoreWatchdog.setUserConnected(false);
+        FlutterVpnService.debugResetStateForTest();
+      });
+
+      FlutterVpnService.debugResetStateForTest(FlutterVpnServiceState.disconnected);
+      CoreWatchdog.setUserConnected(true);
+      expect(CoreWatchdog.getUserWantsConnected(), isTrue);
+
+      await HomeWidgetService.applyNativeStateDelta({'vpnStopped': true});
+      expect(CoreWatchdog.getUserWantsConnected(), isFalse);
+    });
+
+    test('FlutterVpnService.currentState queries and syncs native VPN status', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('com.wmimo.app/native_helper');
+      String mockedStatus = 'connected';
+
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'getVpnStatus') {
+          return mockedStatus;
+        }
+        return null;
+      });
+      addTearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null);
+        FlutterVpnService.debugResetStateForTest();
+      });
+
+      FlutterVpnService.debugResetStateForTest(FlutterVpnServiceState.disconnected);
+      FlutterVpnService.debugForceNativeStatusQuery = true;
+
+      expect(
+        await FlutterVpnService.currentState,
+        FlutterVpnServiceState.connected,
+      );
+
+      mockedStatus = 'disconnected';
+      expect(
+        await FlutterVpnService.currentState,
+        FlutterVpnServiceState.disconnected,
+      );
+    });
   });
 
   group('Platform Native Widget Files Verification Tests', () {
@@ -191,14 +305,27 @@ void main() {
       expect(File('android/app/src/main/res/xml/widget_traffic_info.xml').existsSync(), isTrue);
       expect(File('android/app/src/main/res/xml/widget_quick_switch_info.xml').existsSync(), isTrue);
 
-      expect(
-        File('android/app/src/main/kotlin/com/wmimo/app/WmimoWidgetUpdater.kt').existsSync(),
-        isTrue,
-      );
+      final widgetUpdaterKt =
+          File('android/app/src/main/kotlin/com/wmimo/app/WmimoWidgetUpdater.kt').readAsStringSync();
+      expect(widgetUpdaterKt, isNot(contains('buildOpenAppPendingIntent')));
+      expect(widgetUpdaterKt, contains('isEffectiveConnected(): Boolean = WmimoVpnService.isServiceRunning'));
+      expect(widgetUpdaterKt, contains('/configs'));
+      expect(widgetUpdaterKt, contains('/proxies/'));
       expect(
         File('android/app/src/main/kotlin/com/wmimo/app/WmimoWidgetProviders.kt').existsSync(),
         isTrue,
       );
+      for (final layoutPath in [
+        'android/app/src/main/res/layout/widget_status.xml',
+        'android/app/src/main/res/layout/widget_traffic.xml',
+        'android/app/src/main/res/layout/widget_quick_switch.xml',
+      ]) {
+        expect(
+          File(layoutPath).readAsStringSync(),
+          contains('android:clickable="true"'),
+          reason: '$layoutPath should mark interactive views clickable',
+        );
+      }
     });
 
     test('iOS WidgetKit bundle registers Status, Traffic, QuickSwitch, and Control widgets', () {
@@ -212,12 +339,21 @@ void main() {
       expect(widgetSwift, contains('com.wmimo.app.wmimoWidget'));
       expect(widgetSwift, contains('com.wmimo.app.wmimoWidget.traffic'));
       expect(widgetSwift, contains('com.wmimo.app.wmimoWidget.quickSwitch'));
+      expect(widgetSwift, isNot(contains('.widgetURL(')));
+      expect(widgetSwift, contains('.contentMarginsDisabled()'));
+      expect(widgetSwift, contains('snap.connected = liveConnected'));
+      expect(
+        widgetSwift,
+        isNot(contains('if status == .connected || status == .connecting || status == .reasserting')),
+      );
 
       final intentsSwift = File('ios/wmimoWidget/AppIntent.swift').readAsStringSync();
       expect(intentsSwift, contains('ToggleVpnWidgetIntent'));
       expect(intentsSwift, contains('RefreshWmimoWidgetIntent'));
       expect(intentsSwift, contains('SetOutboundModeIntent'));
       expect(intentsSwift, contains('SwitchProxyNodeIntent'));
+      expect(intentsSwift, contains('static var openAppWhenRun: Bool { false }'));
+      expect(intentsSwift, contains('fetchSingleTrafficSample'));
 
       final controlSwift = File('ios/wmimoWidget/wmimoWidgetControl.swift').readAsStringSync();
       expect(controlSwift, contains(AppUtils.getControlKind()));
@@ -226,6 +362,66 @@ void main() {
           File('android/app/src/main/kotlin/com/wmimo/app/TileService.kt').readAsStringSync();
       expect(tileServiceKt, contains('requestTileUpdate'));
       expect(tileServiceKt, contains('currentNodeDisplay'));
+      expect(tileServiceKt, contains('isLocked'));
+      expect(tileServiceKt, contains('unlockAndRun'));
+      expect(tileServiceKt, contains('canStartSilently'));
+      expect(tileServiceKt, contains('startSilent'));
+      expect(tileServiceKt, contains('tile_connecting'));
+
+      final vpnServiceKt =
+          File('android/app/src/main/kotlin/com/wmimo/app/WmimoVpnService.kt').readAsStringSync();
+      expect(vpnServiceKt, contains('ACTION_START_SILENT'));
+      expect(vpnServiceKt, contains('ACTION_STARTING'));
+      expect(vpnServiceKt, contains('startSilentVpn'));
+      expect(vpnServiceKt, contains('resolveCoreExecutable'));
+      expect(vpnServiceKt, contains('fromFlutter'));
+      expect(vpnServiceKt, contains('startForegroundCompat'));
+
+      final mainActivityKt =
+          File('android/app/src/main/kotlin/com/wmimo/app/MainActivity.kt').readAsStringSync();
+      expect(mainActivityKt, contains('getVpnStatus'));
+      expect(mainActivityKt, contains('saveNativeStartConfig'));
+      expect(mainActivityKt, contains('isFinishing && !isChangingConfigurations'));
+      expect(mainActivityKt, contains('WmimoWidgetUpdater.refreshAllWidgets(this)'));
+      expect(
+        RegExp(r'"saveNativeStartConfig"[\s\S]*?WmimoWidgetUpdater\.refreshAllWidgets\(this\)')
+            .hasMatch(mainActivityKt),
+        isTrue,
+      );
+      expect(
+        RegExp(r'VPN_REQUEST_CODE[\s\S]*?WmimoWidgetUpdater\.refreshAllWidgets\(this\)')
+            .hasMatch(mainActivityKt),
+        isTrue,
+      );
+
+      final androidLocaleDirs = [
+        'values',
+        'values-zh-rCN',
+        'values-zh-rTW',
+        'values-ja',
+        'values-ko',
+        'values-ru',
+        'values-es',
+        'values-ar',
+        'values-fa',
+      ];
+      for (final dir in androidLocaleDirs) {
+        final content = File('android/app/src/main/res/$dir/strings.xml').readAsStringSync();
+        expect(content, contains('tile_connecting'), reason: '$dir missing tile_connecting');
+      }
+
+      expect(controlSwift, contains('requiresAuthentication'));
+      expect(controlSwift, contains('reloadControls'));
+      expect(intentsSwift, contains('requiresAuthentication'));
+      expect(intentsSwift, contains('reloadControls'));
+
+      final handlerSwift = File('ios/wmimoWidget/VpnServiceHandler.swift').readAsStringSync();
+      expect(handlerSwift, contains('providerConfig["mixedPort"]'));
+      expect(handlerSwift, contains(r'"mixedPort": "\(mixedPort)" as NSString'));
+
+      final appDelegateSwift = File('ios/Runner/AppDelegate.swift').readAsStringSync();
+      expect(appDelegateSwift, contains('reloadAllControls'));
+      expect(appDelegateSwift, isNot(contains('if let existing = self.vpnManager')));
     });
   });
 }

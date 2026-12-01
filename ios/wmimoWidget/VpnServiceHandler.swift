@@ -78,9 +78,16 @@ public final class VpnServiceHandler: @unchecked Sendable {
             let proto = (manager.protocolConfiguration as? NETunnelProviderProtocol) ?? NETunnelProviderProtocol()
             proto.providerBundleIdentifier = self.bundleIdentifier
             proto.serverAddress = self.uiServerAddress
-            proto.providerConfiguration = [
-                "sharedConfigPath": self.configFilePath
-            ]
+
+            var providerConfig = proto.providerConfiguration ?? [:]
+            let mixedPort = (providerConfig["mixedPort"] as? Int)
+                ?? (providerConfig["mixedPort"] as? NSNumber)?.intValue
+                ?? 7890
+            providerConfig["mixedPort"] = mixedPort
+            if !self.configFilePath.isEmpty {
+                providerConfig["sharedConfigPath"] = self.configFilePath
+            }
+            proto.providerConfiguration = providerConfig
             manager.protocolConfiguration = proto
             manager.localizedDescription = self.uiLocalizedDescription
 
@@ -95,12 +102,50 @@ public final class VpnServiceHandler: @unchecked Sendable {
                         return
                     }
                     do {
-                        var startOptions: [String: NSObject] = [:]
+                        var startOptions: [String: NSObject] = [
+                            "mixedPort": "\(mixedPort)" as NSString
+                        ]
                         if !self.configFilePath.isEmpty {
                             startOptions["sharedConfigPath"] = self.configFilePath as NSString
                         }
-                        try manager.connection.startVPNTunnel(options: startOptions.isEmpty ? nil : startOptions)
-                        completion(nil)
+                        try manager.connection.startVPNTunnel(options: startOptions)
+                        let maxWaitSeconds = min(max(timeoutInSeconds, 3), 12)
+                        DispatchQueue.global(qos: .userInitiated).async {
+                            let deadline = Date().addingTimeInterval(TimeInterval(maxWaitSeconds))
+                            var sawConnecting = false
+                            while Date() < deadline {
+                                let status = manager.connection.status
+                                if status == .connected {
+                                    completion(nil)
+                                    return
+                                }
+                                if status == .connecting || status == .reasserting {
+                                    sawConnecting = true
+                                } else if sawConnecting && (status == .disconnected || status == .invalid) {
+                                    completion(
+                                        NSError(
+                                            domain: "VpnServiceHandler",
+                                            code: -2,
+                                            userInfo: [NSLocalizedDescriptionKey: "VPN tunnel disconnected during startup"]
+                                        )
+                                    )
+                                    return
+                                }
+                                Thread.sleep(forTimeInterval: 0.2)
+                            }
+                            let finalStatus = manager.connection.status
+                            if finalStatus == .connected || finalStatus == .connecting || finalStatus == .reasserting {
+                                completion(nil)
+                            } else {
+                                completion(
+                                    NSError(
+                                        domain: "VpnServiceHandler",
+                                        code: -3,
+                                        userInfo: [NSLocalizedDescriptionKey: "VPN tunnel failed to start"]
+                                    )
+                                )
+                            }
+                        }
                     } catch {
                         completion(error)
                     }

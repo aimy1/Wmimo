@@ -500,6 +500,10 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => 'Ejecutar al Inicio';
 	@override String get launchAtStartupRunAsAdmin => 'Por favor, reinicie Wmimo como administrador';
+	@override String get launchAtStartupMacTips => 'Registra un LaunchAgent de usuario (~/Library/LaunchAgents). En macOS 13+, si no inicia automáticamente, permite Wmimo en Ajustes del Sistema → General → Ítems de inicio.';
+	@override String get launchAtStartupLinuxTips => 'Crea una entrada de inicio automático XDG (~/.config/autostart). Si usas AppImage, mantén el archivo en una ubicación fija.';
+	@override String get launchAtStartupOpenSystemSettings => 'Gestionar inicio automático';
+	@override String get launchAtStartupMacTranslocationError => 'Wmimo se está ejecutando desde una ruta temporal de App Translocation de macOS. Mueve Wmimo.app a la carpeta Aplicaciones antes de activar el inicio automático.';
 	@override String get tunModeRunAsAdmin => 'El modo TUN requiere permisos de administrador del sistema, por favor reinicie la aplicación como administrador';
 	@override String get tunSwitchToSystemProxy => '¿Desea cambiar temporalmente al [Modo de proxy del sistema] para continuar conectando?';
 	@override String get tunCreateAdapterFailedAdmin => 'Error al crear el adaptador de red virtual TUN: Access is denied.\nEl modo TUN requiere privilegios de administrador. Haga clic derecho y seleccione 【Ejecutar como administrador】, o desactive el modo TUN en la pantalla principal/ajustes del núcleo y conéctese mediante proxy del sistema.';
@@ -1571,6 +1575,10 @@ extension on TranslationsEs {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => 'Ejecutar al Inicio',
 			'meta.launchAtStartupRunAsAdmin' => 'Por favor, reinicie Wmimo como administrador',
+			'meta.launchAtStartupMacTips' => 'Registra un LaunchAgent de usuario (~/Library/LaunchAgents). En macOS 13+, si no inicia automáticamente, permite Wmimo en Ajustes del Sistema → General → Ítems de inicio.',
+			'meta.launchAtStartupLinuxTips' => 'Crea una entrada de inicio automático XDG (~/.config/autostart). Si usas AppImage, mantén el archivo en una ubicación fija.',
+			'meta.launchAtStartupOpenSystemSettings' => 'Gestionar inicio automático',
+			'meta.launchAtStartupMacTranslocationError' => 'Wmimo se está ejecutando desde una ruta temporal de App Translocation de macOS. Mueve Wmimo.app a la carpeta Aplicaciones antes de activar el inicio automático.',
 			'meta.tunModeRunAsAdmin' => 'El modo TUN requiere permisos de administrador del sistema, por favor reinicie la aplicación como administrador',
 			'meta.tunSwitchToSystemProxy' => '¿Desea cambiar temporalmente al [Modo de proxy del sistema] para continuar conectando?',
 			'meta.tunCreateAdapterFailedAdmin' => 'Error al crear el adaptador de red virtual TUN: Access is denied.\nEl modo TUN requiere privilegios de administrador. Haga clic derecho y seleccione 【Ejecutar como administrador】, o desactive el modo TUN en la pantalla principal/ajustes del núcleo y conéctese mediante proxy del sistema.',
@@ -1726,12 +1734,12 @@ extension on TranslationsEs {
 			'meta.daysAgo' => ({required Object p}) => 'hace ${p} días',
 			'meta.hoursAgo' => ({required Object p}) => 'hace ${p} horas',
 			'meta.lessThanOneHourAgo' => '< 1 hora',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => 'En uso',
 			'meta.remoteSubscription' => 'Suscripción remota',
 			'meta.noTrafficData' => 'Sin estadísticas de uso',
 			'meta.localProfile' => 'Archivo local',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => 'Ver configuración YAML',
 			'meta.editYamlConfig' => 'Editar configuración YAML',
 			'meta.copySubscriptionUrl' => 'Copiar URL de suscripción',

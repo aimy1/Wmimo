@@ -3,6 +3,7 @@
     <string name="app_name">Wmimo</string>
     <string name="tile_connected">接続済み</string>
     <string name="tile_disconnected">未接続</string>
+    <string name="tile_connecting">接続中…</string>
     <string name="tile_unavailable">未設定</string>
     <string name="notif_connected">接続済み</string>
     <string name="notif_vpn_connected">VPN プロキシ接続中</string>

@@ -3,6 +3,7 @@
     <string name="app_name">Wmimo</string>
     <string name="tile_connected">Conectado</string>
     <string name="tile_disconnected">Desconectado</string>
+    <string name="tile_connecting">Conectando…</string>
     <string name="tile_unavailable">No configurado</string>
     <string name="notif_connected">Conectado</string>
     <string name="notif_vpn_connected">Proxy VPN conectado</string>

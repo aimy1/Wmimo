@@ -20,6 +20,7 @@ import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/app/runtime/return_result.dart';
 import 'package:wmimo/app/utils/app_utils.dart';
 import 'package:wmimo/app/utils/backup_and_sync_utils.dart';
+import 'package:wmimo/app/utils/desktop_autostart_manager.dart';
 import 'package:wmimo/app/utils/device_utils.dart';
 import 'package:wmimo/app/utils/did.dart';
 import 'package:wmimo/app/utils/file_utils.dart';
@@ -828,23 +829,15 @@ class GroupHelper {
       ];
 
       List<GroupItemOptions> launchConnectOptions = [
-        GroupItemOptions(
-          switchOptions: GroupItemSwitchOptions(
-            name: tcontext.meta.autoConnectAfterLaunch,
-            switchValue: setting.autoConnectAfterLaunch,
-            onSwitch: (bool value) async {
-              setting.autoConnectAfterLaunch = value;
-              await SettingManager.save();
-            },
-          ),
-        ),
-      ];
-
-      List<GroupItemOptions> desktopOptions = [
-        if (Platform.isWindows)
+        if (PlatformUtils.isPC())
           GroupItemOptions(
             switchOptions: GroupItemSwitchOptions(
               name: tcontext.meta.launchAtStartup,
+              tips: Platform.isMacOS
+                  ? tcontext.meta.launchAtStartupMacTips
+                  : (Platform.isLinux
+                      ? tcontext.meta.launchAtStartupLinuxTips
+                      : null),
               switchValue: await VPNService.getLaunchAtStartup(),
               onSwitch: (bool value) async {
                 ReturnResultError? err = await VPNService.setLaunchAtStartup(
@@ -862,7 +855,17 @@ class GroupHelper {
               },
             ),
           ),
-        if (Platform.isWindows)
+        GroupItemOptions(
+          switchOptions: GroupItemSwitchOptions(
+            name: tcontext.meta.autoConnectAfterLaunch,
+            switchValue: setting.autoConnectAfterLaunch,
+            onSwitch: (bool value) async {
+              setting.autoConnectAfterLaunch = value;
+              await SettingManager.save();
+            },
+          ),
+        ),
+        if (PlatformUtils.isPC())
           GroupItemOptions(
             switchOptions: GroupItemSwitchOptions(
               name: tcontext.meta.hideAfterLaunch,
@@ -873,6 +876,18 @@ class GroupHelper {
               },
             ),
           ),
+        if (Platform.isMacOS || Platform.isLinux)
+          GroupItemOptions(
+            pushOptions: GroupItemPushOptions(
+              name: tcontext.meta.launchAtStartupOpenSystemSettings,
+              onPush: () async {
+                await DesktopAutoStartManager.openSystemAutostartSettings();
+              },
+            ),
+          ),
+      ];
+
+      List<GroupItemOptions> desktopOptions = [
         if (Platform.isWindows)
           GroupItemOptions(
             switchOptions: GroupItemSwitchOptions(

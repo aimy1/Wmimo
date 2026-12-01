@@ -500,6 +500,10 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => '開機啟動';
 	@override String get launchAtStartupRunAsAdmin => '請以管理員身份重新啟動Wmimo';
+	@override String get launchAtStartupMacTips => '將寫入使用者登入代理 (~/Library/LaunchAgents)。在 macOS 13 及以上系統中，若未生效請前往「系統設定 → 一般 → 登入項目」允許 Wmimo。';
+	@override String get launchAtStartupLinuxTips => '將寫入 XDG 自動啟動項 (~/.config/autostart)。若使用 AppImage，請先將其存放於固定路徑再開啟。';
+	@override String get launchAtStartupOpenSystemSettings => '管理自動啟動設定';
+	@override String get launchAtStartupMacTranslocationError => '目前應用程式執行於 macOS 暫時隔離路徑，請先將 Wmimo.app 移動至「應用程式」目錄後再開啟開機啟動。';
 	@override String get tunModeRunAsAdmin => 'TUN模式需要系統管理員權限,請以管理員身份重新啟動應用';
 	@override String get tunSwitchToSystemProxy => '是否臨時切換為【系統代理模式】繼續連線？';
 	@override String get tunCreateAdapterFailedAdmin => 'TUN 虛擬網卡建立失敗: Access is denied。\nTUN 模式需要管理員權限，請右鍵選擇【以管理員身分執行】應用，或在主畫面/核心設定中關閉 TUN 模式並使用系統代理連線。';
@@ -1571,6 +1575,10 @@ extension on TranslationsZhTw {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => '開機啟動',
 			'meta.launchAtStartupRunAsAdmin' => '請以管理員身份重新啟動Wmimo',
+			'meta.launchAtStartupMacTips' => '將寫入使用者登入代理 (~/Library/LaunchAgents)。在 macOS 13 及以上系統中，若未生效請前往「系統設定 → 一般 → 登入項目」允許 Wmimo。',
+			'meta.launchAtStartupLinuxTips' => '將寫入 XDG 自動啟動項 (~/.config/autostart)。若使用 AppImage，請先將其存放於固定路徑再開啟。',
+			'meta.launchAtStartupOpenSystemSettings' => '管理自動啟動設定',
+			'meta.launchAtStartupMacTranslocationError' => '目前應用程式執行於 macOS 暫時隔離路徑，請先將 Wmimo.app 移動至「應用程式」目錄後再開啟開機啟動。',
 			'meta.tunModeRunAsAdmin' => 'TUN模式需要系統管理員權限,請以管理員身份重新啟動應用',
 			'meta.tunSwitchToSystemProxy' => '是否臨時切換為【系統代理模式】繼續連線？',
 			'meta.tunCreateAdapterFailedAdmin' => 'TUN 虛擬網卡建立失敗: Access is denied。\nTUN 模式需要管理員權限，請右鍵選擇【以管理員身分執行】應用，或在主畫面/核心設定中關閉 TUN 模式並使用系統代理連線。',
@@ -1726,12 +1734,12 @@ extension on TranslationsZhTw {
 			'meta.daysAgo' => ({required Object p}) => '${p}天前',
 			'meta.hoursAgo' => ({required Object p}) => '${p}小時前',
 			'meta.lessThanOneHourAgo' => '< 1小時前',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => '使用中',
 			'meta.remoteSubscription' => '遠端訂閱',
 			'meta.noTrafficData' => '未提供用量統計',
 			'meta.localProfile' => '本機檔案',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => '檢視 YAML 設定',
 			'meta.editYamlConfig' => '編輯 YAML 設定',
 			'meta.copySubscriptionUrl' => '複製訂閱連結',

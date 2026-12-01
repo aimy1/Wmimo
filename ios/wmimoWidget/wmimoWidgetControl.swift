@@ -17,7 +17,6 @@ struct wmimoWidgetControl: ControlWidget {
         VpnServiceHandler.shared.configFilePath = wmimoWidgetControl.configFile?.path ?? ""
         VpnServiceHandler.shared.uiServerAddress = "Wmimo"
         VpnServiceHandler.shared.uiLocalizedDescription = "Wmimo"
-        VpnServiceHandler.shared.getState(result: { _ in })
     }
 
     var body: some ControlWidgetConfiguration {
@@ -65,15 +64,16 @@ extension wmimoWidgetControl {
 @available(iOS 18.0, *)
 struct StartVPNServiceIntent: SetValueIntent {
     static let title: LocalizedStringResource = "ON/OFF"
+    static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
     @Parameter(title: "ON")
     var value: Bool
 
     func perform() async throws -> some IntentResult {
-        if VpnServiceHandler.shared.hasValidConfigFile() {
-            let _ = await withCheckedContinuation { continuation in
+        if !value || VpnServiceHandler.shared.hasValidConfigFile() {
+            let ok = await withCheckedContinuation { continuation in
                 if value {
-                    VpnServiceHandler.shared.start(timeoutInSeconds: 30) { err in
+                    VpnServiceHandler.shared.start(timeoutInSeconds: 12) { err in
                         continuation.resume(returning: err == nil)
                     }
                 } else {
@@ -82,15 +82,31 @@ struct StartVPNServiceIntent: SetValueIntent {
                     }
                 }
             }
+            let actualStatus = await VpnServiceHandler.shared.getCurrentState()
+            let finalConnected: Bool
+            if value {
+                finalConnected = ok && (actualStatus == .connected || actualStatus == .connecting || actualStatus == .reasserting)
+            } else {
+                finalConnected = (actualStatus == .connected || actualStatus == .reasserting)
+            }
+            let isTransitioning = (actualStatus == .connecting || actualStatus == .disconnecting || actualStatus == .reasserting)
+
             var snap = WmimoWidgetStore.loadSnapshot()
-            snap.connected = value
-            snap.transitioning = false
-            snap.vpnState = value ? "connected" : "disconnected"
-            WmimoWidgetStore.recordNativeOverride(vpnStopped: !value)
+            snap.connected = finalConnected
+            snap.transitioning = isTransitioning
+            snap.vpnState = finalConnected ? "connected" : (isTransitioning ? "connecting" : "disconnected")
+            if !finalConnected {
+                snap.upSpeed = 0
+                snap.downSpeed = 0
+                snap.upSpeedText = "0 B/s"
+                snap.downSpeedText = "0 B/s"
+            }
+            WmimoWidgetStore.recordNativeOverride(vpnStopped: !finalConnected)
             WmimoWidgetStore.saveSnapshot(snap)
             WidgetCenter.shared.reloadAllTimelines()
         }
 
+        ControlCenter.shared.reloadControls(ofKind: wmimoWidgetControl.controlKind)
         return .result()
     }
 }

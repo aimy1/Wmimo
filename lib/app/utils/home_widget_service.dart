@@ -13,6 +13,7 @@ import 'package:wmimo/app/clash/clash_http_api.dart';
 import 'package:wmimo/app/local_services/vpn_service.dart';
 import 'package:wmimo/app/modules/biz.dart';
 import 'package:wmimo/app/modules/clash_setting_manager.dart';
+import 'package:wmimo/app/modules/core_watchdog.dart';
 import 'package:wmimo/app/modules/profile_manager.dart';
 import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/app/utils/app_lifecycle_state_notify.dart';
@@ -112,10 +113,30 @@ class HomeWidgetService {
   static bool _initialized = false;
   static String _actionToken = '';
   static String get actionToken => _actionToken;
+  static Completer<void>? _tokenReadyCompleter;
+  static String _lastExecutedUri = '';
+  static DateTime _lastExecutedAt = DateTime.fromMillisecondsSinceEpoch(0);
+  static const Duration _uriDedupeWindow = Duration(milliseconds: 1500);
 
   @visibleForTesting
   static set debugActionToken(String token) {
     _actionToken = token;
+  }
+
+  @visibleForTesting
+  static void resetForTesting() {
+    _lastExecutedUri = '';
+    _lastExecutedAt = DateTime.fromMillisecondsSinceEpoch(0);
+    _tokenReadyCompleter = null;
+    _pendingTabIndex = null;
+    _onNavigateToTab = null;
+  }
+
+  static Future<void> ensureTokenLoaded() async {
+    final completer = _tokenReadyCompleter;
+    if (completer != null && !completer.isCompleted) {
+      await completer.future;
+    }
   }
 
   static FlutterVpnServiceState _vpnState = FlutterVpnServiceState.disconnected;
@@ -133,8 +154,20 @@ class HomeWidgetService {
   static bool _isRefreshingNodes = false;
   static String _lastPushedJson = '';
 
+  static void Function(int tabIndex)? _onNavigateToTab;
+  static int? _pendingTabIndex;
+
   /// Optional callback registered by [HomeScreen] to switch bottom/side nav tabs
-  static void Function(int tabIndex)? onNavigateToTab;
+  static void Function(int tabIndex)? get onNavigateToTab => _onNavigateToTab;
+
+  static set onNavigateToTab(void Function(int tabIndex)? callback) {
+    _onNavigateToTab = callback;
+    final pending = _pendingTabIndex;
+    if (callback != null && pending != null) {
+      _pendingTabIndex = null;
+      callback(pending);
+    }
+  }
 
   static bool get _isMobilePlatform =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
@@ -154,19 +187,11 @@ class HomeWidgetService {
   static Future<void> init() async {
     if (_initialized) return;
     _initialized = true;
+    final tokenCompleter = Completer<void>();
+    _tokenReadyCompleter = tokenCompleter;
 
     if (_isMobilePlatform) {
       _channel.setMethodCallHandler(_onMethodCall);
-      try {
-        final token = await _channel.invokeMethod<String>('getWidgetToken');
-        if (token != null && token.isNotEmpty) {
-          _actionToken = token;
-        }
-      } catch (_) {}
-    }
-
-    if (_actionToken.isEmpty) {
-      _actionToken = _generateFallbackToken();
     }
 
     if (!VPNService.onEventStateChanged.contains(_onVpnStateChanged)) {
@@ -202,6 +227,24 @@ class HomeWidgetService {
       _onAppPaused,
     );
 
+    try {
+      if (_isMobilePlatform) {
+        final token = await _channel.invokeMethod<String>('getWidgetToken');
+        if (token != null && token.isNotEmpty) {
+          _actionToken = token;
+        }
+      }
+    } catch (_) {
+    } finally {
+      if (_actionToken.isEmpty) {
+        _actionToken = _generateFallbackToken();
+      }
+      if (!tokenCompleter.isCompleted) {
+        tokenCompleter.complete();
+      }
+    }
+
+    unawaited(_consumePendingNativeActions());
     unawaited(refreshNodesAndSync(forceReload: true));
   }
 
@@ -214,6 +257,9 @@ class HomeWidgetService {
   static void _onInitAllFinished() {
     unawaited(_consumePendingNativeActions());
     unawaited(refreshNodesAndSync(forceReload: true));
+    if (Platform.isAndroid && _vpnState != FlutterVpnServiceState.connected) {
+      unawaited(VPNService.prepareCurrentProfileConfig());
+    }
   }
 
   static void _onVpnStateChanged(
@@ -269,17 +315,26 @@ class HomeWidgetService {
 
   static void _onModeChanged() {
     unawaited(refreshNodesAndSync(forceReload: true));
+    if (Platform.isAndroid && _vpnState != FlutterVpnServiceState.connected) {
+      unawaited(VPNService.prepareCurrentProfileConfig());
+    }
   }
 
   static void _onProfileChanged(String _) {
     _lastNodesRefreshTime = DateTime.fromMillisecondsSinceEpoch(0);
     unawaited(refreshNodesAndSync(forceReload: true));
+    if (Platform.isAndroid && _vpnState != FlutterVpnServiceState.connected) {
+      unawaited(VPNService.prepareCurrentProfileConfig());
+    }
   }
 
   static void _onProfileUpdated(String _, bool finish) {
     if (finish) {
       _lastNodesRefreshTime = DateTime.fromMillisecondsSinceEpoch(0);
       unawaited(refreshNodesAndSync(forceReload: true));
+      if (Platform.isAndroid && _vpnState != FlutterVpnServiceState.connected) {
+        unawaited(VPNService.prepareCurrentProfileConfig());
+      }
     }
   }
 
@@ -803,7 +858,12 @@ class HomeWidgetService {
         } else if (tab == 'settings') {
           tabIdx = 4;
         }
-        onNavigateToTab?.call(tabIdx);
+        final callback = _onNavigateToTab;
+        if (callback != null) {
+          callback(tabIdx);
+        } else {
+          _pendingTabIndex = tabIdx;
+        }
         return true;
 
       case 'refresh':
@@ -813,6 +873,55 @@ class HomeWidgetService {
       default:
         return false;
     }
+  }
+
+  @visibleForTesting
+  static Future<void> applyNativeStateDelta(Map<dynamic, dynamic> rawOverrides) async {
+    final modeStr = rawOverrides['mode']?.toString();
+    final parsedMode = parseMode(modeStr);
+    if (parsedMode != null &&
+        parsedMode != ClashSettingManager.getConfigsMode()) {
+      await ClashSettingManager.setConfigsMode(parsedMode);
+    }
+
+    final nodeStr = rawOverrides['currentNode']?.toString() ?? '';
+    if (nodeStr.isNotEmpty && nodeStr != _currentNode) {
+      _currentNode = nodeStr;
+      Biz.proxySelected(nodeStr);
+    }
+
+    final vpnStopped = rawOverrides['vpnStopped'] == true;
+    final vpnStarted = rawOverrides['vpnStarted'] == true;
+    if (vpnStopped) {
+      CoreWatchdog.setUserConnected(false);
+      final currentState = await VPNService.getState();
+      if (currentState != FlutterVpnServiceState.disconnected) {
+        await VPNService.stop();
+      } else {
+        VPNService.notifyStateChanged(FlutterVpnServiceState.disconnected);
+      }
+    } else if (vpnStarted) {
+      await VPNService.getState();
+    }
+  }
+
+  /// Parses, validates, deduplicates, and executes a `wmimo://widget?...` URI.
+  /// Returns `true` if authorized (even if deduplicated), `false` if invalid/unauthorized.
+  static Future<bool> handleWidgetUri(Uri uri) async {
+    final cmd = parseWidgetUri(uri, expectedToken: _actionToken);
+    if (cmd == null) {
+      return false;
+    }
+    final uriStr = uri.toString();
+    final now = DateTime.now();
+    if (_lastExecutedUri == uriStr &&
+        now.difference(_lastExecutedAt) < _uriDedupeWindow) {
+      return true;
+    }
+    _lastExecutedUri = uriStr;
+    _lastExecutedAt = now;
+    await executeCommand(cmd);
+    return true;
   }
 
   /// Reconciles any state changes performed directly by native widgets while
@@ -825,23 +934,7 @@ class HomeWidgetService {
       final rawOverrides =
           await _channel.invokeMethod<Map<dynamic, dynamic>>('consumeNativeOverrides');
       if (rawOverrides != null && rawOverrides.isNotEmpty) {
-        final modeStr = rawOverrides['mode']?.toString();
-        final parsedMode = parseMode(modeStr);
-        if (parsedMode != null &&
-            parsedMode != ClashSettingManager.getConfigsMode()) {
-          await ClashSettingManager.setConfigsMode(parsedMode);
-        }
-
-        final nodeStr = rawOverrides['currentNode']?.toString() ?? '';
-        if (nodeStr.isNotEmpty && nodeStr != _currentNode) {
-          _currentNode = nodeStr;
-          Biz.proxySelected(nodeStr);
-        }
-
-        final vpnStopped = rawOverrides['vpnStopped'] == true;
-        if (vpnStopped && await VPNService.getStarted()) {
-          await VPNService.stop();
-        }
+        await applyNativeStateDelta(rawOverrides);
       }
     } catch (e) {
       Log.w('HomeWidgetService.syncFromNativeOnResume error: $e');
@@ -853,6 +946,7 @@ class HomeWidgetService {
   static Future<void> _consumePendingNativeActions() async {
     if (!_isMobilePlatform) return;
     try {
+      await ensureTokenLoaded();
       final rawAction =
           await _channel.invokeMethod<Map<dynamic, dynamic>>('getPendingWidgetAction');
       if (rawAction != null && rawAction.isNotEmpty) {
@@ -864,6 +958,7 @@ class HomeWidgetService {
   static Future<dynamic> _onMethodCall(MethodCall call) async {
     switch (call.method) {
       case 'onWidgetAction':
+        await ensureTokenLoaded();
         final args = call.arguments;
         if (args is Map) {
           await _handleActionMap(args);
@@ -873,20 +968,7 @@ class HomeWidgetService {
       case 'onNativeStateChanged':
         final args = call.arguments;
         if (args is Map) {
-          final modeStr = args['mode']?.toString();
-          final parsedMode = parseMode(modeStr);
-          if (parsedMode != null &&
-              parsedMode != ClashSettingManager.getConfigsMode()) {
-            await ClashSettingManager.setConfigsMode(parsedMode);
-          }
-          final nodeStr = args['currentNode']?.toString() ?? '';
-          if (nodeStr.isNotEmpty && nodeStr != _currentNode) {
-            _currentNode = nodeStr;
-            Biz.proxySelected(nodeStr);
-          }
-          if (args['vpnStopped'] == true && await VPNService.getStarted()) {
-            await VPNService.stop();
-          }
+          await applyNativeStateDelta(args);
         }
         await refreshNodesAndSync(forceReload: true);
         return true;
@@ -901,10 +983,7 @@ class HomeWidgetService {
     if (uriStr.isNotEmpty) {
       final uri = Uri.tryParse(uriStr);
       if (uri != null) {
-        final cmd = parseWidgetUri(uri, expectedToken: _actionToken);
-        if (cmd != null) {
-          await executeCommand(cmd);
-        }
+        await handleWidgetUri(uri);
       }
       return;
     }

@@ -54,6 +54,9 @@ class MainActivity : FlutterActivity() {
             if (intent.hasExtra("vpnStopped")) {
                 payload["vpnStopped"] = intent.getBooleanExtra("vpnStopped", false)
             }
+            if (intent.hasExtra("vpnStarted")) {
+                payload["vpnStarted"] = intent.getBooleanExtra("vpnStarted", false)
+            }
             if (payload.isNotEmpty()) {
                 runOnUiThread {
                     try {
@@ -591,11 +594,22 @@ class MainActivity : FlutterActivity() {
                     result.success(true)
                 }
                 "stopVpnService" -> {
+                    WmimoVpnService.terminateActiveNativeCore()
+                    WmimoWidgetUpdater.terminateOrphanedCoreIfNeeded(this)
                     val intent = Intent(this, WmimoVpnService::class.java).apply {
                         action = WmimoVpnService.ACTION_STOP
+                        putExtra("fromFlutter", true)
                     }
                     startService(intent)
                     result.success(true)
+                }
+                "getVpnStatus" -> {
+                    val status = when {
+                        WmimoVpnService.isServiceRunning -> "connected"
+                        WmimoVpnService.isStarting -> "connecting"
+                        else -> "disconnected"
+                    }
+                    result.success(status)
                 }
                 "setExcludeFromRecents" -> {
                     val enable = call.argument<Boolean>("enable") ?: false
@@ -646,6 +660,15 @@ class MainActivity : FlutterActivity() {
                     WmimoWidgetUpdater.saveCorePid(this, pid)
                     result.success(true)
                 }
+                "saveNativeStartConfig" -> {
+                    @Suppress("UNCHECKED_CAST")
+                    val args = call.arguments as? Map<String, Any?>
+                    if (args != null) {
+                        WmimoWidgetUpdater.saveNativeStartConfig(this, args)
+                        WmimoWidgetUpdater.refreshAllWidgets(this)
+                    }
+                    result.success(true)
+                }
                 else -> result.notImplemented()
             }
         }
@@ -655,6 +678,9 @@ class MainActivity : FlutterActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == VPN_REQUEST_CODE) {
             val isGranted = (resultCode == RESULT_OK)
+            if (isGranted) {
+                WmimoWidgetUpdater.refreshAllWidgets(this)
+            }
             pendingVpnResult?.success(isGranted)
             pendingVpnResult = null
         }
@@ -674,11 +700,15 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
-        if (WmimoVpnService.isServiceRunning) {
+        if (isFinishing && !isChangingConfigurations &&
+            (WmimoVpnService.isServiceRunning || WmimoVpnService.isStarting)
+        ) {
             try {
+                WmimoVpnService.terminateActiveNativeCore()
                 WmimoWidgetUpdater.terminateOrphanedCoreIfNeeded(this)
                 val stopIntent = Intent(this, WmimoVpnService::class.java).apply {
                     action = WmimoVpnService.ACTION_STOP
+                    putExtra("fromFlutter", true)
                 }
                 startService(stopIntent)
             } catch (_: Throwable) {}

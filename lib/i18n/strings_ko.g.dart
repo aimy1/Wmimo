@@ -500,6 +500,10 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => '시작 시 실행';
 	@override String get launchAtStartupRunAsAdmin => 'Wmimo를 관리자 권한으로 다시 시작하십시오';
+	@override String get launchAtStartupMacTips => '사용자 LaunchAgent(~/Library/LaunchAgents)에 등록됩니다. macOS 13 이상에서 자동 실행되지 않으면 \'시스템 설정 → 일반 → 로그인 항목\'에서 Wmimo를 허용하세요.';
+	@override String get launchAtStartupLinuxTips => 'XDG 자동 시작 항목(~/.config/autostart)에 등록됩니다. AppImage를 사용하는 경우 고정된 경로에 보관한 뒤 활성화하세요.';
+	@override String get launchAtStartupOpenSystemSettings => '자동 시작 설정 관리';
+	@override String get launchAtStartupMacTranslocationError => 'Wmimo가 macOS 임시 격리 경로에서 실행 중입니다. Wmimo.app을 응용 프로그램 폴더로 이동한 후 시작 시 실행을 켜세요.';
 	@override String get tunModeRunAsAdmin => 'TUN 모드는 시스템 관리자 권한이 필요합니다. 앱을 관리자 권한으로 다시 시작하십시오';
 	@override String get tunSwitchToSystemProxy => '임시로 [시스템 프록시 모드]로 전환하여 계속 연결하시겠습니까?';
 	@override String get tunCreateAdapterFailedAdmin => 'TUN 가상 네트워크 어댑터 생성 실패: Access is denied.\nTUN 모드는 관리자 권한이 필요합니다. 마우스 우클릭 후 【관리자 권한으로 실행】을 선택하거나, 메인 화면/코어 설정에서 TUN 모드를 끄고 시스템 프록시를 사용하여 연결하십시오.';
@@ -1571,6 +1575,10 @@ extension on TranslationsKo {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => '시작 시 실행',
 			'meta.launchAtStartupRunAsAdmin' => 'Wmimo를 관리자 권한으로 다시 시작하십시오',
+			'meta.launchAtStartupMacTips' => '사용자 LaunchAgent(~/Library/LaunchAgents)에 등록됩니다. macOS 13 이상에서 자동 실행되지 않으면 \'시스템 설정 → 일반 → 로그인 항목\'에서 Wmimo를 허용하세요.',
+			'meta.launchAtStartupLinuxTips' => 'XDG 자동 시작 항목(~/.config/autostart)에 등록됩니다. AppImage를 사용하는 경우 고정된 경로에 보관한 뒤 활성화하세요.',
+			'meta.launchAtStartupOpenSystemSettings' => '자동 시작 설정 관리',
+			'meta.launchAtStartupMacTranslocationError' => 'Wmimo가 macOS 임시 격리 경로에서 실행 중입니다. Wmimo.app을 응용 프로그램 폴더로 이동한 후 시작 시 실행을 켜세요.',
 			'meta.tunModeRunAsAdmin' => 'TUN 모드는 시스템 관리자 권한이 필요합니다. 앱을 관리자 권한으로 다시 시작하십시오',
 			'meta.tunSwitchToSystemProxy' => '임시로 [시스템 프록시 모드]로 전환하여 계속 연결하시겠습니까?',
 			'meta.tunCreateAdapterFailedAdmin' => 'TUN 가상 네트워크 어댑터 생성 실패: Access is denied.\nTUN 모드는 관리자 권한이 필요합니다. 마우스 우클릭 후 【관리자 권한으로 실행】을 선택하거나, 메인 화면/코어 설정에서 TUN 모드를 끄고 시스템 프록시를 사용하여 연결하십시오.',
@@ -1726,12 +1734,12 @@ extension on TranslationsKo {
 			'meta.daysAgo' => ({required Object p}) => '${p}일 전',
 			'meta.hoursAgo' => ({required Object p}) => '${p}시간 전',
 			'meta.lessThanOneHourAgo' => '1시간 이내',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => '사용 중',
 			'meta.remoteSubscription' => '원격 구독',
 			'meta.noTrafficData' => '사용량 통계 없음',
 			'meta.localProfile' => '로컬 파일',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => 'YAML 설정 보기',
 			'meta.editYamlConfig' => 'YAML 설정 편집',
 			'meta.copySubscriptionUrl' => '구독 URL 복사',

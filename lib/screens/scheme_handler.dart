@@ -68,14 +68,11 @@ class SchemeHandler {
         }
         return null;
       } else if (uri.host == AppSchemeActions.widgetAction()) {
-        final cmd = HomeWidgetService.parseWidgetUri(
-          uri,
-          expectedToken: HomeWidgetService.actionToken,
-        );
-        if (cmd == null) {
+        await HomeWidgetService.ensureTokenLoaded();
+        final handled = await HomeWidgetService.handleWidgetUri(uri);
+        if (!handled) {
           return ReturnResultError("invalid or unauthorized widget action");
         }
-        await HomeWidgetService.executeCommand(cmd);
         return null;
       }
     }

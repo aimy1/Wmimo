@@ -1169,6 +1169,18 @@ class Translations$meta$en {
 	/// en: 'Please restart Wmimo as administrator'
 	String get launchAtStartupRunAsAdmin => 'Please restart Wmimo as administrator';
 
+	/// en: 'Registers a user LaunchAgent (~/Library/LaunchAgents). On macOS 13+, if it does not start automatically, allow Wmimo in System Settings → General → Login Items.'
+	String get launchAtStartupMacTips => 'Registers a user LaunchAgent (~/Library/LaunchAgents). On macOS 13+, if it does not start automatically, allow Wmimo in System Settings → General → Login Items.';
+
+	/// en: 'Writes an XDG autostart entry (~/.config/autostart). If using an AppImage, keep the AppImage file in a permanent location.'
+	String get launchAtStartupLinuxTips => 'Writes an XDG autostart entry (~/.config/autostart). If using an AppImage, keep the AppImage file in a permanent location.';
+
+	/// en: 'Manage Autostart Entry'
+	String get launchAtStartupOpenSystemSettings => 'Manage Autostart Entry';
+
+	/// en: 'Wmimo is running from a temporary macOS App Translocation path. Please move Wmimo.app to the Applications folder before enabling Launch at Startup.'
+	String get launchAtStartupMacTranslocationError => 'Wmimo is running from a temporary macOS App Translocation path. Please move Wmimo.app to the Applications folder before enabling Launch at Startup.';
+
 	/// en: 'The TUN mode requires system administrator permissions, please restart the app as an administrator'
 	String get tunModeRunAsAdmin => 'The TUN mode requires system administrator permissions, please restart the app as an administrator';
 
@@ -3475,6 +3487,10 @@ extension on Translations {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => 'Launch at Startup',
 			'meta.launchAtStartupRunAsAdmin' => 'Please restart Wmimo as administrator',
+			'meta.launchAtStartupMacTips' => 'Registers a user LaunchAgent (~/Library/LaunchAgents). On macOS 13+, if it does not start automatically, allow Wmimo in System Settings → General → Login Items.',
+			'meta.launchAtStartupLinuxTips' => 'Writes an XDG autostart entry (~/.config/autostart). If using an AppImage, keep the AppImage file in a permanent location.',
+			'meta.launchAtStartupOpenSystemSettings' => 'Manage Autostart Entry',
+			'meta.launchAtStartupMacTranslocationError' => 'Wmimo is running from a temporary macOS App Translocation path. Please move Wmimo.app to the Applications folder before enabling Launch at Startup.',
 			'meta.tunModeRunAsAdmin' => 'The TUN mode requires system administrator permissions, please restart the app as an administrator',
 			'meta.tunSwitchToSystemProxy' => 'Would you like to temporarily switch to [System Proxy Mode] to continue connecting?',
 			'meta.tunCreateAdapterFailedAdmin' => 'Failed to create TUN virtual adapter: Access is denied.\nTUN mode requires administrator privileges. Please right-click and choose [Run as administrator], or turn off TUN mode in the main screen/core settings and connect using system proxy.',
@@ -3630,12 +3646,12 @@ extension on Translations {
 			'meta.daysAgo' => ({required Object p}) => '${p} days ago',
 			'meta.hoursAgo' => ({required Object p}) => '${p} hours ago',
 			'meta.lessThanOneHourAgo' => '< 1 hour ago',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => 'In Use',
 			'meta.remoteSubscription' => 'Remote Subscription',
 			'meta.noTrafficData' => 'No usage statistics provided',
 			'meta.localProfile' => 'Local File',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => 'View YAML Config',
 			'meta.editYamlConfig' => 'Edit YAML Config',
 			'meta.copySubscriptionUrl' => 'Copy Subscription URL',

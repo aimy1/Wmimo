@@ -500,6 +500,10 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => 'إطلاق عند بدء التشغيل';
 	@override String get launchAtStartupRunAsAdmin => 'يرجى إعادة تشغيل Wmimo كمسؤول';
+	@override String get launchAtStartupMacTips => 'يتم تسجيل LaunchAgent للمستخدم (~/Library/LaunchAgents). على macOS 13 والأحدث، إذا لم يبدأ تلقائياً فاسمح لـ Wmimo من إعدادات النظام ← عام ← عناصر تسجيل الدخول.';
+	@override String get launchAtStartupLinuxTips => 'يتم إنشاء إدخال بدء تشغيل XDG (~/.config/autostart). عند استخدام AppImage، احتفظ بالملف في مسار ثابت.';
+	@override String get launchAtStartupOpenSystemSettings => 'إدارة إعدادات التشغيل التلقائي';
+	@override String get launchAtStartupMacTranslocationError => 'يعمل Wmimo من مسار عزل مؤقت في macOS. يُرجى نقل Wmimo.app إلى مجلد التطبيقات قبل تفعيل التشغيل عند بدء النظام.';
 	@override String get tunModeRunAsAdmin => 'يتطلب وضع TUN أذونات مسؤول النظام ، يرجى إعادة تشغيل التطبيق كمسؤول';
 	@override String get tunSwitchToSystemProxy => 'هل ترغب في التبديل مؤقتًا إلى [وضع وكيل النظام] لمتابعة الاتصال؟';
 	@override String get tunCreateAdapterFailedAdmin => 'فشل إنشاء محول الشبكة الظاهرية TUN: Access is denied.\nيتطلب وضع TUN أذونات المسؤول. يرجى النقر بزر الماوس الأيمن واختيار 【تشغيل كمسؤول】، أو إيقاف تشغيل وضع TUN في الشاشة الرئيسية/إعدادات النواة والاتصال باستخدام وكيل النظام.';
@@ -1571,6 +1575,10 @@ extension on TranslationsAr {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => 'إطلاق عند بدء التشغيل',
 			'meta.launchAtStartupRunAsAdmin' => 'يرجى إعادة تشغيل Wmimo كمسؤول',
+			'meta.launchAtStartupMacTips' => 'يتم تسجيل LaunchAgent للمستخدم (~/Library/LaunchAgents). على macOS 13 والأحدث، إذا لم يبدأ تلقائياً فاسمح لـ Wmimo من إعدادات النظام ← عام ← عناصر تسجيل الدخول.',
+			'meta.launchAtStartupLinuxTips' => 'يتم إنشاء إدخال بدء تشغيل XDG (~/.config/autostart). عند استخدام AppImage، احتفظ بالملف في مسار ثابت.',
+			'meta.launchAtStartupOpenSystemSettings' => 'إدارة إعدادات التشغيل التلقائي',
+			'meta.launchAtStartupMacTranslocationError' => 'يعمل Wmimo من مسار عزل مؤقت في macOS. يُرجى نقل Wmimo.app إلى مجلد التطبيقات قبل تفعيل التشغيل عند بدء النظام.',
 			'meta.tunModeRunAsAdmin' => 'يتطلب وضع TUN أذونات مسؤول النظام ، يرجى إعادة تشغيل التطبيق كمسؤول',
 			'meta.tunSwitchToSystemProxy' => 'هل ترغب في التبديل مؤقتًا إلى [وضع وكيل النظام] لمتابعة الاتصال؟',
 			'meta.tunCreateAdapterFailedAdmin' => 'فشل إنشاء محول الشبكة الظاهرية TUN: Access is denied.\nيتطلب وضع TUN أذونات المسؤول. يرجى النقر بزر الماوس الأيمن واختيار 【تشغيل كمسؤول】، أو إيقاف تشغيل وضع TUN في الشاشة الرئيسية/إعدادات النواة والاتصال باستخدام وكيل النظام.',
@@ -1726,12 +1734,12 @@ extension on TranslationsAr {
 			'meta.daysAgo' => ({required Object p}) => 'منذ ${p} أيام',
 			'meta.hoursAgo' => ({required Object p}) => 'منذ ${p} ساعات',
 			'meta.lessThanOneHourAgo' => 'أقل من ساعة',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => 'قيد الاستخدام',
 			'meta.remoteSubscription' => 'اشتراك عن بُعد',
 			'meta.noTrafficData' => 'لا توجد إحصائيات للاستخدام',
 			'meta.localProfile' => 'ملف محلي',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => 'عرض تكوين YAML',
 			'meta.editYamlConfig' => 'تعديل تكوين YAML',
 			'meta.copySubscriptionUrl' => 'نسخ رابط الاشتراك',

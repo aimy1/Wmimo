@@ -500,6 +500,10 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => '开机启动';
 	@override String get launchAtStartupRunAsAdmin => '请以管理员身份重新启动Wmimo';
+	@override String get launchAtStartupMacTips => '将写入用户登录代理 (~/Library/LaunchAgents)。在 macOS 13 及以上系统中，如未生效请前往「系统设置 → 通用 → 登录项」允许 Wmimo。';
+	@override String get launchAtStartupLinuxTips => '将写入 XDG 自启动项 (~/.config/autostart)。若使用 AppImage，请将其保存在固定路径后再开启。';
+	@override String get launchAtStartupOpenSystemSettings => '管理自启动配置';
+	@override String get launchAtStartupMacTranslocationError => '当前应用运行于 macOS 临时隔离路径，请先将 Wmimo.app 移动到「应用程序」目录后再开启开机启动。';
 	@override String get tunModeRunAsAdmin => 'TUN模式需要系统管理员权限,请以管理员身份重新启动应用';
 	@override String get tunSwitchToSystemProxy => '是否临时切换为【系统代理模式】继续连接？';
 	@override String get tunCreateAdapterFailedAdmin => 'TUN 虚拟网卡创建失败: Access is denied。\nTUN 模式需要管理员权限，请右键选择【以管理员身份运行】应用，或在主界面/内核设置中关闭 TUN 模式并使用系统代理连接。';
@@ -1571,6 +1575,10 @@ extension on TranslationsZhCn {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => '开机启动',
 			'meta.launchAtStartupRunAsAdmin' => '请以管理员身份重新启动Wmimo',
+			'meta.launchAtStartupMacTips' => '将写入用户登录代理 (~/Library/LaunchAgents)。在 macOS 13 及以上系统中，如未生效请前往「系统设置 → 通用 → 登录项」允许 Wmimo。',
+			'meta.launchAtStartupLinuxTips' => '将写入 XDG 自启动项 (~/.config/autostart)。若使用 AppImage，请将其保存在固定路径后再开启。',
+			'meta.launchAtStartupOpenSystemSettings' => '管理自启动配置',
+			'meta.launchAtStartupMacTranslocationError' => '当前应用运行于 macOS 临时隔离路径，请先将 Wmimo.app 移动到「应用程序」目录后再开启开机启动。',
 			'meta.tunModeRunAsAdmin' => 'TUN模式需要系统管理员权限,请以管理员身份重新启动应用',
 			'meta.tunSwitchToSystemProxy' => '是否临时切换为【系统代理模式】继续连接？',
 			'meta.tunCreateAdapterFailedAdmin' => 'TUN 虚拟网卡创建失败: Access is denied。\nTUN 模式需要管理员权限，请右键选择【以管理员身份运行】应用，或在主界面/内核设置中关闭 TUN 模式并使用系统代理连接。',
@@ -1726,12 +1734,12 @@ extension on TranslationsZhCn {
 			'meta.daysAgo' => ({required Object p}) => '${p}天前',
 			'meta.hoursAgo' => ({required Object p}) => '${p}小时前',
 			'meta.lessThanOneHourAgo' => '< 1小时前',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => '使用中',
 			'meta.remoteSubscription' => '远程订阅',
 			'meta.noTrafficData' => '未提供用量统计',
 			'meta.localProfile' => '本地文件',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => '查看 YAML 配置',
 			'meta.editYamlConfig' => '编辑 YAML 配置',
 			'meta.copySubscriptionUrl' => '复制订阅链接',

@@ -1,14 +1,17 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:wmimo/app/local_services/vpn_service.dart';
 import 'package:wmimo/app/modules/auto_update_manager.dart';
 import 'package:wmimo/app/modules/chain_proxy_manager.dart';
 import 'package:wmimo/app/modules/clash_setting_manager.dart';
 import 'package:wmimo/app/modules/profile_patch_manager.dart';
+import 'package:wmimo/app/runtime/return_result.dart';
 import 'package:wmimo/app/utils/platform_utils.dart';
 import 'package:wmimo/i18n/strings.g.dart';
 import 'package:wmimo/screens/about_screen.dart';
 import 'package:wmimo/screens/chain_proxy_screen.dart';
+import 'package:wmimo/screens/dialog_utils.dart';
 import 'package:wmimo/screens/geo_assets_screen.dart';
 import 'package:wmimo/screens/group_helper.dart';
 import 'package:wmimo/screens/hotkey_settings_screen.dart';
@@ -31,11 +34,15 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  bool _launchAtStartup = false;
+  bool _launchAtStartupUpdating = false;
+
   @override
   void initState() {
     super.initState();
     AutoUpdateManager.onEventCheck.add(_onRefresh);
     ChainProxyManager.onChainProxiesChanged.add(_onRefresh);
+    _refreshLaunchAtStartup();
   }
 
   @override
@@ -49,6 +56,79 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  Future<void> _refreshLaunchAtStartup() async {
+    if (!PlatformUtils.isPC()) return;
+    final enabled = await VPNService.getLaunchAtStartup();
+    if (!mounted || enabled == _launchAtStartup) return;
+    setState(() {
+      _launchAtStartup = enabled;
+    });
+  }
+
+  String _autostartSubtitle() {
+    if (Platform.isMacOS) return 'macOS LaunchAgent';
+    if (Platform.isLinux) return 'Linux XDG Autostart';
+    return 'Windows';
+  }
+
+  Future<void> _onToggleLaunchAtStartup(bool value) async {
+    if (_launchAtStartupUpdating) return;
+    setState(() {
+      _launchAtStartupUpdating = true;
+    });
+    final ReturnResultError? err = await VPNService.setLaunchAtStartup(value);
+    final actual = await VPNService.getLaunchAtStartup();
+    if (!mounted) return;
+    setState(() {
+      _launchAtStartup = actual;
+      _launchAtStartupUpdating = false;
+    });
+    if (err != null && mounted) {
+      DialogUtils.showAlertDialog(
+        context,
+        err.message,
+        showCopy: true,
+        showFAQ: false,
+        withVersion: true,
+      );
+    }
+  }
+
+  Widget _buildLaunchAtStartupRow(
+    BuildContext context,
+    Translations tcontext,
+  ) {
+    final theme = Theme.of(context);
+    return ListTile(
+      leading: Icon(
+        Icons.power_settings_new_rounded,
+        size: 22,
+        color: theme.colorScheme.primary,
+      ),
+      title: Text(
+        tcontext.meta.launchAtStartup,
+        style: const TextStyle(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(
+        _autostartSubtitle(),
+        style: TextStyle(
+          fontSize: 12,
+          color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+        ),
+      ),
+      trailing: Switch.adaptive(
+        value: _launchAtStartup,
+        onChanged: _launchAtStartupUpdating
+            ? null
+            : (bool value) => _onToggleLaunchAtStartup(value),
+      ),
+      minVerticalPadding: 12,
+      onTap: _launchAtStartupUpdating
+          ? null
+          : () => _onToggleLaunchAtStartup(!_launchAtStartup),
+    );
   }
 
   Widget _buildSectionHeader(BuildContext context, String title) {
@@ -270,6 +350,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       : null,
                   onTap: () async {
                     await GroupHelper.showAppSettings(context);
+                    await _refreshLaunchAtStartup();
                     if (mounted) setState(() {});
                   },
                 ),
@@ -284,6 +365,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                 ),
                 if (isPC) ...[
+                  const Divider(height: 1, thickness: 0.8),
+                  _buildLaunchAtStartupRow(context, tcontext),
                   const Divider(height: 1, thickness: 0.8),
                   _buildSettingsRow(
                     context: context,

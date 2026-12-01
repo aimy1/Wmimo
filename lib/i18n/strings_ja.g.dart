@@ -500,6 +500,10 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => 'スタートアップ時に起動';
 	@override String get launchAtStartupRunAsAdmin => 'Wmimoを管理者として再起動してください';
+	@override String get launchAtStartupMacTips => 'ユーザーの LaunchAgent (~/Library/LaunchAgents) に登録します。macOS 13以降で自動起動しない場合は「システム設定 → 一般 → ログイン項目」で Wmimo を許可してください。';
+	@override String get launchAtStartupLinuxTips => 'XDG 自動起動エントリ (~/.config/autostart) に登録します。AppImage をお使いの場合は固定の場所に保存してから有効にしてください。';
+	@override String get launchAtStartupOpenSystemSettings => '自動起動設定を管理';
+	@override String get launchAtStartupMacTranslocationError => 'Wmimo が macOS の一時的な隔離パスから実行されています。Wmimo.app を「アプリケーション」フォルダへ移動してから有効にしてください。';
 	@override String get tunModeRunAsAdmin => 'TUNモードにはシステム管理者権限が必要です。アプリを管理者として再起動してください';
 	@override String get tunSwitchToSystemProxy => '一時的に【システムプロキシモード】に切り替えて接続を続行しますか？';
 	@override String get tunCreateAdapterFailedAdmin => 'TUN 仮想ネットワークアダプターの作成に失敗しました: Access is denied。\nTUN モードには管理者権限が必要です。右クリックして【管理者として実行】を選択するか、メイン画面/コア設定で TUN モードをオフにしてシステムプロキシで接続してください。';
@@ -1571,6 +1575,10 @@ extension on TranslationsJa {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => 'スタートアップ時に起動',
 			'meta.launchAtStartupRunAsAdmin' => 'Wmimoを管理者として再起動してください',
+			'meta.launchAtStartupMacTips' => 'ユーザーの LaunchAgent (~/Library/LaunchAgents) に登録します。macOS 13以降で自動起動しない場合は「システム設定 → 一般 → ログイン項目」で Wmimo を許可してください。',
+			'meta.launchAtStartupLinuxTips' => 'XDG 自動起動エントリ (~/.config/autostart) に登録します。AppImage をお使いの場合は固定の場所に保存してから有効にしてください。',
+			'meta.launchAtStartupOpenSystemSettings' => '自動起動設定を管理',
+			'meta.launchAtStartupMacTranslocationError' => 'Wmimo が macOS の一時的な隔離パスから実行されています。Wmimo.app を「アプリケーション」フォルダへ移動してから有効にしてください。',
 			'meta.tunModeRunAsAdmin' => 'TUNモードにはシステム管理者権限が必要です。アプリを管理者として再起動してください',
 			'meta.tunSwitchToSystemProxy' => '一時的に【システムプロキシモード】に切り替えて接続を続行しますか？',
 			'meta.tunCreateAdapterFailedAdmin' => 'TUN 仮想ネットワークアダプターの作成に失敗しました: Access is denied。\nTUN モードには管理者権限が必要です。右クリックして【管理者として実行】を選択するか、メイン画面/コア設定で TUN モードをオフにしてシステムプロキシで接続してください。',
@@ -1726,12 +1734,12 @@ extension on TranslationsJa {
 			'meta.daysAgo' => ({required Object p}) => '${p}日前',
 			'meta.hoursAgo' => ({required Object p}) => '${p}時間前',
 			'meta.lessThanOneHourAgo' => '1時間以内',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => '使用中',
 			'meta.remoteSubscription' => 'リモートサブスクリプション',
 			'meta.noTrafficData' => '利用統計なし',
 			'meta.localProfile' => 'ローカルファイル',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => 'YAML設定を表示',
 			'meta.editYamlConfig' => 'YAML設定を編集',
 			'meta.copySubscriptionUrl' => 'サブスクリプションURLをコピー',

@@ -40,8 +40,11 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
             android:background="@drawable/widget_pill_active_bg"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="3dp"
+            android:clickable="true"
+            android:gravity="center"
+            android:minHeight="30dp"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="5dp"
             android:text="@string/widget_mode_rule"
             android:textColor="@color/widget_accent"
             android:textSize="10.5sp"
@@ -49,21 +52,23 @@
 
         <ImageView
             android:id="@+id/widget_status_refresh_btn"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:layout_marginEnd="6dp"
             android:background="@drawable/widget_pill_bg"
+            android:clickable="true"
             android:contentDescription="@string/widget_refresh"
-            android:padding="5dp"
+            android:padding="6dp"
             android:src="@drawable/ic_widget_refresh" />
 
         <ImageView
             android:id="@+id/widget_status_toggle_btn"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:background="@drawable/widget_toggle_off_bg"
+            android:clickable="true"
             android:contentDescription="@string/widget_tap_connect"
-            android:padding="6dp"
+            android:padding="7dp"
             android:src="@drawable/ic_widget_power" />
     </LinearLayout>
 
@@ -75,6 +80,7 @@
         android:layout_marginTop="8dp"
         android:layout_weight="1"
         android:background="@drawable/widget_surface_bg"
+        android:clickable="true"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="10dp"

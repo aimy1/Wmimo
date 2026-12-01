@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi' as ffi;
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'state.dart';
@@ -140,7 +141,60 @@ class FlutterVpnService {
   static String? _savedTunnelServicePath;
   static String? _savedConfigFilePath;
 
-  static Future<FlutterVpnServiceState> get currentState async => _state;
+  @visibleForTesting
+  static bool debugForceNativeStatusQuery = false;
+
+  @visibleForTesting
+  static void debugResetStateForTest([
+    FlutterVpnServiceState initial = FlutterVpnServiceState.disconnected,
+  ]) {
+    _state = initial;
+    _isOperating = false;
+    _trafficMonitoring = false;
+    debugForceNativeStatusQuery = false;
+  }
+
+  static Future<FlutterVpnServiceState> get currentState async {
+    if ((Platform.isAndroid || Platform.isIOS || debugForceNativeStatusQuery) &&
+        !_isOperating) {
+      try {
+        const platform = MethodChannel('com.wmimo.app/native_helper');
+        final statusStr = await platform.invokeMethod<String>('getVpnStatus');
+        if (statusStr != null && statusStr.isNotEmpty) {
+          FlutterVpnServiceState? nativeState;
+          switch (statusStr) {
+            case 'connected':
+              nativeState = FlutterVpnServiceState.connected;
+              break;
+            case 'connecting':
+              nativeState = FlutterVpnServiceState.connecting;
+              break;
+            case 'disconnecting':
+              nativeState = FlutterVpnServiceState.disconnecting;
+              break;
+            case 'disconnected':
+              nativeState = FlutterVpnServiceState.disconnected;
+              break;
+          }
+          if (nativeState != null && nativeState != _state) {
+            if (nativeState == FlutterVpnServiceState.connected &&
+                !_trafficMonitoring &&
+                _savedConfig != null) {
+              _startTrafficMonitor(
+                _savedConfig!.control_port,
+                _savedConfig!.secret,
+              );
+            } else if (nativeState == FlutterVpnServiceState.disconnected &&
+                _trafficMonitoring) {
+              _stopTrafficMonitor();
+            }
+            _notifyState(nativeState);
+          }
+        }
+      } catch (_) {}
+    }
+    return _state;
+  }
 
   static Future<String> getSystemVersion() async => "1.0.0";
   static Future<String> getABIs() async => "[arm64-v8a, armeabi-v7a, x86_64]";
@@ -367,6 +421,64 @@ class FlutterVpnService {
     if (configFilePath is String) {
       _savedConfigFilePath = configFilePath;
     }
+    if (_state == FlutterVpnServiceState.connected &&
+        !_trafficMonitoring &&
+        _savedConfig != null) {
+      _startTrafficMonitor(_savedConfig!.control_port, _savedConfig!.secret);
+    }
+  }
+
+  static Future<String> _resolveWorkDir([String? fallbackExePath]) async {
+    if (_savedConfig?.base_dir.isNotEmpty == true &&
+        Directory(_savedConfig!.base_dir).existsSync()) {
+      return _savedConfig!.base_dir;
+    }
+    if (_savedConfig?.work_dir.isNotEmpty == true &&
+        Directory(_savedConfig!.work_dir).existsSync()) {
+      return _savedConfig!.work_dir;
+    }
+    try {
+      final appSupport = await getApplicationSupportDirectory();
+      return appSupport.path;
+    } catch (_) {
+      if (fallbackExePath != null && fallbackExePath.isNotEmpty) {
+        return File(fallbackExePath).parent.path;
+      }
+      return '';
+    }
+  }
+
+  static Future<void> syncAndroidNativeStartConfig({
+    String? configFile,
+    String? workDir,
+  }) async {
+    if (!Platform.isAndroid || _savedConfig == null) return;
+    try {
+      final resolvedConfig = (configFile != null && configFile.isNotEmpty)
+          ? configFile
+          : await _resolveConfigFile();
+      if (resolvedConfig.isEmpty || !File(resolvedConfig).existsSync()) {
+        return;
+      }
+      final resolvedWorkDir = (workDir != null && workDir.isNotEmpty)
+          ? workDir
+          : await _resolveWorkDir();
+      const widgetChannel = MethodChannel('com.wmimo.app/widget');
+      await widgetChannel.invokeMethod('saveNativeStartConfig', {
+        'configPath': resolvedConfig,
+        'workDir': resolvedWorkDir,
+        'logPath': _savedConfig!.log_path,
+        'mixedPort': _savedConfig!.mixed_port,
+        'controlPort': _savedConfig!.control_port,
+        'controlSecret': _savedConfig!.secret,
+        'mode': _savedConfig!.mode,
+        'perAppEnable': _savedConfig!.per_app_enable,
+        'perAppWhitelist': _savedConfig!.per_app_whitelist,
+        'perAppPackages': _savedConfig!.per_app_packages,
+        'notificationContent': _savedConfig!.notification_content,
+        'notificationDisconnect': _savedConfig!.notification_disconnect,
+      });
+    } catch (_) {}
   }
 
   static Future<String> _resolveCorePath() async {
@@ -1241,11 +1353,18 @@ rules:
     activeNodeName = "";
     activeMode = "";
     activeProfileName = "";
+    final wasConnectedWithoutDartProc =
+        Platform.isAndroid &&
+        _coreProcess == null &&
+        _state == FlutterVpnServiceState.connected;
     if (Platform.isAndroid || Platform.isIOS) {
       try {
         const platform = MethodChannel('com.wmimo.app/native_helper');
         await platform.invokeMethod('stopVpnService');
       } catch (_) {}
+    }
+    if (wasConnectedWithoutDartProc) {
+      await Future.delayed(const Duration(milliseconds: 150));
     }
     if (Platform.isAndroid) {
       try {
@@ -1346,18 +1465,11 @@ rules:
         }
       }
 
-      String workDir = "";
-      if (_savedConfig?.base_dir.isNotEmpty == true && Directory(_savedConfig!.base_dir).existsSync()) {
-        workDir = _savedConfig!.base_dir;
-      } else if (_savedConfig?.work_dir.isNotEmpty == true && Directory(_savedConfig!.work_dir).existsSync()) {
-        workDir = _savedConfig!.work_dir;
-      } else {
-        try {
-          final appSupport = await getApplicationSupportDirectory();
-          workDir = appSupport.path;
-        } catch (_) {
-          workDir = File(coreExe).parent.path;
-        }
+      final workDir = await _resolveWorkDir(coreExe);
+      if (Platform.isAndroid) {
+        unawaited(
+          syncAndroidNativeStartConfig(configFile: configFile, workDir: workDir),
+        );
       }
 
       _ensureWintunAvailable(workDir, coreExe);
@@ -1551,7 +1663,11 @@ rules:
       _savedConfig!.per_app_whitelist = whitelist;
       _savedConfig!.per_app_packages = cleaned;
     }
-    if (!Platform.isAndroid || _state != FlutterVpnServiceState.connected) {
+    if (Platform.isAndroid) {
+      unawaited(syncAndroidNativeStartConfig());
+    }
+    final stateNow = await currentState;
+    if (!Platform.isAndroid || stateNow != FlutterVpnServiceState.connected) {
       return false;
     }
     try {

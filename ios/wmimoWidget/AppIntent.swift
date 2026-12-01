@@ -411,6 +411,39 @@ public enum WmimoWidgetStore {
         return nil
     }
 
+    public static func fetchSingleTrafficSample(port: Int, secret: String) async -> (up: Int64, down: Int64)? {
+        let effectivePort = port > 0 ? port : 9090
+        guard let url = URL(string: "http://127.0.0.1:\(effectivePort)/traffic") else {
+            return nil
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.timeoutInterval = 1.5
+        if !secret.isEmpty {
+            request.setValue("Bearer \(secret)", forHTTPHeaderField: "Authorization")
+        }
+        do {
+            let (bytes, response) = try await URLSession.shared.bytes(for: request)
+            guard let httpResp = response as? HTTPURLResponse, (200...299).contains(httpResp.statusCode) else {
+                return nil
+            }
+            for try await line in bytes.lines {
+                let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+                if trimmed.isEmpty {
+                    continue
+                }
+                guard let data = trimmed.data(using: .utf8),
+                      let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
+                    return nil
+                }
+                let up = (obj["up"] as? NSNumber)?.int64Value ?? 0
+                let down = (obj["down"] as? NSNumber)?.int64Value ?? 0
+                return (up: up, down: down)
+            }
+        } catch {}
+        return nil
+    }
+
     public static func refreshLiveMetricsIfConnected(_ initialSnapshot: WmimoWidgetSnapshot) async -> WmimoWidgetSnapshot {
         var snapshot = initialSnapshot
         let status = await VpnServiceHandler.shared.getCurrentState()
@@ -442,6 +475,63 @@ public enum WmimoWidgetStore {
             snapshot.downTotalText = formatBytes(downTotal)
             snapshot.sessionTotalText = formatBytes(upTotal + downTotal)
         }
+
+        if let sample = await fetchSingleTrafficSample(
+            port: snapshot.controlPort,
+            secret: snapshot.controlSecret
+        ) {
+            snapshot.upSpeed = sample.up
+            snapshot.downSpeed = sample.down
+            snapshot.upSpeedText = "\(formatBytes(sample.up))/s"
+            snapshot.downSpeedText = "\(formatBytes(sample.down))/s"
+        }
+
+        if let configsData = await performCoreHttpRequest(
+            port: snapshot.controlPort,
+            secret: snapshot.controlSecret,
+            path: "/configs"
+        ),
+        let cfgObj = (try? JSONSerialization.jsonObject(with: configsData)) as? [String: Any],
+        let liveMode = (cfgObj["mode"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+        ["rule", "global", "direct"].contains(liveMode) {
+            snapshot.mode = liveMode
+        }
+
+        let groupName = snapshot.groupName.isEmpty ? "节点选择" : snapshot.groupName
+        let allowed = CharacterSet.urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))
+        if let encodedGroup = groupName.addingPercentEncoding(withAllowedCharacters: allowed),
+           let proxyData = await performCoreHttpRequest(
+               port: snapshot.controlPort,
+               secret: snapshot.controlSecret,
+               path: "/proxies/\(encodedGroup)"
+           ),
+           let proxyObj = (try? JSONSerialization.jsonObject(with: proxyData)) as? [String: Any],
+           let liveNow = (proxyObj["now"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !liveNow.isEmpty {
+            snapshot.currentNode = liveNow
+            var matchedDisplay = liveNow
+            var matchedDelay: Int? = nil
+            for idx in snapshot.nodes.indices {
+                let isMatch = (snapshot.nodes[idx].name == liveNow)
+                snapshot.nodes[idx].selected = isMatch
+                if isMatch {
+                    matchedDisplay = snapshot.nodes[idx].effectiveDisplayName
+                    if let d = snapshot.nodes[idx].delay, d > 0 {
+                        matchedDelay = d
+                    }
+                }
+            }
+            if matchedDelay == nil,
+               let history = proxyObj["history"] as? [[String: Any]],
+               let lastDelay = (history.last?["delay"] as? NSNumber)?.intValue,
+               lastDelay > 0 {
+                matchedDelay = lastDelay
+            }
+            snapshot.currentNodeDisplay = matchedDisplay
+            if let d = matchedDelay, d > 0 {
+                snapshot.currentDelay = d
+            }
+        }
         return snapshot
     }
 }
@@ -452,11 +542,15 @@ public enum WmimoWidgetStore {
 struct ToggleVpnWidgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Toggle Wmimo VPN"
     static let description = IntentDescription("Start or stop the Wmimo VPN tunnel.")
+    static var openAppWhenRun: Bool { false }
+    static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
     func perform() async throws -> some IntentResult {
         var snap = WmimoWidgetStore.loadSnapshot()
         let currentStatus = await VpnServiceHandler.shared.getCurrentState()
-        let isRunning = (currentStatus == .connected || currentStatus == .connecting || currentStatus == .reasserting) || snap.connected
+        let isRunning = (currentStatus != .invalid)
+            ? (currentStatus == .connected || currentStatus == .connecting || currentStatus == .reasserting)
+            : snap.connected
 
         if isRunning {
             let _ = await withCheckedContinuation { continuation in
@@ -473,19 +567,37 @@ struct ToggleVpnWidgetIntent: AppIntent {
             snap.downSpeedText = "0 B/s"
             WmimoWidgetStore.recordNativeOverride(vpnStopped: true)
         } else if VpnServiceHandler.shared.hasValidConfigFile() {
+            snap.connected = false
+            snap.transitioning = true
+            snap.vpnState = "connecting"
+            WmimoWidgetStore.saveSnapshot(snap)
+            WidgetCenter.shared.reloadAllTimelines()
+
             let started = await withCheckedContinuation { continuation in
-                VpnServiceHandler.shared.start(timeoutInSeconds: 25) { err in
+                VpnServiceHandler.shared.start(timeoutInSeconds: 12) { err in
                     continuation.resume(returning: err == nil)
                 }
             }
-            snap.connected = started
-            snap.transitioning = false
-            snap.vpnState = started ? "connected" : "disconnected"
-            WmimoWidgetStore.recordNativeOverride(vpnStopped: false)
+            let actualStatus = await VpnServiceHandler.shared.getCurrentState()
+            let finalConnected = started && (actualStatus == .connected || actualStatus == .connecting || actualStatus == .reasserting)
+            let isTransitioning = (actualStatus == .connecting || actualStatus == .disconnecting || actualStatus == .reasserting)
+            snap.connected = finalConnected
+            snap.transitioning = isTransitioning
+            snap.vpnState = finalConnected ? "connected" : (isTransitioning ? "connecting" : "disconnected")
+            if !finalConnected {
+                snap.upSpeed = 0
+                snap.downSpeed = 0
+                snap.upSpeedText = "0 B/s"
+                snap.downSpeedText = "0 B/s"
+            }
+            WmimoWidgetStore.recordNativeOverride(vpnStopped: !finalConnected)
         }
 
         WmimoWidgetStore.saveSnapshot(snap)
         WidgetCenter.shared.reloadAllTimelines()
+        if #available(iOS 18.0, *) {
+            ControlCenter.shared.reloadControls(ofKind: wmimoWidgetControl.controlKind)
+        }
         return .result()
     }
 }
@@ -494,6 +606,7 @@ struct ToggleVpnWidgetIntent: AppIntent {
 struct RefreshWmimoWidgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Refresh Wmimo Widget"
     static let description = IntentDescription("Refresh live traffic and proxy node status.")
+    static var openAppWhenRun: Bool { false }
 
     func perform() async throws -> some IntentResult {
         let current = WmimoWidgetStore.loadSnapshot()
@@ -508,9 +621,18 @@ struct RefreshWmimoWidgetIntent: AppIntent {
 struct CycleOutboundModeIntent: AppIntent {
     static let title: LocalizedStringResource = "Cycle Outbound Mode"
     static let description = IntentDescription("Cycle between Rule, Global, and Direct proxy modes.")
+    static var openAppWhenRun: Bool { false }
 
     func perform() async throws -> some IntentResult {
         var snap = WmimoWidgetStore.loadSnapshot()
+        let status = await VpnServiceHandler.shared.getCurrentState()
+        let isConnected = (status != .invalid) ? (status == .connected) : snap.connected
+        if status != .invalid {
+            snap.connected = isConnected
+            snap.transitioning = (status == .connecting || status == .disconnecting || status == .reasserting)
+            snap.vpnState = snap.connected ? "connected" : (snap.transitioning ? "connecting" : "disconnected")
+        }
+
         let cur = snap.mode.lowercased()
         let next: String
         switch cur {
@@ -519,7 +641,7 @@ struct CycleOutboundModeIntent: AppIntent {
         default: next = "rule"
         }
 
-        if snap.connected {
+        if isConnected {
             _ = await WmimoWidgetStore.performCoreHttpRequest(
                 port: snap.controlPort,
                 secret: snap.controlSecret,
@@ -540,6 +662,7 @@ struct CycleOutboundModeIntent: AppIntent {
 struct SetOutboundModeIntent: AppIntent {
     static let title: LocalizedStringResource = "Set Outbound Mode"
     static let description = IntentDescription("Set Wmimo outbound routing mode.")
+    static var openAppWhenRun: Bool { false }
 
     @Parameter(title: "Mode")
     var mode: String
@@ -554,8 +677,16 @@ struct SetOutboundModeIntent: AppIntent {
 
     func perform() async throws -> some IntentResult {
         var snap = WmimoWidgetStore.loadSnapshot()
+        let status = await VpnServiceHandler.shared.getCurrentState()
+        let isConnected = (status != .invalid) ? (status == .connected) : snap.connected
+        if status != .invalid {
+            snap.connected = isConnected
+            snap.transitioning = (status == .connecting || status == .disconnecting || status == .reasserting)
+            snap.vpnState = snap.connected ? "connected" : (snap.transitioning ? "connecting" : "disconnected")
+        }
+
         let target = mode.lowercased()
-        if snap.connected {
+        if isConnected {
             _ = await WmimoWidgetStore.performCoreHttpRequest(
                 port: snap.controlPort,
                 secret: snap.controlSecret,
@@ -576,6 +707,7 @@ struct SetOutboundModeIntent: AppIntent {
 struct SwitchProxyNodeIntent: AppIntent {
     static let title: LocalizedStringResource = "Switch Proxy Node"
     static let description = IntentDescription("Switch the active proxy node in Wmimo.")
+    static var openAppWhenRun: Bool { false }
 
     @Parameter(title: "Group Name")
     var groupName: String
@@ -596,9 +728,16 @@ struct SwitchProxyNodeIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         guard !nodeName.isEmpty else { return .result() }
         var snap = WmimoWidgetStore.loadSnapshot()
+        let status = await VpnServiceHandler.shared.getCurrentState()
+        let isConnected = (status != .invalid) ? (status == .connected) : snap.connected
+        if status != .invalid {
+            snap.connected = isConnected
+            snap.transitioning = (status == .connecting || status == .disconnecting || status == .reasserting)
+            snap.vpnState = snap.connected ? "connected" : (snap.transitioning ? "connecting" : "disconnected")
+        }
         let effectiveGroup = groupName.isEmpty ? (snap.groupName.isEmpty ? "节点选择" : snap.groupName) : groupName
 
-        if snap.connected {
+        if isConnected {
             let allowed = CharacterSet.urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))
             let encodedGroup = effectiveGroup.addingPercentEncoding(withAllowedCharacters: allowed) ?? effectiveGroup
             _ = await WmimoWidgetStore.performCoreHttpRequest(

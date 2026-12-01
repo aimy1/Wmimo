@@ -23,6 +23,7 @@ class TileService : TileService() {
 
         const val VPN_SERVICE_CLASS = "com.wmimo.app.WmimoVpnService"
         const val ACTION_START = "com.wmimo.app.vpn.START"
+        const val ACTION_STARTING = "com.wmimo.app.vpn.STARTING"
         const val ACTION_STOP = "com.wmimo.app.vpn.STOP"
         const val ACTION_START_RESULT = "com.wmimo.app.vpn.START_RESULT"
         const val ACTION_STOPED = "com.wmimo.app.vpn.STOPPED"
@@ -39,16 +40,31 @@ class TileService : TileService() {
         }
     }
 
+    private enum class TileVisualState {
+        ACTIVE,
+        CONNECTING,
+        INACTIVE,
+        UNAVAILABLE
+    }
+
     private var receiverRegistered = false
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
+                ACTION_STARTING -> {
+                    updateTile(TileVisualState.CONNECTING)
+                }
                 ACTION_START_RESULT -> {
                     val err = intent.getStringExtra("err") ?: ""
-                    updateTile(err.isEmpty())
+                    val next = when {
+                        err.isEmpty() -> TileVisualState.ACTIVE
+                        isValid() -> TileVisualState.INACTIVE
+                        else -> TileVisualState.UNAVAILABLE
+                    }
+                    updateTile(next)
                 }
                 ACTION_STOPED -> {
-                    updateTile(false)
+                    updateTile(if (isValid()) TileVisualState.INACTIVE else TileVisualState.UNAVAILABLE)
                 }
                 WmimoWidgetUpdater.ACTION_NATIVE_WIDGET_SYNC -> {
                     update()
@@ -61,6 +77,7 @@ class TileService : TileService() {
         if (!receiverRegistered) {
             val intentFilter = IntentFilter().apply {
                 addAction(ACTION_STOPED)
+                addAction(ACTION_STARTING)
                 addAction(ACTION_START_RESULT)
                 addAction(WmimoWidgetUpdater.ACTION_NATIVE_WIDGET_SYNC)
             }
@@ -85,16 +102,39 @@ class TileService : TileService() {
     }
 
     override fun onClick() {
-        if (isRunning()) {
+        if (isLocked) {
+            unlockAndRun {
+                handleTileClick()
+            }
+            return
+        }
+        handleTileClick()
+    }
+
+    private fun handleTileClick() {
+        if (WmimoVpnService.isServiceRunning ||
+            WmimoVpnService.isStarting ||
+            isServiceRunning(VPN_SERVICE_CLASS)
+        ) {
             val intent = Intent(this, WmimoVpnService::class.java).apply {
                 action = ACTION_STOP
-                putExtra("exitProcess", true)
             }
             startService(intent)
             WmimoWidgetUpdater.recordNativeOverride(this, vpnStopped = true)
             WmimoWidgetUpdater.onVpnServiceStateChanged(this, false)
-            updateTile(false)
+            updateTile(TileVisualState.INACTIVE)
             return
+        }
+
+        if (WmimoVpnService.canStartSilently(this)) {
+            updateTile(TileVisualState.CONNECTING)
+            try {
+                WmimoVpnService.startSilent(this)
+                return
+            } catch (e: Exception) {
+                val stackTrace = e.stackTrace.joinToString(separator = "\n")
+                writeLog("TileService startSilent: exception: $e \n$stackTrace")
+            }
         }
 
         try {
@@ -124,48 +164,57 @@ class TileService : TileService() {
     }
 
     private fun isValid(): Boolean {
-        val snap = WmimoWidgetUpdater.loadSnapshot(this)
-        if (snap.optString("profileId", "").isNotEmpty() ||
-            snap.optString("profileName", "").isNotEmpty()
-        ) {
-            return true
+        return try {
+            if (WmimoWidgetUpdater.loadNativeStartConfig(this) != null) {
+                return true
+            }
+            val snap = WmimoWidgetUpdater.loadSnapshot(this)
+            if (snap.optString("profileId", "").isNotEmpty() ||
+                snap.optString("profileName", "").isNotEmpty()
+            ) {
+                return true
+            }
+            val appDir = File(filesDir, packageName)
+            File(appDir, SERVICE_FILE_NAME).exists() ||
+                File(appDir, PROFILES_CONFIG_NAME).exists() ||
+                File(filesDir, SERVICE_FILE_NAME).exists() ||
+                File(filesDir, PROFILES_CONFIG_NAME).exists()
+        } catch (_: Throwable) {
+            false
         }
-        val appDir = File(filesDir, packageName)
-        if (File(appDir, SERVICE_FILE_NAME).exists() ||
-            File(appDir, PROFILES_CONFIG_NAME).exists() ||
-            File(filesDir, SERVICE_FILE_NAME).exists()
-        ) {
-            return true
-        }
-        return true
     }
 
     private fun update() {
-        if (isRunning()) {
-            updateTile(true)
+        if (WmimoVpnService.isStarting) {
+            updateTile(TileVisualState.CONNECTING)
             return
         }
-        val valid = if (isValid()) false else null
-        updateTile(valid)
+        if (isRunning()) {
+            updateTile(TileVisualState.ACTIVE)
+            return
+        }
+        updateTile(if (isValid()) TileVisualState.INACTIVE else TileVisualState.UNAVAILABLE)
     }
 
-    private fun updateTile(active: Boolean?) {
+    private fun updateTile(visualState: TileVisualState) {
         val snap = WmimoWidgetUpdater.loadSnapshot(this)
         val nodeDisplay = snap.optString("currentNodeDisplay", "").ifEmpty {
             snap.optString("currentNode", "")
         }
 
         qsTile?.apply {
-            state = when (active) {
-                true -> Tile.STATE_ACTIVE
-                false -> Tile.STATE_INACTIVE
-                else -> Tile.STATE_UNAVAILABLE
+            state = when (visualState) {
+                TileVisualState.ACTIVE -> Tile.STATE_ACTIVE
+                TileVisualState.CONNECTING -> Tile.STATE_ACTIVE
+                TileVisualState.INACTIVE -> Tile.STATE_INACTIVE
+                TileVisualState.UNAVAILABLE -> Tile.STATE_UNAVAILABLE
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                subtitle = when (active) {
-                    true -> if (nodeDisplay.isNotEmpty()) nodeDisplay else getString(R.string.tile_connected)
-                    false -> getString(R.string.tile_disconnected)
-                    else -> getString(R.string.tile_unavailable)
+                subtitle = when (visualState) {
+                    TileVisualState.ACTIVE -> if (nodeDisplay.isNotEmpty()) nodeDisplay else getString(R.string.tile_connected)
+                    TileVisualState.CONNECTING -> getString(R.string.tile_connecting)
+                    TileVisualState.INACTIVE -> getString(R.string.tile_disconnected)
+                    TileVisualState.UNAVAILABLE -> getString(R.string.tile_unavailable)
                 }
             }
             icon = Icon.createWithResource(this@TileService, R.drawable.ic_tile)

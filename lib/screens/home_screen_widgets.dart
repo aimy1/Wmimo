@@ -1366,9 +1366,11 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
     initQuickAction();
     final currentProfile = ProfileManager.getCurrent();
     if (currentProfile != null && SettingManager.getConfig().autoConnectAfterLaunch) {
-      await start("launch");
-      final savedMode = ClashSettingManager.getConfigsMode();
-      unawaited(ClashHttpApi.setConfigsMode(savedMode.name));
+      if (!await VPNService.getStarted()) {
+        await start("launch");
+        final savedMode = ClashSettingManager.getConfigsMode();
+        unawaited(ClashHttpApi.setConfigsMode(savedMode.name));
+      }
     }
   }
 
@@ -1423,6 +1425,11 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
           _desiredConnected = null;
         });
         _syncUiStatus();
+      }
+      if (background) {
+        MoveToBackgroundUtils.moveToBackground(
+          duration: const Duration(milliseconds: 300),
+        );
       }
       return;
     }

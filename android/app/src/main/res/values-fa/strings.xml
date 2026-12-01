@@ -3,6 +3,7 @@
     <string name="app_name">Wmimo</string>
     <string name="tile_connected">متصل شد</string>
     <string name="tile_disconnected">قطع شد</string>
+    <string name="tile_connecting">در حال اتصال…</string>
     <string name="tile_unavailable">پیکربندی نشده</string>
     <string name="notif_connected">متصل شد</string>
     <string name="notif_vpn_connected">پروکسی VPN متصل است</string>

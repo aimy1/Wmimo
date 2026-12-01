@@ -500,6 +500,10 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => 'Запуск при включении';
 	@override String get launchAtStartupRunAsAdmin => 'Пожалуйста, перезапустите Wmimo от имени администратора.';
+	@override String get launchAtStartupMacTips => 'Создаёт LaunchAgent пользователя (~/Library/LaunchAgents). В macOS 13+ при необходимости разрешите Wmimo в «Системные настройки → Основные → Объекты входа».';
+	@override String get launchAtStartupLinuxTips => 'Создаёт запись автозапуска XDG (~/.config/autostart). При использовании AppImage храните файл в постоянной папке.';
+	@override String get launchAtStartupOpenSystemSettings => 'Управление автозапуском';
+	@override String get launchAtStartupMacTranslocationError => 'Wmimo запущен из временного пути App Translocation. Переместите Wmimo.app в папку «Программы», прежде чем включать автозапуск.';
 	@override String get tunModeRunAsAdmin => 'Для режима TUN требуются права администратора. Перезапустите приложение от имени администратора';
 	@override String get tunSwitchToSystemProxy => 'Временно переключиться в [Режим системного прокси] для продолжения подключения?';
 	@override String get tunCreateAdapterFailedAdmin => 'Не удалось создать виртуальный сетевой адаптер TUN: Access is denied.\nДля режима TUN требуются права администратора. Нажмите правой кнопкой мыши и выберите 【Запуск от имени администратора】 или отключите режим TUN на главном экране/в настройках ядра и используйте системный прокси.';
@@ -1571,6 +1575,10 @@ extension on TranslationsRu {
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => 'Запуск при включении',
 			'meta.launchAtStartupRunAsAdmin' => 'Пожалуйста, перезапустите Wmimo от имени администратора.',
+			'meta.launchAtStartupMacTips' => 'Создаёт LaunchAgent пользователя (~/Library/LaunchAgents). В macOS 13+ при необходимости разрешите Wmimo в «Системные настройки → Основные → Объекты входа».',
+			'meta.launchAtStartupLinuxTips' => 'Создаёт запись автозапуска XDG (~/.config/autostart). При использовании AppImage храните файл в постоянной папке.',
+			'meta.launchAtStartupOpenSystemSettings' => 'Управление автозапуском',
+			'meta.launchAtStartupMacTranslocationError' => 'Wmimo запущен из временного пути App Translocation. Переместите Wmimo.app в папку «Программы», прежде чем включать автозапуск.',
 			'meta.tunModeRunAsAdmin' => 'Для режима TUN требуются права администратора. Перезапустите приложение от имени администратора',
 			'meta.tunSwitchToSystemProxy' => 'Временно переключиться в [Режим системного прокси] для продолжения подключения?',
 			'meta.tunCreateAdapterFailedAdmin' => 'Не удалось создать виртуальный сетевой адаптер TUN: Access is denied.\nДля режима TUN требуются права администратора. Нажмите правой кнопкой мыши и выберите 【Запуск от имени администратора】 или отключите режим TUN на главном экране/в настройках ядра и используйте системный прокси.',
@@ -1726,12 +1734,12 @@ extension on TranslationsRu {
 			'meta.daysAgo' => ({required Object p}) => '${p} дн. назад',
 			'meta.hoursAgo' => ({required Object p}) => '${p} ч. назад',
 			'meta.lessThanOneHourAgo' => '< 1 часа назад',
+			_ => null,
+		} ?? switch (path) {
 			'meta.inUse' => 'Используется',
 			'meta.remoteSubscription' => 'Удаленная подписка',
 			'meta.noTrafficData' => 'Статистика использования отсутствует',
 			'meta.localProfile' => 'Локальный файл',
-			_ => null,
-		} ?? switch (path) {
 			'meta.viewYamlConfig' => 'Просмотреть YAML-конфиг',
 			'meta.editYamlConfig' => 'Редактировать YAML-конфиг',
 			'meta.copySubscriptionUrl' => 'Скопировать URL подписки',

@@ -215,6 +215,13 @@ import WidgetKit
                   startOptions["sharedConfigPath"] = path as NSString
                 }
                 try manager.connection.startVPNTunnel(options: startOptions)
+                let defaults = UserDefaults(suiteName: self.appGroupId) ?? UserDefaults.standard
+                defaults.removeObject(forKey: "override_vpn_stopped")
+                #if canImport(WidgetKit)
+                if #available(iOS 18.0, *) {
+                  ControlCenter.shared.reloadAllControls()
+                }
+                #endif
                 result(true)
               } catch {
                 result(FlutterError(code: "START_FAILED", message: error.localizedDescription, details: nil))
@@ -226,6 +233,11 @@ import WidgetKit
       case "stopVpnService":
         self.loadVpnManager { manager in
           manager?.connection.stopVPNTunnel()
+          #if canImport(WidgetKit)
+          if #available(iOS 18.0, *) {
+            ControlCenter.shared.reloadAllControls()
+          }
+          #endif
           result(true)
         }
 
@@ -257,10 +269,6 @@ import WidgetKit
   }
 
   private func loadVpnManager(completion: @escaping (NETunnelProviderManager?) -> Void) {
-    if let existing = self.vpnManager {
-      completion(existing)
-      return
-    }
     NETunnelProviderManager.loadAllFromPreferences { [weak self] managers, _ in
       let manager = managers?.first { ($0.protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier == self?.tunnelBundleId }
       self?.vpnManager = manager

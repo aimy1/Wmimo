@@ -48,9 +48,14 @@ struct WmimoWidgetProvider: TimelineProvider {
             if status != .invalid {
                 let liveConnected = (status == .connected)
                 let liveTransitioning = (status == .connecting || status == .disconnecting || status == .reasserting)
-                if status == .connected || status == .connecting || status == .reasserting {
-                    snap.connected = liveConnected
-                    snap.transitioning = liveTransitioning
+                snap.connected = liveConnected
+                snap.transitioning = liveTransitioning
+                snap.vpnState = liveConnected ? "connected" : (liveTransitioning ? "connecting" : "disconnected")
+                if !liveConnected {
+                    snap.upSpeed = 0
+                    snap.downSpeed = 0
+                    snap.upSpeedText = "0 B/s"
+                    snap.downSpeedText = "0 B/s"
                 }
             }
             let now = Date()
@@ -69,6 +74,12 @@ private enum WmimoWidgetUI {
         if snap.connected { return .wmimoGreen }
         if snap.transitioning { return .wmimoCyan }
         return .wmimoGrey
+    }
+
+    static func powerIconColor(for snap: WmimoWidgetSnapshot) -> Color {
+        if snap.connected { return .wmimoGreen }
+        if snap.transitioning { return .wmimoCyan }
+        return .secondary
     }
 
     static func statusText(for snap: WmimoWidgetSnapshot) -> String {
@@ -139,131 +150,170 @@ struct WmimoStatusWidgetView: View {
                 smallView
             }
         }
-        .widgetURL(WmimoWidgetUI.deepLink(action: "open", tab: "home", token: snap.actionToken))
     }
 
     private var smallView: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 0) {
             // Top bar: Status Dot + Status Text + Power Button
-            HStack(spacing: 6) {
-                Circle()
-                    .fill(WmimoWidgetUI.statusColor(for: snap))
-                    .frame(width: 8, height: 8)
+            Button(intent: ToggleVpnWidgetIntent()) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(WmimoWidgetUI.statusColor(for: snap))
+                        .frame(width: 8, height: 8)
 
-                Text(WmimoWidgetUI.statusText(for: snap))
-                    .font(.system(size: 12, weight: .bold))
-                    .lineLimit(1)
-
-                Spacer(minLength: 2)
-
-                Button(intent: ToggleVpnWidgetIntent()) {
-                    Image(systemName: snap.connected ? "power.circle.fill" : "power.circle")
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(snap.connected ? Color.wmimoGreen : Color.secondary)
-                }
-                .buttonStyle(.plain)
-            }
-
-            // Middle: Active Node + Delay
-            VStack(alignment: .leading, spacing: 3) {
-                Text(
-                    snap.effectiveCurrentNodeDisplay.isEmpty
-                        ? snap.label("noNodes", fallback: "No Nodes")
-                        : snap.effectiveCurrentNodeDisplay
-                )
-                .font(.system(size: 13, weight: .bold))
-                .lineLimit(1)
-
-                HStack(spacing: 4) {
-                    Text(
-                        snap.profileName.isEmpty
-                            ? snap.label("noProfile", fallback: "No Profile")
-                            : snap.profileName
-                    )
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    Text(WmimoWidgetUI.statusText(for: snap))
+                        .font(.system(size: 12, weight: .bold))
+                        .lineLimit(1)
 
                     Spacer(minLength: 2)
 
-                    if let delay = snap.currentDelay, delay > 0 {
-                        Text("\(delay) ms")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(WmimoWidgetUI.delayColor(delay))
+                    Image(systemName: snap.connected ? "power.circle.fill" : "power.circle")
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(WmimoWidgetUI.powerIconColor(for: snap))
+                }
+                .padding(.horizontal, 12)
+                .padding(.top, 12)
+                .padding(.bottom, 6)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            // Middle: Active Node + Delay (tap to refresh)
+            Button(intent: RefreshWmimoWidgetIntent()) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(
+                        snap.effectiveCurrentNodeDisplay.isEmpty
+                            ? snap.label("noNodes", fallback: "No Nodes")
+                            : snap.effectiveCurrentNodeDisplay
+                    )
+                    .font(.system(size: 13, weight: .bold))
+                    .lineLimit(1)
+
+                    HStack(spacing: 4) {
+                        Text(
+                            snap.profileName.isEmpty
+                                ? snap.label("noProfile", fallback: "No Profile")
+                                : snap.profileName
+                        )
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+
+                        Spacer(minLength: 2)
+
+                        if let delay = snap.currentDelay, delay > 0 {
+                            Text("\(delay) ms")
+                                .font(.system(size: 10, weight: .bold))
+                                .foregroundStyle(WmimoWidgetUI.delayColor(delay))
+                        }
                     }
                 }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Rectangle())
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
-            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+            .buttonStyle(.plain)
 
-            Spacer(minLength: 0)
-
-            // Bottom: Mode Cycle Pill + Speed
-            HStack(spacing: 6) {
+            // Bottom: Mode Cycle Pill + Speed (tap speed to refresh)
+            HStack(spacing: 0) {
                 Button(intent: CycleOutboundModeIntent()) {
                     Text(WmimoWidgetUI.modeLabel(for: snap))
                         .font(.system(size: 10, weight: .bold))
                         .foregroundStyle(Color.wmimoCyan)
                         .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
+                        .padding(.vertical, 4)
                         .background(Color.wmimoCyan.opacity(0.15), in: Capsule())
+                        .padding(.leading, 12)
+                        .padding(.trailing, 4)
+                        .padding(.top, 6)
+                        .padding(.bottom, 12)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
 
-                Spacer(minLength: 2)
-
-                Text(snap.connected ? "↓ \(snap.downSpeedText)" : "0 B/s")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(snap.connected ? Color.wmimoCyan : Color.secondary)
-                    .lineLimit(1)
+                Button(intent: RefreshWmimoWidgetIntent()) {
+                    Text(snap.connected ? "↓ \(snap.downSpeedText)" : "0 B/s")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(snap.connected ? Color.wmimoCyan : Color.secondary)
+                        .lineLimit(1)
+                        .padding(.leading, 4)
+                        .padding(.trailing, 12)
+                        .padding(.top, 6)
+                        .padding(.bottom, 12)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
         }
     }
 
     private var mediumView: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 0) {
             // Left Column: Status + Toggle + Mode Selector
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 6) {
-                    Circle()
-                        .fill(WmimoWidgetUI.statusColor(for: snap))
-                        .frame(width: 8, height: 8)
-                    Text(WmimoWidgetUI.statusText(for: snap))
-                        .font(.system(size: 13, weight: .bold))
-                        .lineLimit(1)
-                    Spacer()
-                    Button(intent: RefreshWmimoWidgetIntent()) {
+            VStack(alignment: .leading, spacing: 0) {
+                Button(intent: RefreshWmimoWidgetIntent()) {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(WmimoWidgetUI.statusColor(for: snap))
+                            .frame(width: 8, height: 8)
+                        Text(WmimoWidgetUI.statusText(for: snap))
+                            .font(.system(size: 13, weight: .bold))
+                            .lineLimit(1)
+                        Spacer()
                         Image(systemName: "arrow.clockwise")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(.secondary)
                     }
-                    .buttonStyle(.plain)
+                    .padding(.leading, 12)
+                    .padding(.trailing, 6)
+                    .padding(.top, 12)
+                    .padding(.bottom, 6)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
 
                 Button(intent: ToggleVpnWidgetIntent()) {
                     HStack(spacing: 6) {
                         Image(systemName: snap.connected ? "shield.fill" : "shield.slash")
                             .font(.system(size: 14, weight: .semibold))
                         Text(
-                            snap.connected
-                                ? snap.label("tapToDisconnect", fallback: "Disconnect")
-                                : snap.label("tapToConnect", fallback: "Connect")
+                            snap.transitioning
+                                ? snap.label("connecting", fallback: "Connecting")
+                                : (snap.connected
+                                    ? snap.label("tapToDisconnect", fallback: "Disconnect")
+                                    : snap.label("tapToConnect", fallback: "Connect"))
                         )
                         .font(.system(size: 12, weight: .bold))
                         .lineLimit(1)
                     }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(.vertical, 8)
-                    .foregroundStyle(snap.connected ? Color.white : Color.primary)
+                    .foregroundStyle(
+                        snap.connected
+                            ? Color.white
+                            : (snap.transitioning ? Color.wmimoCyan : Color.primary)
+                    )
                     .background(
-                        snap.connected ? Color.wmimoGreen : Color.primary.opacity(0.08),
+                        snap.connected
+                            ? Color.wmimoGreen
+                            : (snap.transitioning ? Color.wmimoCyan.opacity(0.16) : Color.primary.opacity(0.08)),
                         in: RoundedRectangle(cornerRadius: 10)
                     )
+                    .padding(.leading, 12)
+                    .padding(.trailing, 6)
+                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-
-                Spacer(minLength: 0)
 
                 // 3 Mode pills
                 HStack(spacing: 4) {
@@ -273,70 +323,83 @@ struct WmimoStatusWidgetView: View {
                             Text(WmimoWidgetUI.modeLabel(for: snap, mode: m))
                                 .font(.system(size: 10, weight: .bold))
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 4)
+                                .padding(.vertical, 6)
                                 .foregroundStyle(isSelected ? Color.wmimoCyan : Color.secondary)
                                 .background(
                                     isSelected ? Color.wmimoCyan.opacity(0.16) : Color.primary.opacity(0.05),
                                     in: RoundedRectangle(cornerRadius: 6)
                                 )
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                     }
                 }
+                .padding(.leading, 12)
+                .padding(.trailing, 6)
+                .padding(.top, 6)
+                .padding(.bottom, 12)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            // Right Column: Active Node + Profile + Speed
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text(snap.label("statusTitle", fallback: "Node Status"))
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    if let delay = snap.currentDelay, delay > 0 {
-                        Text("\(delay) ms")
+            // Right Column: Active Node + Profile + Speed (tap to refresh)
+            Button(intent: RefreshWmimoWidgetIntent()) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text(snap.label("statusTitle", fallback: "Node Status"))
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        if let delay = snap.currentDelay, delay > 0 {
+                            Text("\(delay) ms")
+                                .font(.system(size: 10.5, weight: .bold))
+                                .foregroundStyle(WmimoWidgetUI.delayColor(delay))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color.primary.opacity(0.06), in: Capsule())
+                        }
+                    }
+
+                    Text(
+                        snap.effectiveCurrentNodeDisplay.isEmpty
+                            ? snap.label("noNodes", fallback: "No Nodes")
+                            : snap.effectiveCurrentNodeDisplay
+                    )
+                    .font(.system(size: 13.5, weight: .bold))
+                    .lineLimit(1)
+
+                    Text(
+                        snap.profileName.isEmpty
+                            ? snap.label("noProfile", fallback: "No Profile")
+                            : snap.profileName
+                    )
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+
+                    Spacer(minLength: 0)
+
+                    HStack {
+                        Label(snap.connected ? snap.downSpeedText : "0 B/s", systemImage: "arrow.down")
                             .font(.system(size: 10.5, weight: .bold))
-                            .foregroundStyle(WmimoWidgetUI.delayColor(delay))
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.primary.opacity(0.06), in: Capsule())
+                            .foregroundStyle(Color.wmimoCyan)
+                            .lineLimit(1)
+                        Spacer()
+                        Label(snap.connected ? snap.upSpeedText : "0 B/s", systemImage: "arrow.up")
+                            .font(.system(size: 10.5, weight: .semibold))
+                            .foregroundStyle(Color.wmimoAmber)
+                            .lineLimit(1)
                     }
                 }
-
-                Text(
-                    snap.effectiveCurrentNodeDisplay.isEmpty
-                        ? snap.label("noNodes", fallback: "No Nodes")
-                        : snap.effectiveCurrentNodeDisplay
-                )
-                .font(.system(size: 13.5, weight: .bold))
-                .lineLimit(1)
-
-                Text(
-                    snap.profileName.isEmpty
-                        ? snap.label("noProfile", fallback: "No Profile")
-                        : snap.profileName
-                )
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-
-                Spacer(minLength: 0)
-
-                HStack {
-                    Label(snap.connected ? snap.downSpeedText : "0 B/s", systemImage: "arrow.down")
-                        .font(.system(size: 10.5, weight: .bold))
-                        .foregroundStyle(Color.wmimoCyan)
-                        .lineLimit(1)
-                    Spacer()
-                    Label(snap.connected ? snap.upSpeedText : "0 B/s", systemImage: "arrow.up")
-                        .font(.system(size: 10.5, weight: .semibold))
-                        .foregroundStyle(Color.wmimoAmber)
-                        .lineLimit(1)
-                }
+                .padding(10)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
+                .padding(.leading, 6)
+                .padding(.trailing, 12)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Rectangle())
             }
-            .padding(10)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
+            .buttonStyle(.plain)
         }
     }
 }
@@ -354,6 +417,7 @@ struct wmimoWidget: Widget {
         .configurationDisplayName("Wmimo · Node Status")
         .description("View VPN connection status, active node latency, and toggle proxy in one tap.")
         .supportedFamilies([.systemSmall, .systemMedium])
+        .contentMarginsDisabled()
     }
 }
 
@@ -366,15 +430,20 @@ struct WmimoTrafficWidgetView: View {
     private var snap: WmimoWidgetSnapshot { entry.snapshot }
 
     var body: some View {
-        Group {
-            switch family {
-            case .systemMedium:
-                mediumTrafficView
-            default:
-                smallTrafficView
+        Button(intent: RefreshWmimoWidgetIntent()) {
+            Group {
+                switch family {
+                case .systemMedium:
+                    mediumTrafficView
+                default:
+                    smallTrafficView
+                }
             }
+            .padding(12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .contentShape(Rectangle())
         }
-        .widgetURL(WmimoWidgetUI.deepLink(action: "open", tab: "connections", token: snap.actionToken))
+        .buttonStyle(.plain)
     }
 
     private var smallTrafficView: some View {
@@ -387,12 +456,9 @@ struct WmimoTrafficWidgetView: View {
                     .font(.system(size: 11.5, weight: .bold))
                     .lineLimit(1)
                 Spacer()
-                Button(intent: RefreshWmimoWidgetIntent()) {
-                    Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                }
-                .buttonStyle(.plain)
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
             }
 
             VStack(alignment: .leading, spacing: 4) {
@@ -454,12 +520,9 @@ struct WmimoTrafficWidgetView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
 
-                Button(intent: RefreshWmimoWidgetIntent()) {
-                    Image(systemName: "arrow.clockwise.circle.fill")
-                        .font(.system(size: 18))
-                        .foregroundStyle(Color.wmimoCyan)
-                }
-                .buttonStyle(.plain)
+                Image(systemName: "arrow.clockwise.circle.fill")
+                    .font(.system(size: 18))
+                    .foregroundStyle(Color.wmimoCyan)
             }
 
             // Two Speed Cards
@@ -546,6 +609,7 @@ struct WmimoTrafficWidget: Widget {
         .configurationDisplayName("Wmimo · Live Traffic")
         .description("Monitor real-time upload/download speeds, session traffic, and plan quota.")
         .supportedFamilies([.systemSmall, .systemMedium])
+        .contentMarginsDisabled()
     }
 }
 
@@ -558,22 +622,28 @@ struct WmimoQuickSwitchWidgetView: View {
     private var snap: WmimoWidgetSnapshot { entry.snapshot }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            // Header: Dot + Profile Title + 3 Mode Buttons + Power Toggle
-            HStack(spacing: 5) {
-                Circle()
-                    .fill(WmimoWidgetUI.statusColor(for: snap))
-                    .frame(width: 8, height: 8)
+        VStack(alignment: .leading, spacing: 0) {
+            // Header: Dot + Profile Title (tap to refresh) + 3 Mode Buttons + Power Toggle
+            HStack(spacing: 4) {
+                Button(intent: RefreshWmimoWidgetIntent()) {
+                    HStack(spacing: 5) {
+                        Circle()
+                            .fill(WmimoWidgetUI.statusColor(for: snap))
+                            .frame(width: 8, height: 8)
 
-                Text(
-                    snap.profileName.isEmpty
-                        ? snap.label("quickSwitchTitle", fallback: "Quick Switch")
-                        : snap.profileName
-                )
-                .font(.system(size: 12.5, weight: .bold))
-                .lineLimit(1)
-
-                Spacer(minLength: 4)
+                        Text(
+                            snap.profileName.isEmpty
+                                ? snap.label("quickSwitchTitle", fallback: "Quick Switch")
+                                : snap.profileName
+                        )
+                        .font(.system(size: 12.5, weight: .bold))
+                        .lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 4)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
 
                 ForEach(["rule", "global", "direct"], id: \.self) { m in
                     let active = snap.mode.lowercased() == m
@@ -581,12 +651,13 @@ struct WmimoQuickSwitchWidgetView: View {
                         Text(WmimoWidgetUI.modeLabel(for: snap, mode: m))
                             .font(.system(size: 10, weight: .bold))
                             .padding(.horizontal, 7)
-                            .padding(.vertical, 3.5)
+                            .padding(.vertical, 5)
                             .foregroundStyle(active ? Color.wmimoCyan : Color.secondary)
                             .background(
                                 active ? Color.wmimoCyan.opacity(0.16) : Color.primary.opacity(0.06),
                                 in: Capsule()
                             )
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                 }
@@ -594,107 +665,141 @@ struct WmimoQuickSwitchWidgetView: View {
                 Button(intent: ToggleVpnWidgetIntent()) {
                     Image(systemName: snap.connected ? "power.circle.fill" : "power.circle")
                         .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(snap.connected ? Color.wmimoGreen : Color.secondary)
+                        .foregroundStyle(WmimoWidgetUI.powerIconColor(for: snap))
+                        .padding(4)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
+            .padding(.horizontal, 12)
+            .padding(.top, 12)
+            .padding(.bottom, 6)
 
             // Nodes Grid (4 slots on Medium, 6 slots on Large)
             let maxSlots = (family == .systemLarge) ? 6 : 4
             let displayNodes = Array(snap.nodes.prefix(maxSlots))
 
-            if displayNodes.isEmpty {
-                HStack {
-                    Spacer()
-                    Text(snap.label("noNodes", fallback: "No Nodes"))
-                        .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                }
-                .frame(maxHeight: .infinity)
-                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
-            } else {
-                let columns = [
-                    GridItem(.flexible(), spacing: 6),
-                    GridItem(.flexible(), spacing: 6)
-                ]
-                LazyVGrid(columns: columns, spacing: 6) {
-                    ForEach(displayNodes, id: \.name) { item in
-                        let isSelected = item.selected || (!snap.currentNode.isEmpty && item.name == snap.currentNode)
-                        Button(
-                            intent: SwitchProxyNodeIntent(
-                                groupName: snap.groupName,
-                                nodeName: item.name
-                            )
-                        ) {
-                            HStack(spacing: 4) {
-                                Text(item.effectiveDisplayName)
-                                    .font(.system(size: 11.5, weight: .bold))
-                                    .foregroundStyle(.primary)
-                                    .lineLimit(1)
-                                Spacer(minLength: 2)
-                                if let d = item.delay, d > 0 {
-                                    Text("\(d)ms")
-                                        .font(.system(size: 9.5, weight: .bold))
-                                        .foregroundStyle(WmimoWidgetUI.delayColor(d))
-                                }
-                            }
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 8)
-                            .frame(maxWidth: .infinity)
-                            .background(
-                                isSelected ? Color.wmimoCyan.opacity(0.16) : Color.primary.opacity(0.05),
-                                in: RoundedRectangle(cornerRadius: 10)
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 10)
-                                    .stroke(
-                                        isSelected ? Color.wmimoCyan : Color.clear,
-                                        lineWidth: 1.2
-                                    )
-                            )
+            Group {
+                if displayNodes.isEmpty {
+                    Button(intent: RefreshWmimoWidgetIntent()) {
+                        HStack {
+                            Spacer()
+                            Text(snap.label("noNodes", fallback: "No Nodes"))
+                                .font(.system(size: 12))
+                                .foregroundStyle(.secondary)
+                            Spacer()
                         }
-                        .buttonStyle(.plain)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    let columns = [
+                        GridItem(.flexible(), spacing: 6),
+                        GridItem(.flexible(), spacing: 6)
+                    ]
+                    LazyVGrid(columns: columns, spacing: 6) {
+                        ForEach(displayNodes, id: \.name) { item in
+                            let isSelected = item.selected || (!snap.currentNode.isEmpty && item.name == snap.currentNode)
+                            Button(
+                                intent: SwitchProxyNodeIntent(
+                                    groupName: snap.groupName,
+                                    nodeName: item.name
+                                )
+                            ) {
+                                HStack(spacing: 4) {
+                                    Text(item.effectiveDisplayName)
+                                        .font(.system(size: 11.5, weight: .bold))
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(1)
+                                    Spacer(minLength: 2)
+                                    if let d = item.delay, d > 0 {
+                                        Text("\(d)ms")
+                                            .font(.system(size: 9.5, weight: .bold))
+                                            .foregroundStyle(WmimoWidgetUI.delayColor(d))
+                                    }
+                                }
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 8)
+                                .frame(maxWidth: .infinity)
+                                .background(
+                                    isSelected ? Color.wmimoCyan.opacity(0.16) : Color.primary.opacity(0.05),
+                                    in: RoundedRectangle(cornerRadius: 10)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .stroke(
+                                            isSelected ? Color.wmimoCyan : Color.clear,
+                                            lineWidth: 1.2
+                                        )
+                                )
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
                 }
             }
+            .padding(.horizontal, 12)
+            .padding(.bottom, (family == .systemLarge && !snap.profiles.isEmpty) ? 6 : 12)
 
             // On systemLarge, also display Quick Profile Switch Strip
             if family == .systemLarge && !snap.profiles.isEmpty {
                 Spacer(minLength: 0)
-                Divider()
                 VStack(alignment: .leading, spacing: 5) {
+                    Divider()
                     Text(snap.label("switchProfile", fallback: "Switch Profile"))
                         .font(.system(size: 10.5, weight: .semibold))
                         .foregroundStyle(.secondary)
 
                     HStack(spacing: 6) {
                         ForEach(Array(snap.profiles.prefix(3)), id: \.id) { prof in
-                            Link(
-                                destination: WmimoWidgetUI.deepLink(
-                                    action: "switch-profile",
-                                    profileId: prof.id,
-                                    token: snap.actionToken
-                                )
-                            ) {
-                                Text(prof.name)
-                                    .font(.system(size: 11, weight: .semibold))
-                                    .lineLimit(1)
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 5)
-                                    .frame(maxWidth: .infinity)
-                                    .foregroundStyle(prof.selected ? Color.wmimoCyan : Color.primary)
-                                    .background(
-                                        prof.selected ? Color.wmimoCyan.opacity(0.16) : Color.primary.opacity(0.05),
-                                        in: RoundedRectangle(cornerRadius: 8)
+                            if prof.selected {
+                                Button(intent: RefreshWmimoWidgetIntent()) {
+                                    Text(prof.name)
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .lineLimit(1)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 5)
+                                        .frame(maxWidth: .infinity)
+                                        .foregroundStyle(Color.wmimoCyan)
+                                        .background(
+                                            Color.wmimoCyan.opacity(0.16),
+                                            in: RoundedRectangle(cornerRadius: 8)
+                                        )
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                            } else {
+                                Link(
+                                    destination: WmimoWidgetUI.deepLink(
+                                        action: "switch-profile",
+                                        profileId: prof.id,
+                                        token: snap.actionToken
                                     )
+                                ) {
+                                    Text(prof.name)
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .lineLimit(1)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 5)
+                                        .frame(maxWidth: .infinity)
+                                        .foregroundStyle(Color.primary)
+                                        .background(
+                                            Color.primary.opacity(0.05),
+                                            in: RoundedRectangle(cornerRadius: 8)
+                                        )
+                                        .contentShape(Rectangle())
+                                }
                             }
                         }
                     }
                 }
+                .padding(.horizontal, 12)
+                .padding(.bottom, 12)
             }
         }
-        .widgetURL(WmimoWidgetUI.deepLink(action: "open", tab: "proxies", token: snap.actionToken))
     }
 }
 
@@ -711,5 +816,6 @@ struct WmimoQuickSwitchWidget: Widget {
         .configurationDisplayName("Wmimo · Quick Switch")
         .description("Switch proxy nodes, outbound routing modes, and profiles directly from your home screen.")
         .supportedFamilies([.systemMedium, .systemLarge])
+        .contentMarginsDisabled()
     }
 }

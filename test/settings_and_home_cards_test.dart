@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wmimo/app/modules/setting_manager.dart';
@@ -50,6 +52,10 @@ void main() {
         // Surfaced entries
         expect(find.text(zh.meta.settingApp), findsOneWidget);
         expect(find.text(zh.meta.settingCore), findsOneWidget);
+        if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
+          expect(find.text(zh.meta.launchAtStartup), findsOneWidget);
+          expect(find.byType(Switch), findsAtLeastNWidgets(1));
+        }
         expect(find.textContaining('Beta'), findsAtLeastNWidgets(1));
         expect(find.text(zh.dns.geoAssetsTitle), findsOneWidget);
         expect(find.text(zh.meta.networkDiagnostics), findsOneWidget);
