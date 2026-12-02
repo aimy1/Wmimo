@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | Установщик (`.exe`), Portable (`.zip`) | Системный прокси без прав, Wintun WHQL TUN (Админ), UWP Loopback, трей со скоростью, горячие клавиши |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`, Portable (`.zip`) | Безопасная авторизация сервиса/TUN, адаптивная иконка меню, iCloud Drive, глобальные клавиши |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / TUN, системный прокси, GTK3 интерфейс, глобальные горячие клавиши |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | Раздельные ABI и Universal `.apk` | Горячее переключение прокси по приложениям без рестарта ядра, контроль оптимизации батареи, плитка QS |
-| **iOS** | `arm64` | Неподписанный `.ipa` (TrollStore / Sideload) | Network Extension VPN и синхронизация iCloud Drive ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | Раздельные ABI и Universal `.apk` (`standard` для GitHub Release и `fdroid` для F-Droid / IzzyOnDroid FOSS) | Горячее переключение прокси по приложениям без рестарта ядра, контроль оптимизации батареи, нативные виджеты рабочего стола и плитка QS |
+| **iOS** | `arm64` | Неподписанный `.ipa` (TrollStore / Sideload) | Network Extension VPN, нативные виджеты рабочего стола, переключатель Пункта управления и синхронизация iCloud Drive ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > Скачивайте релизы на [GitHub Releases](https://github.com/aimy1/Wmimo/releases) и проверяйте подписи APK (SHA-256) / Wintun по [SECURITY.md](SECURITY.md).
 
@@ -69,8 +69,8 @@
 | **Диагностика (`NetCheck`)** | 5-этапный параллельный конвейер (фильтрация TUN-адаптеров, проверка DNS и Fake-IP, порты, прокси/TUN, рукопожатие) + автоисправление |
 | **Тест скорости (`SpeedTest`)** | Многопоточная загрузка/отдача HTTP, точный Ping/Jitter, живой график скорости, оценки сценариев и задержки серверов |
 | **Резервное копирование** | WebDAV, iCloud Drive, локальный/URL `.zip`, включая `chain_proxies.json`, предварительная распаковка в буфер и защита от Zip-Slip |
-| **UI и телеметрия** | Светлая/тёмная темы, менеджер карточек главной страницы, автоповорот включён по умолчанию, маска IP |
-| **Приватность и 9 языков** | Ноль трекеров и рекламных SDK, **9 языков × 898 ключей (100%)** и 9 локализованных политик конфиденциальности |
+| **UI и телеметрия** | Светлая/тёмная темы, менеджер карточек главной страницы, постоянная карточка статистики трафика в левой боковой панели для десктопа (`SidebarTrafficCard`), новый 2-шаговый онбординг, минималистичная страница пожертвований, автоповорот включён по умолчанию, маска IP |
+| **Приватность и 10 языков** | Ноль трекеров и рекламных SDK, **10 языков × 998 ключей (100%)** (включая `Deutsch`) и 10 локализованных политик конфиденциальности и пользовательских соглашений (`assets/txts/`) |
 
 ---
 
@@ -105,15 +105,20 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Release: flutter build {windows|macos|linux} --release
+# Android: flutter build apk --flavor standard --release
+# Android F-Droid (FOSS): flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+- **Центр документации разработчика**: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md) (8 руководств по настройке с нуля и 26 подробных гайдов по всем модулям) · **Сборка для F-Droid**: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)
 
 ---
 
 ## Производительность и тесты
 
 - **Парсинг подписок**: `~30 670 узлов/с` (`5 000` узлов за `~163 мс` в Isolate).
-- **Покрытие i18n**: **9/9 языков × 898 ключей = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
+- **Покрытие i18n**: **10/10 языков × 998 ключей = 100.0%** + 10 локализованных политик конфиденциальности (`assets/txts/`).
+- **Статический анализ**: `flutter analyze lib test third_party/libclash_vpn_service`.
 
 Подробный отчёт: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 

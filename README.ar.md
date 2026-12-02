@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | مثبت (`.exe`)، نسخة محمولة (`.zip`) | وكيل نظام بدون صلاحيات، Wintun WHQL TUN (مسؤول)، أداة UWP، شريط مهام متكيف، اختصارات عامة |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`، محمولة (`.zip`) | تفويض خدمة آمن/TUN، أيقونة شريط قوائم متكيفة، مزامنة iCloud Drive، اختصارات عامة |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / TUN، وكيل النظام، واجهة GTK3، اختصارات عامة |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ملفات APK حسب المعمارية ونسخة شاملة `.apk` | تبديل فوري لوكيل التطبيقات دون إعادة تشغيل النواة، استثناء البطارية، لوحة الإعدادات السريعة |
-| **iOS** | `arm64` | ملف `.ipa` غير موقع (TrollStore / Sideload) | نفق Network Extension VPN ومزامنة iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ملفات APK حسب المعمارية ونسخة شاملة `.apk` (بنكهتي `standard` لـ GitHub Release و`fdroid` مفتوحة المصدر بالكامل لـ F-Droid / IzzyOnDroid) | تبديل فوري لوكيل التطبيقات دون إعادة تشغيل النواة، استثناء البطارية، ودجات الشاشة الرئيسية الأصلية ولوحة الإعدادات السريعة |
+| **iOS** | `arm64` | ملف `.ipa` غير موقع (TrollStore / Sideload) | نفق Network Extension VPN، ودجات الشاشة الرئيسية الأصلية، اختصار مركز التحكم ومزامنة iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > حمّل الإصدارات من [GitHub Releases](https://github.com/aimy1/Wmimo/releases) وتحقق من بصمات APK SHA-256 وWintun في [SECURITY.md](SECURITY.md).
 
@@ -69,8 +69,8 @@
 | **تشخيص الشبكة (`NetCheck`)** | فحص متزامن من 5 مراحل (تصفية محولات TUN، فحص DNS وFake-IP، المنافذ، الوكيل/TUN، العقدة النشطة) + إصلاح تلقائي بضغطة واحدة |
 | **اختبار السرعة (`SpeedTest`)** | تحميل/رفع متعدد المسارات، قياس Ping/Jitter دقيق، منحنى سرعة حي، تقييم الاستخدام، وفحص زمن استجابة الخوادم |
 | **النسخ الاحتياطي والمزامنة** | WebDAV وiCloud Drive وتصدير/استيراد `.zip` مع `chain_proxies.json`، استخراج تجريبي آمن وحماية Zip-Slip |
-| **الواجهة والمراقبة** | الوضع الفاتح والداكن، إدارة بطاقات الرئيسية، تدوير الشاشة مفعّل افتراضياً، إخفاء عنوان IP |
-| **الخصوصية و9 لغات** | بدون أي حزم تتبع أو إعلانات؛ **9 لغات × 898 مفتاحاً (100%)** مع 9 سياسات خصوصية مترجمة |
+| **الواجهة والمراقبة** | الوضع الفاتح والداكن، إدارة بطاقات الرئيسية، بطاقة إحصائيات حركة البيانات الفورية الثابتة في الشريط الجانبي لسطح المكتب (`SidebarTrafficCard`)، مسار ترحيب جديد من خطوتين، صفحة تبرع عصرية بسيطة، تدوير الشاشة مفعّل افتراضياً، إخفاء عنوان IP |
+| **الخصوصية و10 لغات** | بدون أي حزم تتبع أو إعلانات؛ **10 لغات × 998 مفتاحاً (100%)** (بما في ذلك `Deutsch`) مع 10 سياسات خصوصية واتفاقيات مستخدم مترجمة (`assets/txts/`) |
 
 ---
 
@@ -105,15 +105,20 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Release: flutter build {windows|macos|linux} --release
+# Android: flutter build apk --flavor standard --release
+# Android F-Droid (FOSS): flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+- **مركز توثيق التطوير**: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md) (يضم 8 شروحات للبناء من الصفر و26 دليلاً تفصيلياً لجميع الوحدات) · **دليل بناء F-Droid**: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)
 
 ---
 
 ## معايير الأداء والتحقق
 
 - **سرعة التحليل**: `~30,670 عقدة/ث` (`5,000` عقدة خلال `~163 ms`).
-- **اكتمال اللغات**: **9/9 لغات × 898 مفتاحاً = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
+- **اكتمال اللغات**: **10/10 لغات × 998 مفتاحاً = 100.0%** + 10 سياسات خصوصية مترجمة (`assets/txts/`).
+- **التحليل الساكن**: `flutter analyze lib test third_party/libclash_vpn_service`.
 
 تفاصيل الاختبارات: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 

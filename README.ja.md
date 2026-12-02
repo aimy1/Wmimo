@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | インストーラー (`.exe`)、ポータブル (`.zip`) | 権限不要のシステムプロキシ、WHQL 署名 Wintun TUN、UWP ループバック免除、トレイ速度表示、グローバルホットキー |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`、ポータブル (`.zip`) | 安全な特権ヘルパー/TUN、メニューバー適応アイコン、iCloud Drive 同期、グローバルホットキー |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / サービス権限 TUN、システムプロキシ、GTK3 デスクトップ統合、グローバルホットキー |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ABI 分割 APK・ユニバーサル `.apk` | 無停止アプリ別プロキシホットスワップ、バッテリー最適化除外チェック、クイック設定タイル、フォアグラウンド通知 |
-| **iOS** | `arm64` | 未署名 `.ipa`（TrollStore / サイドロード） | Network Extension VPN トンネル・iCloud 同期（[Apple 開発ガイド](dev-docs/APPLE_DEVELOPMENT.md)参照） |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ABI 分割 APK・ユニバーサル `.apk`（`standard` GitHub Release / `fdroid` F-Droid・IzzyOnDroid 純ソース FOSS フレーバー対応） | 無停止アプリ別プロキシホットスワップ、バッテリー最適化除外チェック、クイック設定タイル、フォアグラウンド通知、ネイティブホーム画面ウィジェット |
+| **iOS** | `arm64` | 未署名 `.ipa`（TrollStore / サイドロード） | Network Extension VPN トンネル、コントロールセンター クイックトグル、ホーム画面ウィジェット、iCloud 同期（[Apple 開発ガイド](dev-docs/APPLE_DEVELOPMENT.md)参照） |
 
 > 公式バイナリは [GitHub Releases](https://github.com/aimy1/Wmimo/releases) から入手し、[SECURITY.md](SECURITY.md) の APK SHA-256 フィンガープリントで検証できます。
 
@@ -69,8 +69,8 @@
 | **ネットワーク診断 (`NetCheck`)** | 2段階5ステップ並列診断（仮想 TUN 除外、DNS/Fake-IP 判定、ポート・プロキシ整合、出口 204 テスト）+ ドメイン調査 + ワンクリック修復 |
 | **速度測定 (`SpeedTest`)** | マルチストリーム計測、安定 Ping/Jitter、リアルタイム送受信波形グラフ、用途別評価（ゲーム/8K/通話）、CDN 遅延一括測定 |
 | **バックアップと同期** | WebDAV / iCloud Drive / ZIP インポート・エクスポート（`chain_proxies.json` 含む一時展開検証 & Zip-Slip 防御） |
-| **UI・テレメトリ監視** | ライト/ダーク両テーマ、ホームカード管理、画面自動回転デフォルト有効、IP・ISP プライバシーマスク表示 |
-| **プライバシー＆9言語対応** | 広告・追跡 SDK ゼロ、**9言語 × 898 キー（100%一致）**、9言語プライバシーポリシー搭載 |
+| **UI・テレメトリ監視** | ライト/ダーク両テーマ、ホームカード管理、デスクトップ左サイドバー常駐リアルタイム通信量カード（`SidebarTrafficCard`）、新 2 ステップ初回オンボーディング、モダンでミニマルな寄付ページ、画面自動回転デフォルト有効、IP・ISP プライバシーマスク表示 |
+| **プライバシー＆10言語対応** | 広告・追跡 SDK ゼロ、**10言語 × 998 キー（100%一致）**（`Deutsch` 含む）、10言語プライバシーポリシー＆利用規約（`assets/txts/`）搭載 |
 
 ---
 
@@ -105,15 +105,21 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Release (Desktop): flutter build {windows|macos|linux} --release
+# Release (Android): flutter build apk --flavor standard --release
+# F-Droid (FOSS):    flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+- **開発者ドキュメントハブ**: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md)（ゼロからの構築チュートリアル 8 編 ＋ 全モジュール詳細実装ガイド 26 編）
+- **F-Droid ビルド＆提出ガイド**: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)
 
 ---
 
 ## ベンチマークと品質検証
 
 - **サブスクリプション解析**: `~30,670 ノード/秒`（5,000 ノードを ~163 ms でバックグラウンド解析）。
-- **多言語カバレッジ**: **9言語 × 898 キー = 100.0%**（[dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)）。
+- **多言語カバレッジ**: **10/10 言語 × 998 キー = 100.0% カバレッジ** ＋ 10言語プライバシーポリシー（`assets/txts/`）（[dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)）。
+- **静的解析・ローカル検証**: `flutter analyze lib test third_party/libclash_vpn_service`、`flutter test` を実行。
 
 詳細手順: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)
 

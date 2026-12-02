@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | Installer (`.exe`), Portable (`.zip`) | Unprivileged System Proxy, WHQL-signed Wintun TUN (Admin), UWP Loopback helper, Dark/Light Tray & live speed, Global Hotkeys |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg` Installer, Portable (`.zip`) | Privileged service authorization (`osascript` env-safe), System Proxy & TUN, adaptive Menu Bar icon, iCloud Drive sync, Global Hotkeys |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / privileged service TUN, System Proxy, GTK3 desktop shell, Global Hotkeys |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | Split ABI & Universal `.apk` | Live hot-swap Per-App Proxy (Whitelist/Blacklist + presets), Battery Optimization Keep-Alive, Quick Settings Tile, Foreground notification |
-| **iOS** | `arm64` | Unsigned `.ipa` (TrollStore / Sideload) | Network Extension VPN tunnel & iCloud Drive backup sync (see [Apple Dev Guide](dev-docs/APPLE_DEVELOPMENT.md)) |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | `standard` (GitHub Release) & `fdroid` (F-Droid / IzzyOnDroid pure-source FOSS) Split ABI & Universal `.apk` | Live hot-swap Per-App Proxy (Whitelist/Blacklist + presets), Battery Optimization Keep-Alive, Home Screen Widget, Quick Settings Tile, Foreground notification |
+| **iOS** | `arm64` | Unsigned `.ipa` (TrollStore / Sideload) | Network Extension VPN tunnel, Home Screen Widget & Control Center quick toggle, iCloud Drive backup sync (see [Apple Dev Guide](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > Download official binaries from [GitHub Releases](https://github.com/aimy1/Wmimo/releases) and verify Android APK SHA-256 / Wintun signatures against [SECURITY.md](SECURITY.md).
 
@@ -69,8 +69,8 @@
 | **Network Diagnostics (`NetCheck`)** | 2-phase concurrent 5-step pipeline (NIC/gateway ignoring virtual TUN NICs, DNS & Fake-IP `198.18.0.0/15`, Core/Ports, Proxy/TUN, Active Node 204 probe) + Domain Query + One-Click Auto-Repair |
 | **Speed Test Engine (`SpeedTest`)** | Multi-stream HTTP download/upload, steady Ping & Jitter, real-time dual-series waveform chart, scenario grades (`Gaming / 8K / Calls`), concurrent CDN latency badges, proxy pre-flight check |
 | **Backup & Sync** | WebDAV, iCloud Drive (iOS/macOS), local & URL `.zip` export/restore; includes `chain_proxies.json`, optional-file resilience, pre-staged atomic restore & Zip-Slip protection |
-| **Micro-Card UI & Telemetry** | Light & OLED Dark themes, customizable Home Cards Manager, Auto-Orientation enabled by default, multi-span Bezier traffic wave (`1m–60m`), egress IP/Geo/ISP with privacy masking |
-| **Privacy & Localization** | Zero telemetry/analytics SDKs, strict local execution, **10 languages × 998 keys (100% parity)** plus dedicated 10-language Privacy Policy & User Agreement views |
+| **Micro-Card UI & Telemetry** | Light & OLED Dark themes, customizable Home Cards Manager, persistent desktop left-sidebar live traffic stats card (`SidebarTrafficCard`), new two-step onboarding flow & modern minimalist Donate page, Auto-Orientation enabled by default, multi-span Bezier traffic wave (`1m–60m`), egress IP/Geo/ISP with privacy masking |
+| **Privacy & Localization** | Zero telemetry/analytics SDKs, strict local execution, **10 languages × 998 keys (100% parity)** (including `Deutsch`) plus dedicated 10-language Privacy Policy & User Agreement views (`assets/txts/`) |
 
 ---
 
@@ -106,8 +106,12 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Desktop Release: flutter build {windows|macos|linux} --release
+# Android Release: flutter build apk --flavor standard --release
+# F-Droid Pure-Source Build: flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+> Full Developer Documentation Hub: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md) (8 from-scratch tutorials & 26 module deep-dive guides) · F-Droid build & submission guide: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md).
 
 ---
 
@@ -115,8 +119,8 @@ flutter run
 
 - **Subscription Parsing**: `~30,670 nodes/s` — `5,000` multi-protocol nodes parsed & grouped in `~163 ms` inside a background Isolate.
 - **Format Fast-Path**: `SubscriptionConverter.isClashYaml` detects `1,000` nodes in `~1.4 ms`.
-- **i18n Parity**: **10/10 locales × 998 keys = 100.0% coverage** (`0` missing keys, `0` empty values) + 10 localized Privacy Policies (`assets/txts/`).
-- **Reproduce Locally**: Run `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`, `flutter test test/benchmark_profile_scale_test.dart`, `flutter test test/i18n_integrity_test.dart`, and `dart run tool/verify_i18n.dart`.
+- **i18n Parity**: **10/10 locales × 998 keys = 100.0% coverage** (`0` missing keys, `0` empty values) + 10 localized Privacy Policies & User Agreements (`assets/txts/`).
+- **Reproduce Locally**: Run `flutter analyze lib test third_party/libclash_vpn_service`, `flutter test test/benchmark_profile_scale_test.dart`, `flutter test test/i18n_integrity_test.dart`, and `dart run tool/verify_i18n.dart`.
 
 Full benchmark methodology & hardware details: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 

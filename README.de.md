@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | Installer (`.exe`), Portabel (`.zip`) | Systemproxy ohne Adminrechte, WHQL-signiertes Wintun TUN (Admin), UWP-Loopback-Helfer, Hell/Dunkel-Tray & Live-Tempo, Globale Tastenkürzel |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg` Installer, Portabel (`.zip`) | Privilegierte Dienstautorisierung (`osascript`), Systemproxy & TUN, adaptives Menüleisten-Symbol, iCloud-Drive-Sync, Globale Tastenkürzel |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / privilegierter Dienst für TUN, Systemproxy, GTK3-Desktop-Shell, Globale Tastenkürzel |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | Split-ABI & Universal `.apk` (inkl. F-Droid-FOSS-Flavor) | Live-Hot-Swap App-Proxy (Positiv-/Negativliste + Vorlagen), Akkuoptimierungs-Schutz, Schnelleinstellungs-Kachel, Startbildschirm-Widgets |
-| **iOS** | `arm64` | Unsignierte `.ipa` (TrollStore / Sideload) | Network-Extension-VPN-Tunnel, Startbildschirm-Widgets & iCloud-Drive-Backup (siehe [Apple Dev Guide](dev-docs/APPLE_DEVELOPMENT.md)) |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | Split-ABI & Universal `.apk` (`standard` GitHub Release & `fdroid` F-Droid / IzzyOnDroid reiner Quellcode-FOSS-Build) | Live-Hot-Swap App-Proxy (Positiv-/Negativliste + Vorlagen), Akkuoptimierungs-Schutz, Schnelleinstellungs-Kachel, Startbildschirm-Widgets |
+| **iOS** | `arm64` | Unsignierte `.ipa` (TrollStore / Sideload) | Network-Extension-VPN-Tunnel, Startbildschirm-Widgets, Kontrollzentrum-Schnellschalter & iCloud-Drive-Backup (siehe [Apple Dev Guide](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > Laden Sie offizielle Binärdateien von [GitHub Releases](https://github.com/aimy1/Wmimo/releases) herunter und prüfen Sie die Android-APK-SHA-256-Fingerabdrücke sowie Wintun-Hinweise anhand von [SECURITY.md](SECURITY.md).
 
@@ -69,8 +69,8 @@
 | **Netzwerkdiagnose (`NetCheck`)** | 2-phasige parallele 5-Stufen-Diagnose (NIC/Gateway ohne virtuelle TUN-Adapter, DNS & Fake-IP `198.18.0.0/15`, Kern/Ports, Proxy/TUN, Aktiver-Knoten-204-Test) + Domain-Abfrage + 1-Klick-Reparatur |
 | **Geschwindigkeitstest (`SpeedTest`)** | Multi-Stream-HTTP-Download/-Upload, stabiler Ping & Jitter, Echtzeit-Zweikanal-Wellenform, Szenario-Bewertungen (`Gaming / 8K / Konferenzen`), parallele CDN-Latenzanzeige, Proxy-Vorabprüfung |
 | **Backup & Synchronisation** | WebDAV, iCloud Drive (iOS/macOS), lokaler & URL-`.zip`-Export/-Wiederherstellung; umfasst `chain_proxies.json`, fehlertolerante optionale Dateien, atomare Wiederherstellung & Zip-Slip-Schutz |
-| **Mikrokarten-UI & Live-Statistik** | Heller & OLED-dunkler Modus, anpassbarer Karten-Manager, Desktop-Seitenleisten-Datenverkehr, Multi-Span-Bézier-Kurve (`1m–60m`), Ausgangs-IP/Geo/ISP mit Datenschutz-Maskierung |
-| **Datenschutz & Lokalisierung** | Null Telemetrie-/Analyse-SDKs, rein lokale Ausführung, **10 Sprachen × 998 Schlüssel (100 % Abdeckung)** inkl. 10-sprachiger Datenschutzrichtlinie & Nutzungsbedingungen |
+| **Mikrokarten-UI & Live-Statistik** | Heller & OLED-dunkler Modus, anpassbarer Karten-Manager, permanenter Desktop-Seitenleisten-Datenverkehr (`SidebarTrafficCard`), neuer 2-Schritt-Erststart-Onboarding-Flow, moderne minimalistische Spendenseite, Multi-Span-Bézier-Kurve (`1m–60m`), Ausgangs-IP/Geo/ISP mit Datenschutz-Maskierung |
+| **Datenschutz & Lokalisierung** | Null Telemetrie-/Analyse-SDKs, rein lokale Ausführung, **10 Sprachen × 998 Schlüssel (100 % Abdeckung)** (inkl. `Deutsch`) sowie 10-sprachige Datenschutzrichtlinie & Nutzungsbedingungen (`assets/txts/`) |
 
 ---
 
@@ -106,8 +106,13 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Release (Desktop): flutter build {windows|macos|linux} --release
+# Release (Android): flutter build apk --flavor standard --release
+# F-Droid (FOSS):    flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+- **Entwickler-Dokumentationszentrum**: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md) (8 Schritt-für-Schritt-Tutorials von Grund auf & 26 tiefgehende Modul-Implementierungsleitfäden)
+- **F-Droid-Build- & Einreichungsleitfaden**: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)
 
 ---
 

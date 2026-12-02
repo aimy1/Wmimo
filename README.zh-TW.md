@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | 安裝程式 (`.exe`)、可攜壓縮檔 (`.zip`) | 免權限系統代理、WHQL 簽章 Wintun TUN（系統管理員）、UWP 迴環豁免、深淺色同步系統匣與即時網速、全域快速鍵 |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg` 映像檔、可攜壓縮檔 (`.zip`) | 安全服務授權與 TUN、系統代理、自適應選單列圖示、iCloud Drive 雲端同步、全域快速鍵 |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / 服務授權 TUN 模式、系統代理、GTK3 桌面整合、全域快速鍵 |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | 分架構 APK 與通用版 `.apk` | 不斷線分應用代理熱切換（黑白名單 + 免授權預設）、電池最佳化保活偵測、快速設定磚、前景通知控制 |
-| **iOS** | `arm64` | 未簽章 `.ipa`（TrollStore / 側載） | Network Extension VPN 通道、iCloud Drive 備份同步（詳見 [Apple 開發指南](dev-docs/APPLE_DEVELOPMENT.md)） |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | `standard`（GitHub Release）與 `fdroid`（F-Droid / IzzyOnDroid 純原始碼 FOSS 建置）雙風味（分架構 & 通用 `.apk`） | 不斷線分應用代理熱切換（黑白名單 + 免授權預設）、電池最佳化保活偵測、原生桌面小工具、快速設定磚、前景通知控制 |
+| **iOS** | `arm64` | 未簽章 `.ipa`（TrollStore / 側載） | Network Extension VPN 通道、原生桌面小工具與控制中心快速開關、iCloud Drive 備份同步（詳見 [Apple 開發指南](dev-docs/APPLE_DEVELOPMENT.md)） |
 
 > 請至 [GitHub Releases](https://github.com/aimy1/Wmimo/releases) 下載對應安裝檔，並參考 [SECURITY.md](SECURITY.md) 驗證 Android APK SHA-256 憑證指紋與 Wintun 簽章。
 
@@ -69,8 +69,8 @@
 | **網路鏈路診斷 (`NetCheck`)** | 兩階段 5 步並發體檢（過濾虛擬 TUN 網卡、DNS 與 Fake-IP 偵測、核心連接埠、代理/TUN 對齊、真實出口 204 握手含備援）+ 並發單網域排查 + 一鍵自癒 |
 | **內建網路測速 (`SpeedTest`)** | 多執行緒 HTTP 下載/上傳測速、穩態 Ping 與抖動採樣、即時雙線頻寬波形圖、場景評級（電競/8K/視訊）、並發節點延遲標記與代理前置檢查 |
 | **備份與雲端同步** | 支援 WebDAV、iCloud Drive、本機與 URL `.zip` 匯出還原；納入 `chain_proxies.json`，具備預解壓暫存驗證與 Zip-Slip 防護 |
-| **微卡片 UI 與監控** | 淺色/深黑雙主題、首頁卡片管理、預設開啟螢幕自動旋轉、1m–60m 貝茲流量波紋圖、出口 IP 歸屬與隱私遮罩卡片 |
-| **零遙測與 9 國語言** | 零廣告與分析遙測 SDK，純本機運作；**9 語言 × 898 詞條 100% 對齊**，並內建全 9 語系獨立《隱私權政策》與《使用者協議》 |
+| **微卡片 UI 與監控** | 淺色/深黑雙主題、首頁卡片管理、桌面端左側邊欄常駐即時流量統計卡片（`SidebarTrafficCard`）、全新兩步首次引導流與現代極簡捐助頁、預設開啟螢幕自動旋轉、1m–60m 貝茲流量波紋圖、出口 IP 歸屬與隱私遮罩卡片 |
+| **零遙測與 10 國語言** | 零廣告與分析遙測 SDK，純本機運作；**10 種語言 × 998 個詞條（100% 對齊）**（含德語 `Deutsch`），並內建全 10 語系獨立《隱私權政策》與《使用者協議》（`assets/txts/`） |
 
 ---
 
@@ -106,8 +106,12 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# 桌面端 Release: flutter build {windows|macos|linux} --release
+# Android Release: flutter build apk --flavor standard --release
+# F-Droid 純原始碼建置: flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+> 完整開發文件中心：[dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md)（包含 8 篇從零搭建教學與 26 篇全模組深度實作指南）· F-Droid 純原始碼建置與提交指南：[dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)。
 
 ---
 
@@ -115,8 +119,8 @@ flutter run
 
 - **訂閱解析吞吐**：`~30,670 節點/秒`（背景 Isolate 解析 `5,000` 節點僅需 `~163 ms`）。
 - **格式快速判斷**：`isClashYaml` 檢測 `1,000` 節點僅需 `~1.4 ms`。
-- **i18n 完整度**：**9 語系 × 898 詞條 = 100.0%**，且 9 語系《隱私權政策》全數齊全。
-- **本機驗證**：執行 `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`、`flutter test test/benchmark_profile_scale_test.dart`、`flutter test test/i18n_integrity_test.dart` 與 `dart run tool/verify_i18n.dart`。
+- **i18n 完整度**：**10/10 語系 × 998 詞條 = 100.0% 覆蓋率**，且 10 語系《隱私權政策》與《使用者協議》（`assets/txts/`）全數齊全。
+- **本機驗證**：執行 `flutter analyze lib test third_party/libclash_vpn_service`、`flutter test test/benchmark_profile_scale_test.dart`、`flutter test test/i18n_integrity_test.dart` 與 `dart run tool/verify_i18n.dart`。
 
 完整基準報告請參閱 [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)。
 

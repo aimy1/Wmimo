@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | 설치 파일(`.exe`), 포터블(`.zip`) | 비권한 시스템 프록시, WHQL Wintun TUN, UWP 루프백, 트레이 속도 및 테마 동기화, 전역 단축키 |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`, 포터블(`.zip`) | 안전한 서비스 권한 상승/TUN, 적응형 메뉴 막대 아이콘, iCloud Drive 동기화, 전역 단축키 |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / 서비스 TUN, 시스템 프록시, GTK3 데스크톱 통합, 전역 단축키 |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ABI 분할 APK 및 유니버설 `.apk` | 무중단 앱별 프록시 핫스왑, 배터리 최적화 제외 확인, 빠른 설정 타일, 포그라운드 알림 |
-| **iOS** | `arm64` | 미서명 `.ipa` (TrollStore / 사이드로딩) | Network Extension VPN 및 iCloud 동기화 ([Apple 개발 가이드](dev-docs/APPLE_DEVELOPMENT.md)) |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ABI 분할 APK 및 유니버설 `.apk` (`standard` GitHub Release 및 `fdroid` F-Droid / IzzyOnDroid 순수 소스 FOSS 플레이버 지원) | 무중단 앱별 프록시 핫스왑, 배터리 최적화 제외 확인, 빠른 설정 타일, 포그라운드 알림, 네이티브 홈 화면 위젯 |
+| **iOS** | `arm64` | 미서명 `.ipa` (TrollStore / 사이드로딩) | Network Extension VPN, 제어 센터 빠른 토글, 홈 화면 위젯 및 iCloud 동기화 ([Apple 개발 가이드](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > [GitHub Releases](https://github.com/aimy1/Wmimo/releases)에서 다운로드하고 [SECURITY.md](SECURITY.md)에서 APK SHA-256 지문을 확인하세요.
 
@@ -69,8 +69,8 @@
 | **네트워크 진단 (`NetCheck`)** | 2단계 5항목 병렬 진단(가상 TUN 제외, DNS/Fake-IP 점검, 포트, 프록시/TUN, 출구 204 핸드셰이크) + 도메인 검사 + 원클릭 자동 복구 |
 | **속도 측정 (`SpeedTest`)** | 다중 스트림 HTTP 속도 측정, 안정적 Ping/Jitter, 실시간 송수신 파형 그래프, 시나리오 등급, CDN 지연시간 배지 |
 | **백업 및 동기화** | WebDAV, iCloud Drive, 로컬/URL `.zip` 백업(체인 프록시 포함, 임시 스테이징 검증 및 Zip-Slip 차단) |
-| **UI 및 모니터링** | 라이트/다크 테마, 홈 카드 관리, 화면 회전 기본 활성화, 1m–60m 트래픽 차트, 출구 IP 마스킹 |
-| **개인정보 및 9개 언어** | 텔레메트리/광고 SDK 제로, **9개 언어 × 898개 키 100% 일치** 및 9개 언어 개인정보 처리방침 |
+| **UI 및 모니터링** | 라이트/다크 테마, 홈 카드 관리, 데스크톱 좌측 사이드바 상시 실시간 트래픽 통계 카드(`SidebarTrafficCard`), 새로운 2단계 초기 온보딩 플로우, 모던 미니멀 후원 페이지, 화면 회전 기본 활성화, 1m–60m 트래픽 차트, 출구 IP 마스킹 |
+| **개인정보 및 10개 언어** | 텔레메트리/광고 SDK 제로, **10개 언어 × 998개 키 100% 일치**(`Deutsch` 포함) 및 10개 언어 개인정보 처리방침·이용약관(`assets/txts/`) |
 
 ---
 
@@ -105,15 +105,21 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Release (Desktop): flutter build {windows|macos|linux} --release
+# Release (Android): flutter build apk --flavor standard --release
+# F-Droid (FOSS):    flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+- **전체 개발 문서 허브**: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md) (처음부터 구축하는 튜토리얼 8편 및 전체 모듈 심층 구현 가이드 26편 포함)
+- **F-Droid 빌드 및 제출 가이드**: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)
 
 ---
 
 ## 성능 벤치마크 및 검증
 
 - **구독 파싱**: `~30,670 노드/초` (백그라운드 Isolate에서 `5,000` 노드 `~163 ms` 처리).
-- **국제화 커버리지**: **9개 언어 × 898개 키 = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
+- **국제화 커버리지**: **10/10 언어 × 998개 키 = 100.0% 커버리지** + 10개 언어 개인정보 처리방침(`assets/txts/`) ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
+- **정적 분석 및 로컬 검증**: `flutter analyze lib test third_party/libclash_vpn_service` 및 `flutter test` 실행.
 
 자세한 방법론: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)
 

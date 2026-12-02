@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | نصاب (`.exe`)، نسخه قابل‌حمل (`.zip`) | پروکسی سیستم بدون دسترسی ادمین، Wintun WHQL TUN، ابزار UWP، سینی با سرعت زنده، کلیدهای میانبر |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`، قابل‌حمل (`.zip`) | احراز هویت امن سرویس/TUN، آیکون تطبیقی نوار منو، همگام‌سازی iCloud Drive، کلیدهای میانبر |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / TUN، پروکسی سیستم، پوسته GTK3، کلیدهای میانبر |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | APK تفکیک‌شده و نسخه جامع `.apk` | تغییر زنده پروکسی برنامه‌ای بدون ری‌استارت هسته، معافیت بهینه‌سازی باتری، کاشی تنظیمات سریع |
-| **iOS** | `arm64` | `.ipa` امضانشده (TrollStore / Sideload) | تونل VPN اکستنشن شبکه و همگام‌سازی iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | APK تفکیک‌شده و نسخه جامع `.apk` (با دو نسخه `standard` برای GitHub Release و `fdroid` کاملاً متن‌باز برای F-Droid / IzzyOnDroid) | تغییر زنده پروکسی برنامه‌ای بدون ری‌استارت هسته، معافیت بهینه‌سازی باتری، ویجت‌های بومی صفحه اصلی و کاشی تنظیمات سریع |
+| **iOS** | `arm64` | `.ipa` امضانشده (TrollStore / Sideload) | تونل VPN اکستنشن شبکه، ویجت‌های بومی صفحه اصلی، کلید سریع مرکز کنترل و همگام‌سازی iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > فایل‌های رسمی را از [GitHub Releases](https://github.com/aimy1/Wmimo/releases) دریافت کرده و اثرانگشت SHA-256 را با [SECURITY.md](SECURITY.md) تطبیق دهید.
 
@@ -69,8 +69,8 @@
 | **عیب‌یابی شبکه (`NetCheck`)** | پایپ‌لاین هم‌زمان ۵ مرحله‌ای (فیلتر TUN مجازی، بررسی DNS و Fake-IP، پورت‌ها، پروکسی/TUN، گره خروجی) + تعمیر خودکار |
 | **تست سرعت (`SpeedTest`)** | تست چندجریانی HTTP، سنجش دقیق Ping/Jitter، نمودار موجی لحظه‌ای، رتبه‌بندی کاربردی و تاخیر سرورها |
 | **پشتیبان‌گیری و همگام‌سازی** | WebDAV، iCloud Drive، فایل `.zip` شامل `chain_proxies.json` با بررسی موقت پیش از بازیابی و محافظت Zip-Slip |
-| **رابط کاربری و مانیتورینگ** | پوسته روشن/تاریک، مدیریت کارت‌های خانه، چرخش خودکار صفحه به‌طور پیش‌فرض، ماسک حریم خصوصی IP |
-| **حریم خصوصی و ۹ زبان** | بدون SDK تبلیغاتی/تله‌متری؛ **۹ زبان × ۸۹۸ کلید (۱۰۰٪)** به همراه ۹ سیاست حریم خصوصی بومی |
+| **رابط کاربری و مانیتورینگ** | پوسته روشن/تاریک، مدیریت کارت‌های خانه، کارت ثابت آمار ترافیک لحظه‌ای در نوار کناری دسکتاپ (`SidebarTrafficCard`)، جریان راهنمای اولیه دومرحله‌ای جدید، صفحه حمایت مالی مدرن و مینیمال، چرخش خودکار صفحه به‌طور پیش‌فرض، ماسک حریم خصوصی IP |
+| **حریم خصوصی و ۱۰ زبان** | بدون SDK تبلیغاتی/تله‌متری؛ **۱۰ زبان × ۹۹۸ کلید (۱۰۰٪)** (شامل `Deutsch`) به همراه ۱۰ سیاست حریم خصوصی و توافق‌نامه کاربری بومی (`assets/txts/`) |
 
 ---
 
@@ -105,15 +105,20 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Release: flutter build {windows|macos|linux} --release
+# Android: flutter build apk --flavor standard --release
+# Android F-Droid (FOSS): flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+- **مرکز مستندات توسعه**: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md) (شامل ۸ آموزش راه‌اندازی از صفر و ۲۶ راهنمای عمیق پیاده‌سازی تمام ماژول‌ها) · **راهنمای ساخت F-Droid**: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)
 
 ---
 
 ## معیارهای کارایی و آزمون‌ها
 
 - **سرعت پردازش گره**: `~30,670 گره/ثانیه` (`5,000` گره در `~163 ms`).
-- **پوشش زبان‌ها**: **۹/۹ زبان × ۸۹۸ کلید = ۱۰۰.۰٪** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
+- **پوشش زبان‌ها**: **۱۰/۱۰ زبان × ۹۹۸ کلید = ۱۰۰.۰٪** + ۱۰ سیاست حریم خصوصی بومی (`assets/txts/`).
+- **تحلیل ایستای کد**: `flutter analyze lib test third_party/libclash_vpn_service`.
 
 جزئیات روش‌شناسی: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 

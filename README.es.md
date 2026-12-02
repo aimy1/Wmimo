@@ -50,8 +50,8 @@
 | **Windows** | `x64`, `arm64` | Instalador (`.exe`), Portable (`.zip`) | Proxy del sistema sin elevación, Wintun TUN firmado WHQL (Admin), exención UWP, bandeja adaptable, atajos globales |
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`, Portable (`.zip`) | Autorización segura de servicio/TUN, icono en barra de menú, iCloud Drive, atajos globales |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / TUN, Proxy del sistema, interfaz GTK3, atajos globales |
-| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | APKs por ABI y Universal `.apk` | Proxy por App en caliente sin reiniciar núcleo, optimización de batería, ajuste rápido QS |
-| **iOS** | `arm64` | `.ipa` sin firmar (TrollStore / Sideload) | Túnel VPN Network Extension y sincronización iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
+| **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | APKs por ABI y Universal `.apk` (`standard` en GitHub Release y `fdroid` FOSS puro para F-Droid / IzzyOnDroid) | Proxy por App en caliente sin reiniciar núcleo, optimización de batería, widgets nativos de pantalla de inicio y ajuste rápido QS |
+| **iOS** | `arm64` | `.ipa` sin firmar (TrollStore / Sideload) | Túnel VPN Network Extension, widgets nativos de pantalla de inicio, interruptor en el Centro de Control y sincronización iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > Descargue los binarios desde [GitHub Releases](https://github.com/aimy1/Wmimo/releases) y verifique las firmas APK (SHA-256) y Wintun en [SECURITY.md](SECURITY.md).
 
@@ -69,8 +69,8 @@
 | **Diagnóstico (`NetCheck`)** | Pipeline concurrente de 5 pasos (filtra adaptadores TUN, DNS/Fake-IP, puertos, proxy/TUN, nodo activo) + consulta de dominio y autorreparación |
 | **Test de Velocidad (`SpeedTest`)** | Descarga/subida multihilo HTTP, Ping/Jitter estable, gráfico de ondas en vivo, calificación por uso y latencia de servidores CDN |
 | **Copias y Sincronización** | WebDAV, iCloud Drive, exportación/restauración `.zip` con `chain_proxies.json`, verificación previa y protección Zip-Slip |
-| **UI Personalizable** | Temas claro/oscuro, gestor de tarjetas en inicio, rotación automática habilitada por defecto, máscara de IP |
-| **Privacidad e Idiomas** | Cero SDKs de telemetría/publicidad; **9 idiomas × 898 claves (100%)** y 9 políticas de privacidad locales |
+| **UI Personalizable** | Temas claro/oscuro, gestor de tarjetas en inicio, tarjeta fija de tráfico en tiempo real en la barra lateral de escritorio (`SidebarTrafficCard`), nuevo flujo de bienvenida en 2 pasos, página minimalista de donaciones, rotación automática habilitada por defecto, máscara de IP |
+| **Privacidad e Idiomas** | Cero SDKs de telemetría/publicidad; **10 idiomas × 998 claves (100%)** (incluido `Deutsch`) y 10 políticas de privacidad y términos de uso locales (`assets/txts/`) |
 
 ---
 
@@ -105,15 +105,20 @@ git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
 flutter pub get && dart run slang
 dart run tool/download_all_cores.dart
 flutter run
-# Release: flutter build {windows|macos|linux|apk} --release
+# Release: flutter build {windows|macos|linux} --release
+# Android: flutter build apk --flavor standard --release
+# Android F-Droid (FOSS): flutter build apk --flavor fdroid --dart-define=FDROID=true --release
 ```
+
+- **Documentación de Desarrollo**: [dev-docs/DEVELOPMENT.md](dev-docs/DEVELOPMENT.md) (incluye 8 tutoriales desde cero y 26 guías detalladas de todos los módulos) · **Guía de compilación F-Droid**: [dev-docs/FDROID_SUBMISSION.md](dev-docs/FDROID_SUBMISSION.md)
 
 ---
 
 ## Rendimiento y Verificación
 
 - **Análisis de nodos**: `~30,670 nodos/s` (`5,000` nodos en `~163 ms` vía Isolate).
-- **Cobertura i18n**: **9/9 idiomas × 898 claves = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
+- **Cobertura i18n**: **10/10 idiomas × 998 claves = 100.0%** + 10 políticas de privacidad locales (`assets/txts/`).
+- **Análisis estático**: `flutter analyze lib test third_party/libclash_vpn_service`.
 
 Metodología completa en [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 
