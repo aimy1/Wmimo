@@ -105,7 +105,7 @@ void main() {
       expect(recipe, contains('tool/prepare_fdroid_source.sh'));
       expect(recipe, contains('tool/build_mihomo_android.sh'));
 
-      expect(File('docs/FDROID_SUBMISSION.md').existsSync(), isTrue);
+      expect(File('dev-docs/FDROID_SUBMISSION.md').existsSync(), isTrue);
     });
 
     test('Fastlane metadata exists for en-US and zh-CN within length limits', () {

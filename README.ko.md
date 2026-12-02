@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`, 포터블(`.zip`) | 안전한 서비스 권한 상승/TUN, 적응형 메뉴 막대 아이콘, iCloud Drive 동기화, 전역 단축키 |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / 서비스 TUN, 시스템 프록시, GTK3 데스크톱 통합, 전역 단축키 |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ABI 분할 APK 및 유니버설 `.apk` | 무중단 앱별 프록시 핫스왑, 배터리 최적화 제외 확인, 빠른 설정 타일, 포그라운드 알림 |
-| **iOS** | `arm64` | 미서명 `.ipa` (TrollStore / 사이드로딩) | Network Extension VPN 및 iCloud 동기화 ([Apple 개발 가이드](docs/APPLE_DEVELOPMENT.md)) |
+| **iOS** | `arm64` | 미서명 `.ipa` (TrollStore / 사이드로딩) | Network Extension VPN 및 iCloud 동기화 ([Apple 개발 가이드](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > [GitHub Releases](https://github.com/aimy1/Wmimo/releases)에서 다운로드하고 [SECURITY.md](SECURITY.md)에서 APK SHA-256 지문을 확인하세요.
 
@@ -87,7 +87,7 @@
 
 - **Windows**: 일반 브라우징은 시스템 프록시, TUN 모드는 관리자 권한 실행이 필요합니다. `portable` 폴더 생성 시 포터블 모드로 동작합니다.
 - **Android**: 배터리 최적화 제외 설정을 권장하며, 앱별 프록시는 연결 중에도 즉시 핫스왑 적용됩니다.
-- **iOS**: 미서명 `.ipa`로 배포됩니다([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).
+- **iOS**: 미서명 `.ipa`로 배포됩니다([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).
 
 </details>
 
@@ -113,9 +113,9 @@ flutter run
 ## 성능 벤치마크 및 검증
 
 - **구독 파싱**: `~30,670 노드/초` (백그라운드 Isolate에서 `5,000` 노드 `~163 ms` 처리).
-- **국제화 커버리지**: **9개 언어 × 898개 키 = 100.0%** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+- **국제화 커버리지**: **9개 언어 × 898개 키 = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
 
-자세한 방법론: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+자세한 방법론: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)
 
 ---
 
@@ -133,7 +133,7 @@ flutter run
 - **인증서 및 서명 검증**: [SECURITY.md](SECURITY.md)
 - **GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).
 - Rust 크레이트: 단독 [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE), Wmimo 배포 시 GPL-3.0.
-- 서드파티 고지: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)
+- 서드파티 고지: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)
 
 ---
 

@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`, Portable (`.zip`) | Autorización segura de servicio/TUN, icono en barra de menú, iCloud Drive, atajos globales |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / TUN, Proxy del sistema, interfaz GTK3, atajos globales |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | APKs por ABI y Universal `.apk` | Proxy por App en caliente sin reiniciar núcleo, optimización de batería, ajuste rápido QS |
-| **iOS** | `arm64` | `.ipa` sin firmar (TrollStore / Sideload) | Túnel VPN Network Extension y sincronización iCloud ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)) |
+| **iOS** | `arm64` | `.ipa` sin firmar (TrollStore / Sideload) | Túnel VPN Network Extension y sincronización iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > Descargue los binarios desde [GitHub Releases](https://github.com/aimy1/Wmimo/releases) y verifique las firmas APK (SHA-256) y Wintun en [SECURITY.md](SECURITY.md).
 
@@ -87,7 +87,7 @@
 
 - **Windows**: El proxy del sistema no requiere privilegios; ejecute como administrador para modo TUN. Use la carpeta `portable` para modo portátil.
 - **Android**: Excluya Wmimo de la optimización de batería; los cambios de Proxy por App se aplican en vivo.
-- **iOS**: Distribuido como `.ipa` sin firmar ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).
+- **iOS**: Distribuido como `.ipa` sin firmar ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).
 
 </details>
 
@@ -113,9 +113,9 @@ flutter run
 ## Rendimiento y Verificación
 
 - **Análisis de nodos**: `~30,670 nodos/s` (`5,000` nodos en `~163 ms` vía Isolate).
-- **Cobertura i18n**: **9/9 idiomas × 898 claves = 100.0%** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+- **Cobertura i18n**: **9/9 idiomas × 898 claves = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
 
-Metodología completa en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Metodología completa en [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 
 ---
 
@@ -133,7 +133,7 @@ Metodología completa en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 - **Autenticidad de Binarios**: [SECURITY.md](SECURITY.md)
 - Bajo licencia **GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).
 - Rust Crates: [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE) independientes; GPL-3.0 junto con Wmimo.
-- Componentes de terceros: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)
+- Componentes de terceros: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)
 
 ---
 

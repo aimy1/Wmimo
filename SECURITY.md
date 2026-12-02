@@ -76,7 +76,7 @@ Wmimo complies with all applicable open-source licenses:
 1. **Main Client**: Licensed under **GNU General Public License v3.0 or later** ([LICENSE](LICENSE)).
 2. **Rust Workspace Crates**: Dual-licensed under [MIT](rust/LICENSE-MIT) OR [Apache-2.0](rust/LICENSE-APACHE) when used standalone, and GPL-3.0 when distributed with Wmimo.
 3. **Core Proxy Engine**: Mihomo (MetaCubeX) under GPL-3.0-or-later.
-4. **Third-Party Components**: Complete attribution and license texts are detailed in [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) and [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md).
+4. **Third-Party Components**: Complete attribution and license texts are detailed in [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) and [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md).
 5. **In-App Display**: In the application, navigate to **Settings ➔ About ➔ License (开源许可证)** to interactively browse all third-party license notices.
 
 ---

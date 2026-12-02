@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg` Installer, Portable (`.zip`) | Privileged service authorization (`osascript` env-safe), System Proxy & TUN, adaptive Menu Bar icon, iCloud Drive sync, Global Hotkeys |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / privileged service TUN, System Proxy, GTK3 desktop shell, Global Hotkeys |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | Split ABI & Universal `.apk` | Live hot-swap Per-App Proxy (Whitelist/Blacklist + presets), Battery Optimization Keep-Alive, Quick Settings Tile, Foreground notification |
-| **iOS** | `arm64` | Unsigned `.ipa` (TrollStore / Sideload) | Network Extension VPN tunnel & iCloud Drive backup sync (see [Apple Dev Guide](docs/APPLE_DEVELOPMENT.md)) |
+| **iOS** | `arm64` | Unsigned `.ipa` (TrollStore / Sideload) | Network Extension VPN tunnel & iCloud Drive backup sync (see [Apple Dev Guide](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > Download official binaries from [GitHub Releases](https://github.com/aimy1/Wmimo/releases) and verify Android APK SHA-256 / Wintun signatures against [SECURITY.md](SECURITY.md).
 
@@ -88,7 +88,7 @@
 - **Windows**: Use **System Proxy Mode** without elevation, or right-click **Run as administrator** for WHQL Wintun **TUN Mode**. Create a `portable` folder beside `wmimo.exe` (or toggle Portable Mode in settings) for self-contained storage.
 - **Android**: Grant VPN permission on first connect. In Settings, whitelist Wmimo from **Battery Optimization** for background keep-alive and configure **Per-App Proxy** (live hot-swap supported without reconnecting core).
 - **macOS & Linux**: TUN mode requests one-time service authorization via secure stdin (`sudo -S`) or system prompt (`osascript` / `pkexec`).
-- **iOS**: Distributed as unsigned `.ipa` for TrollStore or personal sideloading; see [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md) for App Group & signing details.
+- **iOS**: Distributed as unsigned `.ipa` for TrollStore or personal sideloading; see [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md) for App Group & signing details.
 
 </details>
 
@@ -118,7 +118,7 @@ flutter run
 - **i18n Parity**: **10/10 locales × 998 keys = 100.0% coverage** (`0` missing keys, `0` empty values) + 10 localized Privacy Policies (`assets/txts/`).
 - **Reproduce Locally**: Run `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`, `flutter test test/benchmark_profile_scale_test.dart`, `flutter test test/i18n_integrity_test.dart`, and `dart run tool/verify_i18n.dart`.
 
-Full benchmark methodology & hardware details: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Full benchmark methodology & hardware details: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 
 ---
 
@@ -136,7 +136,7 @@ Full benchmark methodology & hardware details: [docs/BENCHMARKS.md](docs/BENCHMA
 - **Artifact Authenticity**: Verify official Android APK SHA-256 certificate fingerprints and WHQL Wintun notices in [SECURITY.md](SECURITY.md).
 - Licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)**. See [LICENSE](LICENSE).
 - **Rust Workspace Crates**: Dual-licensed under [MIT](rust/LICENSE-MIT) OR [Apache-2.0](rust/LICENSE-APACHE) standalone, and GPL-3.0 when distributed as part of Wmimo.
-- **Third-Party & Core Components**: See [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) and [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md).
+- **Third-Party & Core Components**: See [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) and [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md).
 
 ---
 

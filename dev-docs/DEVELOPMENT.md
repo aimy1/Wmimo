@@ -56,15 +56,15 @@ Wmimo 当前完整支持 **10 种语言**（`zh-CN`、`zh-TW`、`en`、`ja`、`k
   ```bash
   dart run slang
   ```
-- **用户协议与隐私政策**：位于 `assets/txts/user_agreement_*.txt` 与 `assets/txts/privacy_policy_*.txt`，路径映射维护在 [lib/app/utils/assets_utils.dart](lib/app/utils/assets_utils.dart)。
-- **语言选择入口**：首次引导页 [lib/screens/welcome_language_screen.dart](lib/screens/welcome_language_screen.dart) 与设置页 [lib/screens/language_settings_screen.dart](lib/screens/language_settings_screen.dart)。
-- **移动端原生文案**：Android 通知栏/小组件位于 `android/app/src/main/res/values-*/strings.xml`，iOS 小组件本地化表位于 [ios/wmimoWidget/AppIntent.swift](ios/wmimoWidget/AppIntent.swift)。
+- **用户协议与隐私政策**：位于 `assets/txts/user_agreement_*.txt` 与 `assets/txts/privacy_policy_*.txt`，路径映射维护在 [lib/app/utils/assets_utils.dart](../lib/app/utils/assets_utils.dart)。
+- **语言选择入口**：首次引导页 [lib/screens/welcome_language_screen.dart](../lib/screens/welcome_language_screen.dart) 与设置页 [lib/screens/language_settings_screen.dart](../lib/screens/language_settings_screen.dart)。
+- **移动端原生文案**：Android 通知栏/小组件位于 `android/app/src/main/res/values-*/strings.xml`，iOS 小组件本地化表位于 [ios/wmimoWidget/AppIntent.swift](../ios/wmimoWidget/AppIntent.swift)。
 
 ---
 
 ## 3. Rust Workspace 核心模块
 
-`rust/` 目录包含模块化 Rust 核心库（详见 [rust/README.md](rust/README.md)）：
+`rust/` 目录包含模块化 Rust 核心库（详见 [rust/README.md](../rust/README.md)）：
 
 | Crate | 职责说明 |
 | :--- | :--- |
@@ -76,13 +76,13 @@ Wmimo 当前完整支持 **10 种语言**（`zh-CN`、`zh-TW`、`en`、`ja`、`k
 | `wmimo_sys_proxy` | Windows / macOS / Linux 系统代理编排 |
 | `wmimo_bridge` | 高层编排门面，串联各引擎组件 |
 
-- **许可说明**：各 crate 独立分发时采用 MIT / Apache-2.0 双重许可；随 Wmimo 应用整体构建分发时遵循 **GPL-3.0-or-later**（详见 [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md) 与 [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)）。
+- **许可说明**：各 crate 独立分发时采用 MIT / Apache-2.0 双重许可；随 Wmimo 应用整体构建分发时遵循 **GPL-3.0-or-later**（详见 [LICENSES_AND_COMPONENTS.md](LICENSES_AND_COMPONENTS.md) 与 [THIRDPARTY_LICENSES.md](../THIRDPARTY_LICENSES.md)）。
 
 ---
 
 ## 4. Apple（macOS & iOS）开发与打包
 
-完整细节见 [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)。
+完整细节见 [APPLE_DEVELOPMENT.md](APPLE_DEVELOPMENT.md)。
 
 ### macOS
 - **系统代理**：通过 `networksetup` 管理 HTTP / HTTPS / SOCKS5 与绕过列表，普通权限即可运行。
@@ -107,14 +107,14 @@ Wmimo 当前完整支持 **10 种语言**（`zh-CN`、`zh-TW`、`en`、`ja`、`k
 
 ## 5. F-Droid / IzzyOnDroid 开源构建与上架
 
-完整清单与审核说明见 [docs/FDROID_SUBMISSION.md](docs/FDROID_SUBMISSION.md)。
+完整清单与审核说明见 [FDROID_SUBMISSION.md](FDROID_SUBMISSION.md)。
 
 - **双风味隔离**：Android 提供 `standard`（GitHub Release）与 `fdroid`（F-Droid 纯源码风味）；`fdroid` 风味禁用 `dependenciesInfo`、剥离 `REQUEST_INSTALL_PACKAGES` 权限，并通过 `--dart-define=FDROID=true` 关闭应用内自更新与后台远程配置拉取。
 - **纯 Dart FOSS 桩模块**：`third_party/flutter_js_fdroid_stub/` 与 `third_party/app_installer_fdroid_stub/` 替代含预编译二进制或自安装权限的插件。
 - **源码准备与 Mihomo 交叉编译**：
   - `bash tool/prepare_fdroid_source.sh`：注入 FOSS 桩依赖并清理非源码文件（支持 `--strip-asn`）。
   - `bash tool/build_mihomo_android.sh --mihomo-src <path> --abi arm64-v8a --version v1.19.34 --ndk <ndk>`：使用 Android NDK Clang + Go 从上游源码交叉编译 `libwmimoService.so`。
-- **元数据与配方**：Fastlane 元数据位于 `fastlane/metadata/android/`，F-Droid 构建配方模板位于 [fdroid/com.wmimo.app.yml](fdroid/com.wmimo.app.yml)。
+- **元数据与配方**：Fastlane 元数据位于 `fastlane/metadata/android/`，F-Droid 构建配方模板位于 [fdroid/com.wmimo.app.yml](../fdroid/com.wmimo.app.yml)。
 - **本地 F-Droid 自测**：
   ```bash
   fdroid lint com.wmimo.app
@@ -127,7 +127,7 @@ Wmimo 当前完整支持 **10 种语言**（`zh-CN`、`zh-TW`、`en`、`ja`、`k
 
 ## 6. 静态分析、测试与性能基准
 
-完整基准数据见 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)。
+完整基准数据见 [BENCHMARKS.md](BENCHMARKS.md)。
 
 ### 常用验证命令
 ```bash
@@ -154,10 +154,10 @@ flutter test test/fdroid_metadata_test.dart
 
 | 文档 | 说明 |
 | :--- | :--- |
-| [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md) | macOS / iOS 架构、签名与打包详细说明 |
-| [docs/FDROID_SUBMISSION.md](docs/FDROID_SUBMISSION.md) | F-Droid 官方主仓提交流程与合规清单 |
-| [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | 订阅解析吞吐基准与多语言完整度矩阵 |
-| [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md) | 核心组件与许可证架构说明 |
-| [rust/README.md](rust/README.md) | Rust Workspace 模块与双重许可说明 |
-| [SECURITY.md](SECURITY.md) | 安全策略、APK SHA-256 证书指纹与 Wintun 验签 |
-| [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) | 第三方依赖许可证全文声明 |
+| [APPLE_DEVELOPMENT.md](APPLE_DEVELOPMENT.md) | macOS / iOS 架构、签名与打包详细说明 |
+| [FDROID_SUBMISSION.md](FDROID_SUBMISSION.md) | F-Droid 官方主仓提交流程与合规清单 |
+| [BENCHMARKS.md](BENCHMARKS.md) | 订阅解析吞吐基准与多语言完整度矩阵 |
+| [LICENSES_AND_COMPONENTS.md](LICENSES_AND_COMPONENTS.md) | 核心组件与许可证架构说明 |
+| [rust/README.md](../rust/README.md) | Rust Workspace 模块与双重许可说明 |
+| [SECURITY.md](../SECURITY.md) | 安全策略、APK SHA-256 证书指纹与 Wintun 验签 |
+| [THIRDPARTY_LICENSES.md](../THIRDPARTY_LICENSES.md) | 第三方依赖许可证全文声明 |

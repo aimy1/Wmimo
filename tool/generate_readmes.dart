@@ -294,7 +294,7 @@ void main() {
           '**iOS**',
           '`arm64`',
           'Unsigned `.ipa` (TrollStore / Sideload)',
-          'Network Extension VPN tunnel & iCloud Drive backup sync (see [Apple Dev Guide](docs/APPLE_DEVELOPMENT.md))',
+          'Network Extension VPN tunnel & iCloud Drive backup sync (see [Apple Dev Guide](dev-docs/APPLE_DEVELOPMENT.md))',
         ),
       ],
       platformReleaseNote:
@@ -358,7 +358,7 @@ void main() {
         ),
         (
           'iOS',
-          'Distributed as unsigned `.ipa` for TrollStore or personal sideloading; see [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md) for App Group & signing details.',
+          'Distributed as unsigned `.ipa` for TrollStore or personal sideloading; see [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md) for App Group & signing details.',
         ),
       ],
       buildTitle: 'Build from Source',
@@ -373,7 +373,7 @@ void main() {
         '**i18n Parity**: **9/9 locales × 898 keys = 100.0% coverage** (`0` missing keys, `0` empty values) + 9 localized Privacy Policies (`assets/txts/`).',
         '**Reproduce Locally**: Run `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`, `flutter test test/benchmark_profile_scale_test.dart`, `flutter test test/i18n_integrity_test.dart`, and `dart run tool/verify_i18n.dart`.',
       ],
-      benchmarksLinkText: 'Full benchmark methodology & hardware details: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).',
+      benchmarksLinkText: 'Full benchmark methodology & hardware details: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).',
       starHistoryHeading: 'Star History',
       securityTitle: 'Security, Privacy & Licensing',
       securityBullets: [
@@ -384,7 +384,7 @@ void main() {
         'Licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)**. See [LICENSE](LICENSE).',
       licenseBullets: [
         '**Rust Workspace Crates**: Dual-licensed under [MIT](rust/LICENSE-MIT) OR [Apache-2.0](rust/LICENSE-APACHE) standalone, and GPL-3.0 when distributed as part of Wmimo.',
-        '**Third-Party & Core Components**: See [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) and [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md).',
+        '**Third-Party & Core Components**: See [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) and [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md).',
       ],
       ackTitle: 'Acknowledgements',
       ackBullets: [
@@ -450,7 +450,7 @@ void main() {
           '**iOS**',
           '`arm64`',
           '未签名 `.ipa`（巨魔 / 自签侧载）',
-          'Network Extension VPN 隧道、iCloud Drive 同步（详见 [Apple 开发指南](docs/APPLE_DEVELOPMENT.md)）',
+          'Network Extension VPN 隧道、iCloud Drive 同步（详见 [Apple 开发指南](dev-docs/APPLE_DEVELOPMENT.md)）',
         ),
       ],
       platformReleaseNote:
@@ -514,7 +514,7 @@ void main() {
         ),
         (
           'iOS',
-          '发布产物为未签名 `.ipa`，可通过 TrollStore 巨魔或个人开发者证书重签安装，详见 [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)。',
+          '发布产物为未签名 `.ipa`，可通过 TrollStore 巨魔或个人开发者证书重签安装，详见 [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)。',
         ),
       ],
       buildTitle: '本地源码编译',
@@ -529,7 +529,7 @@ void main() {
         '**9 国语言零缺失**：**9/9 语种 × 898 词条 = 100.0% 覆盖率**，且 9 语种《隐私政策》与《用户协议》全部对齐。',
         '**本地一键验证**：依次运行 `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`、`flutter test test/benchmark_profile_scale_test.dart`、`flutter test test/i18n_integrity_test.dart` 与 `dart run tool/verify_i18n.dart`。',
       ],
-      benchmarksLinkText: '完整基准测试方法与硬件环境说明请参阅 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)。',
+      benchmarksLinkText: '完整基准测试方法与硬件环境说明请参阅 [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)。',
       starHistoryHeading: 'Star 增长趋势图',
       securityTitle: '隐私承诺、安全校验与开源许可',
       securityBullets: [
@@ -540,7 +540,7 @@ void main() {
         '本项目依据 **GNU General Public License v3.0 (GPL-3.0-or-later)** 开源发布，详情见 [LICENSE](LICENSE)。',
       licenseBullets: [
         '**Rust Workspace 模块**：独立使用时采用 [MIT](rust/LICENSE-MIT) OR [Apache-2.0](rust/LICENSE-APACHE) 双重许可；随 Wmimo 编译分发时受 GPL-3.0 约束。',
-        '**第三方组件与核心声明**：请参阅 [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) 与 [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)。',
+        '**第三方组件与核心声明**：请参阅 [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) 与 [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)。',
       ],
       ackTitle: '致谢',
       ackBullets: [
@@ -606,7 +606,7 @@ void main() {
           '**iOS**',
           '`arm64`',
           '未簽章 `.ipa`（TrollStore / 側載）',
-          'Network Extension VPN 通道、iCloud Drive 備份同步（詳見 [Apple 開發指南](docs/APPLE_DEVELOPMENT.md)）',
+          'Network Extension VPN 通道、iCloud Drive 備份同步（詳見 [Apple 開發指南](dev-docs/APPLE_DEVELOPMENT.md)）',
         ),
       ],
       platformReleaseNote:
@@ -659,7 +659,7 @@ void main() {
         ('Windows', '免權限可直接用系統代理；TUN 模式需右鍵「以系統管理員身分執行」。於同目錄建立 `portable` 資料夾即啟用可攜模式。'),
         ('Android', '建議允許忽略電池最佳化確保背景穩定運作；分應用代理支援執行期熱套用。'),
         ('macOS / Linux', 'TUN 模式會透過安全的標準輸入與系統授權對話框請求服務權限。'),
-        ('iOS', '提供未簽章 `.ipa` 供 TrollStore 或自簽安裝，詳見 [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)。'),
+        ('iOS', '提供未簽章 `.ipa` 供 TrollStore 或自簽安裝，詳見 [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)。'),
       ],
       buildTitle: '從原始碼編譯',
       prereqs: [
@@ -673,7 +673,7 @@ void main() {
         '**i18n 完整度**：**9 語系 × 898 詞條 = 100.0%**，且 9 語系《隱私權政策》全數齊全。',
         '**本機驗證**：執行 `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`、`flutter test test/benchmark_profile_scale_test.dart`、`flutter test test/i18n_integrity_test.dart` 與 `dart run tool/verify_i18n.dart`。',
       ],
-      benchmarksLinkText: '完整基準報告請參閱 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)。',
+      benchmarksLinkText: '完整基準報告請參閱 [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)。',
       starHistoryHeading: 'Star 成長趨勢圖',
       securityTitle: '隱私保護、安全驗證與授權條款',
       securityBullets: [
@@ -683,7 +683,7 @@ void main() {
       licenseIntro: '本專案採 **GNU General Public License v3.0 (GPL-3.0-or-later)** 授權，詳見 [LICENSE](LICENSE)。',
       licenseBullets: [
         '**Rust Workspace**：獨立使用採 [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE)，隨 Wmimo 散佈時受 GPL-3.0 約束。',
-        '**第三方與核心授權**：詳見 [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) 與 [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)。',
+        '**第三方與核心授權**：詳見 [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) 與 [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)。',
       ],
       ackTitle: '致謝',
       ackBullets: [
@@ -725,7 +725,7 @@ void main() {
         ('**macOS**', '`Universal` (`arm64` + `x64`)', '`.dmg`、ポータブル (`.zip`)', '安全な特権ヘルパー/TUN、メニューバー適応アイコン、iCloud Drive 同期、グローバルホットキー'),
         ('**Linux**', '`x64`, `arm64`', '`.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz`', '`setcap` / サービス権限 TUN、システムプロキシ、GTK3 デスクトップ統合、グローバルホットキー'),
         ('**Android**', '`arm64-v8a`, `armeabi-v7a`, `x86_64`', 'ABI 分割 APK・ユニバーサル `.apk`', '無停止アプリ別プロキシホットスワップ、バッテリー最適化除外チェック、クイック設定タイル、フォアグラウンド通知'),
-        ('**iOS**', '`arm64`', '未署名 `.ipa`（TrollStore / サイドロード）', 'Network Extension VPN トンネル・iCloud 同期（[Apple 開発ガイド](docs/APPLE_DEVELOPMENT.md)参照）'),
+        ('**iOS**', '`arm64`', '未署名 `.ipa`（TrollStore / サイドロード）', 'Network Extension VPN トンネル・iCloud 同期（[Apple 開発ガイド](dev-docs/APPLE_DEVELOPMENT.md)参照）'),
       ],
       platformReleaseNote:
           '公式バイナリは [GitHub Releases](https://github.com/aimy1/Wmimo/releases) から入手し、[SECURITY.md](SECURITY.md) の APK SHA-256 フィンガープリントで検証できます。',
@@ -752,7 +752,7 @@ void main() {
       platformTips: [
         ('Windows', '通常は権限不要のシステムプロキシ、TUN モードは管理者として実行してください。`portable` フォルダでポータブル動作に対応。'),
         ('Android', 'バッテリー最適化の除外設定を推奨。アプリ別プロキシは接続中も即時反映されます。'),
-        ('iOS', '未署名 `.ipa` で配布（詳細は [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)）。'),
+        ('iOS', '未署名 `.ipa` で配布（詳細は [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)）。'),
       ],
       buildTitle: 'ソースからビルド',
       prereqs: [
@@ -762,9 +762,9 @@ void main() {
       benchmarksTitle: 'ベンチマークと品質検証',
       benchmarkBullets: [
         '**サブスクリプション解析**: `~30,670 ノード/秒`（5,000 ノードを ~163 ms でバックグラウンド解析）。',
-        '**多言語カバレッジ**: **9言語 × 898 キー = 100.0%**（[docs/BENCHMARKS.md](docs/BENCHMARKS.md)）。',
+        '**多言語カバレッジ**: **9言語 × 898 キー = 100.0%**（[dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)）。',
       ],
-      benchmarksLinkText: '詳細手順: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)',
+      benchmarksLinkText: '詳細手順: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)',
       starHistoryHeading: 'Star 推移グラフ',
       securityTitle: 'セキュリティ・プライバシー・ライセンス',
       securityBullets: [
@@ -774,7 +774,7 @@ void main() {
       licenseIntro: '**GNU General Public License v3.0 (GPL-3.0-or-later)** に基づき公開（[LICENSE](LICENSE)）。',
       licenseBullets: [
         'Rust クレート: 単体では [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE)、同梱配布時は GPL-3.0。',
-        'サードパーティ表記: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) / [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)',
+        'サードパーティ表記: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) / [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)',
       ],
       ackTitle: '謝辞',
       ackBullets: [
@@ -816,7 +816,7 @@ void main() {
         ('**macOS**', '`Universal` (`arm64` + `x64`)', '`.dmg`, 포터블(`.zip`)', '안전한 서비스 권한 상승/TUN, 적응형 메뉴 막대 아이콘, iCloud Drive 동기화, 전역 단축키'),
         ('**Linux**', '`x64`, `arm64`', '`.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz`', '`setcap` / 서비스 TUN, 시스템 프록시, GTK3 데스크톱 통합, 전역 단축키'),
         ('**Android**', '`arm64-v8a`, `armeabi-v7a`, `x86_64`', 'ABI 분할 APK 및 유니버설 `.apk`', '무중단 앱별 프록시 핫스왑, 배터리 최적화 제외 확인, 빠른 설정 타일, 포그라운드 알림'),
-        ('**iOS**', '`arm64`', '미서명 `.ipa` (TrollStore / 사이드로딩)', 'Network Extension VPN 및 iCloud 동기화 ([Apple 개발 가이드](docs/APPLE_DEVELOPMENT.md))'),
+        ('**iOS**', '`arm64`', '미서명 `.ipa` (TrollStore / 사이드로딩)', 'Network Extension VPN 및 iCloud 동기화 ([Apple 개발 가이드](dev-docs/APPLE_DEVELOPMENT.md))'),
       ],
       platformReleaseNote:
           '[GitHub Releases](https://github.com/aimy1/Wmimo/releases)에서 다운로드하고 [SECURITY.md](SECURITY.md)에서 APK SHA-256 지문을 확인하세요.',
@@ -843,7 +843,7 @@ void main() {
       platformTips: [
         ('Windows', '일반 브라우징은 시스템 프록시, TUN 모드는 관리자 권한 실행이 필요합니다. `portable` 폴더 생성 시 포터블 모드로 동작합니다.'),
         ('Android', '배터리 최적화 제외 설정을 권장하며, 앱별 프록시는 연결 중에도 즉시 핫스왑 적용됩니다.'),
-        ('iOS', '미서명 `.ipa`로 배포됩니다([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).'),
+        ('iOS', '미서명 `.ipa`로 배포됩니다([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).'),
       ],
       buildTitle: '소스에서 빌드',
       prereqs: [
@@ -853,9 +853,9 @@ void main() {
       benchmarksTitle: '성능 벤치마크 및 검증',
       benchmarkBullets: [
         '**구독 파싱**: `~30,670 노드/초` (백그라운드 Isolate에서 `5,000` 노드 `~163 ms` 처리).',
-        '**국제화 커버리지**: **9개 언어 × 898개 키 = 100.0%** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).',
+        '**국제화 커버리지**: **9개 언어 × 898개 키 = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).',
       ],
-      benchmarksLinkText: '자세한 방법론: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)',
+      benchmarksLinkText: '자세한 방법론: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)',
       starHistoryHeading: 'Star 히스토리',
       securityTitle: '보안, 개인정보 및 라이선스',
       securityBullets: [
@@ -865,7 +865,7 @@ void main() {
       licenseIntro: '**GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).',
       licenseBullets: [
         'Rust 크레이트: 단독 [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE), Wmimo 배포 시 GPL-3.0.',
-        '서드파티 고지: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)',
+        '서드파티 고지: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)',
       ],
       ackTitle: '감사의 말',
       ackBullets: [
@@ -907,7 +907,7 @@ void main() {
         ('**macOS**', '`Universal` (`arm64` + `x64`)', '`.dmg`, Portable (`.zip`)', 'Безопасная авторизация сервиса/TUN, адаптивная иконка меню, iCloud Drive, глобальные клавиши'),
         ('**Linux**', '`x64`, `arm64`', '`.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz`', '`setcap` / TUN, системный прокси, GTK3 интерфейс, глобальные горячие клавиши'),
         ('**Android**', '`arm64-v8a`, `armeabi-v7a`, `x86_64`', 'Раздельные ABI и Universal `.apk`', 'Горячее переключение прокси по приложениям без рестарта ядра, контроль оптимизации батареи, плитка QS'),
-        ('**iOS**', '`arm64`', 'Неподписанный `.ipa` (TrollStore / Sideload)', 'Network Extension VPN и синхронизация iCloud Drive ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md))'),
+        ('**iOS**', '`arm64`', 'Неподписанный `.ipa` (TrollStore / Sideload)', 'Network Extension VPN и синхронизация iCloud Drive ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md))'),
       ],
       platformReleaseNote:
           'Скачивайте релизы на [GitHub Releases](https://github.com/aimy1/Wmimo/releases) и проверяйте подписи APK (SHA-256) / Wintun по [SECURITY.md](SECURITY.md).',
@@ -934,7 +934,7 @@ void main() {
       platformTips: [
         ('Windows', 'Системный прокси работает без прав администратора; для TUN запустите от имени администратора. Для портативного режима создайте папку `portable`.'),
         ('Android', 'Рекомендуется исключить Wmimo из оптимизации батареи; изменения правил по приложениям применяются на лету.'),
-        ('iOS', 'Распространяется как неподписанный `.ipa` ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).'),
+        ('iOS', 'Распространяется как неподписанный `.ipa` ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).'),
       ],
       buildTitle: 'Сборка из исходников',
       prereqs: [
@@ -944,9 +944,9 @@ void main() {
       benchmarksTitle: 'Производительность и тесты',
       benchmarkBullets: [
         '**Парсинг подписок**: `~30 670 узлов/с` (`5 000` узлов за `~163 мс` в Isolate).',
-        '**Покрытие i18n**: **9/9 языков × 898 ключей = 100.0%** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).',
+        '**Покрытие i18n**: **9/9 языков × 898 ключей = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).',
       ],
-      benchmarksLinkText: 'Подробный отчёт: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).',
+      benchmarksLinkText: 'Подробный отчёт: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).',
       starHistoryHeading: 'История звёзд (Star History)',
       securityTitle: 'Безопасность, приватность и лицензия',
       securityBullets: [
@@ -956,7 +956,7 @@ void main() {
       licenseIntro: '**GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).',
       licenseBullets: [
         'Rust Crates: [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE) отдельно, GPL-3.0 в составе Wmimo.',
-        'Сторонние компоненты: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)',
+        'Сторонние компоненты: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)',
       ],
       ackTitle: 'Благодарности',
       ackBullets: [
@@ -998,7 +998,7 @@ void main() {
         ('**macOS**', '`Universal` (`arm64` + `x64`)', '`.dmg`, Portable (`.zip`)', 'Autorización segura de servicio/TUN, icono en barra de menú, iCloud Drive, atajos globales'),
         ('**Linux**', '`x64`, `arm64`', '`.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz`', '`setcap` / TUN, Proxy del sistema, interfaz GTK3, atajos globales'),
         ('**Android**', '`arm64-v8a`, `armeabi-v7a`, `x86_64`', 'APKs por ABI y Universal `.apk`', 'Proxy por App en caliente sin reiniciar núcleo, optimización de batería, ajuste rápido QS'),
-        ('**iOS**', '`arm64`', '`.ipa` sin firmar (TrollStore / Sideload)', 'Túnel VPN Network Extension y sincronización iCloud ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md))'),
+        ('**iOS**', '`arm64`', '`.ipa` sin firmar (TrollStore / Sideload)', 'Túnel VPN Network Extension y sincronización iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md))'),
       ],
       platformReleaseNote:
           'Descargue los binarios desde [GitHub Releases](https://github.com/aimy1/Wmimo/releases) y verifique las firmas APK (SHA-256) y Wintun en [SECURITY.md](SECURITY.md).',
@@ -1025,7 +1025,7 @@ void main() {
       platformTips: [
         ('Windows', 'El proxy del sistema no requiere privilegios; ejecute como administrador para modo TUN. Use la carpeta `portable` para modo portátil.'),
         ('Android', 'Excluya Wmimo de la optimización de batería; los cambios de Proxy por App se aplican en vivo.'),
-        ('iOS', 'Distribuido como `.ipa` sin firmar ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).'),
+        ('iOS', 'Distribuido como `.ipa` sin firmar ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).'),
       ],
       buildTitle: 'Compilar desde el Código Fuente',
       prereqs: [
@@ -1035,9 +1035,9 @@ void main() {
       benchmarksTitle: 'Rendimiento y Verificación',
       benchmarkBullets: [
         '**Análisis de nodos**: `~30,670 nodos/s` (`5,000` nodos en `~163 ms` vía Isolate).',
-        '**Cobertura i18n**: **9/9 idiomas × 898 claves = 100.0%** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).',
+        '**Cobertura i18n**: **9/9 idiomas × 898 claves = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).',
       ],
-      benchmarksLinkText: 'Metodología completa en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).',
+      benchmarksLinkText: 'Metodología completa en [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).',
       starHistoryHeading: 'Historial de Estrellas',
       securityTitle: 'Seguridad, Privacidad y Licencia',
       securityBullets: [
@@ -1047,7 +1047,7 @@ void main() {
       licenseIntro: 'Bajo licencia **GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).',
       licenseBullets: [
         'Rust Crates: [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE) independientes; GPL-3.0 junto con Wmimo.',
-        'Componentes de terceros: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)',
+        'Componentes de terceros: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md), [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)',
       ],
       ackTitle: 'Agradecimientos',
       ackBullets: [
@@ -1089,7 +1089,7 @@ void main() {
         ('**macOS**', '`Universal` (`arm64` + `x64`)', '`.dmg`، محمولة (`.zip`)', 'تفويض خدمة آمن/TUN، أيقونة شريط قوائم متكيفة، مزامنة iCloud Drive، اختصارات عامة'),
         ('**Linux**', '`x64`, `arm64`', '`.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz`', '`setcap` / TUN، وكيل النظام، واجهة GTK3، اختصارات عامة'),
         ('**Android**', '`arm64-v8a`, `armeabi-v7a`, `x86_64`', 'ملفات APK حسب المعمارية ونسخة شاملة `.apk`', 'تبديل فوري لوكيل التطبيقات دون إعادة تشغيل النواة، استثناء البطارية، لوحة الإعدادات السريعة'),
-        ('**iOS**', '`arm64`', 'ملف `.ipa` غير موقع (TrollStore / Sideload)', 'نفق Network Extension VPN ومزامنة iCloud ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md))'),
+        ('**iOS**', '`arm64`', 'ملف `.ipa` غير موقع (TrollStore / Sideload)', 'نفق Network Extension VPN ومزامنة iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md))'),
       ],
       platformReleaseNote:
           'حمّل الإصدارات من [GitHub Releases](https://github.com/aimy1/Wmimo/releases) وتحقق من بصمات APK SHA-256 وWintun في [SECURITY.md](SECURITY.md).',
@@ -1116,7 +1116,7 @@ void main() {
       platformTips: [
         ('Windows', 'يعمل وكيل النظام بدون صلاحيات مسؤول؛ يتطلب وضع TUN التشغيل كمسؤول. أنشئ مجلد `portable` للوضع المحمول.'),
         ('Android', 'يُنصح باستثناء التطبيق من تحسين البطارية؛ تغييرات وكيل التطبيقات تُطبّق فوراً.'),
-        ('iOS', 'يتوفر كملف `.ipa` غير موقع ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).'),
+        ('iOS', 'يتوفر كملف `.ipa` غير موقع ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).'),
       ],
       buildTitle: 'البناء من المصدر',
       prereqs: [
@@ -1126,9 +1126,9 @@ void main() {
       benchmarksTitle: 'معايير الأداء والتحقق',
       benchmarkBullets: [
         '**سرعة التحليل**: `~30,670 عقدة/ث` (`5,000` عقدة خلال `~163 ms`).',
-        '**اكتمال اللغات**: **9/9 لغات × 898 مفتاحاً = 100.0%** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).',
+        '**اكتمال اللغات**: **9/9 لغات × 898 مفتاحاً = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).',
       ],
-      benchmarksLinkText: 'تفاصيل الاختبارات: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).',
+      benchmarksLinkText: 'تفاصيل الاختبارات: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).',
       starHistoryHeading: 'تاريخ النجوم (Star History)',
       securityTitle: 'الأمان والخصوصية والترخيص',
       securityBullets: [
@@ -1138,7 +1138,7 @@ void main() {
       licenseIntro: 'مرخص بموجب **GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).',
       licenseBullets: [
         'حزم Rust: [MIT](rust/LICENSE-MIT) أو [Apache-2.0](rust/LICENSE-APACHE) منفردة، وGPL-3.0 ضمن Wmimo.',
-        'مكونات الطرف الثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)',
+        'مكونات الطرف الثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)',
       ],
       ackTitle: 'شكر وتقدير',
       ackBullets: [
@@ -1180,7 +1180,7 @@ void main() {
         ('**macOS**', '`Universal` (`arm64` + `x64`)', '`.dmg`، قابل‌حمل (`.zip`)', 'احراز هویت امن سرویس/TUN، آیکون تطبیقی نوار منو، همگام‌سازی iCloud Drive، کلیدهای میانبر'),
         ('**Linux**', '`x64`, `arm64`', '`.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz`', '`setcap` / TUN، پروکسی سیستم، پوسته GTK3، کلیدهای میانبر'),
         ('**Android**', '`arm64-v8a`, `armeabi-v7a`, `x86_64`', 'APK تفکیک‌شده و نسخه جامع `.apk`', 'تغییر زنده پروکسی برنامه‌ای بدون ری‌استارت هسته، معافیت بهینه‌سازی باتری، کاشی تنظیمات سریع'),
-        ('**iOS**', '`arm64`', '`.ipa` امضانشده (TrollStore / Sideload)', 'تونل VPN اکستنشن شبکه و همگام‌سازی iCloud ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md))'),
+        ('**iOS**', '`arm64`', '`.ipa` امضانشده (TrollStore / Sideload)', 'تونل VPN اکستنشن شبکه و همگام‌سازی iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md))'),
       ],
       platformReleaseNote:
           'فایل‌های رسمی را از [GitHub Releases](https://github.com/aimy1/Wmimo/releases) دریافت کرده و اثرانگشت SHA-256 را با [SECURITY.md](SECURITY.md) تطبیق دهید.',
@@ -1207,7 +1207,7 @@ void main() {
       platformTips: [
         ('Windows', 'پروکسی سیستم بدون دسترسی ادمین کار می‌کند؛ برای TUN برنامه را Run as administrator اجرا کنید. پوشه `portable` حالت قابل‌حمل را فعال می‌کند.'),
         ('Android', 'برای پایداری پس‌زمینه معافیت بهینه‌سازی باتری را فعال کنید؛ پروکسی برنامه‌ای به‌صورت زنده اعمال می‌شود.'),
-        ('iOS', 'به‌صورت `.ipa` امضانشده ارائه می‌شود ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).'),
+        ('iOS', 'به‌صورت `.ipa` امضانشده ارائه می‌شود ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).'),
       ],
       buildTitle: 'ساخت از کد منبع',
       prereqs: [
@@ -1217,9 +1217,9 @@ void main() {
       benchmarksTitle: 'معیارهای کارایی و آزمون‌ها',
       benchmarkBullets: [
         '**سرعت پردازش گره**: `~30,670 گره/ثانیه` (`5,000` گره در `~163 ms`).',
-        '**پوشش زبان‌ها**: **۹/۹ زبان × ۸۹۸ کلید = ۱۰۰.۰٪** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).',
+        '**پوشش زبان‌ها**: **۹/۹ زبان × ۸۹۸ کلید = ۱۰۰.۰٪** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).',
       ],
-      benchmarksLinkText: 'جزئیات روش‌شناسی: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).',
+      benchmarksLinkText: 'جزئیات روش‌شناسی: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).',
       starHistoryHeading: 'نمودار ستاره‌ها',
       securityTitle: 'امنیت، حریم خصوصی و مجوز',
       securityBullets: [
@@ -1229,7 +1229,7 @@ void main() {
       licenseIntro: 'تحت مجوز **GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).',
       licenseBullets: [
         'بسته‌های Rust: به‌صورت مستقل [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE) و همراه Wmimo تحت GPL-3.0.',
-        'مؤلفه‌های شخص ثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)',
+        'مؤلفه‌های شخص ثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)',
       ],
       ackTitle: 'قدردانی',
       ackBullets: [

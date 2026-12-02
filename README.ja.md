@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`、ポータブル (`.zip`) | 安全な特権ヘルパー/TUN、メニューバー適応アイコン、iCloud Drive 同期、グローバルホットキー |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / サービス権限 TUN、システムプロキシ、GTK3 デスクトップ統合、グローバルホットキー |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ABI 分割 APK・ユニバーサル `.apk` | 無停止アプリ別プロキシホットスワップ、バッテリー最適化除外チェック、クイック設定タイル、フォアグラウンド通知 |
-| **iOS** | `arm64` | 未署名 `.ipa`（TrollStore / サイドロード） | Network Extension VPN トンネル・iCloud 同期（[Apple 開発ガイド](docs/APPLE_DEVELOPMENT.md)参照） |
+| **iOS** | `arm64` | 未署名 `.ipa`（TrollStore / サイドロード） | Network Extension VPN トンネル・iCloud 同期（[Apple 開発ガイド](dev-docs/APPLE_DEVELOPMENT.md)参照） |
 
 > 公式バイナリは [GitHub Releases](https://github.com/aimy1/Wmimo/releases) から入手し、[SECURITY.md](SECURITY.md) の APK SHA-256 フィンガープリントで検証できます。
 
@@ -87,7 +87,7 @@
 
 - **Windows**: 通常は権限不要のシステムプロキシ、TUN モードは管理者として実行してください。`portable` フォルダでポータブル動作に対応。
 - **Android**: バッテリー最適化の除外設定を推奨。アプリ別プロキシは接続中も即時反映されます。
-- **iOS**: 未署名 `.ipa` で配布（詳細は [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)）。
+- **iOS**: 未署名 `.ipa` で配布（詳細は [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)）。
 
 </details>
 
@@ -113,9 +113,9 @@ flutter run
 ## ベンチマークと品質検証
 
 - **サブスクリプション解析**: `~30,670 ノード/秒`（5,000 ノードを ~163 ms でバックグラウンド解析）。
-- **多言語カバレッジ**: **9言語 × 898 キー = 100.0%**（[docs/BENCHMARKS.md](docs/BENCHMARKS.md)）。
+- **多言語カバレッジ**: **9言語 × 898 キー = 100.0%**（[dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)）。
 
-詳細手順: [docs/BENCHMARKS.md](docs/BENCHMARKS.md)
+詳細手順: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)
 
 ---
 
@@ -133,7 +133,7 @@ flutter run
 - **署名・証明書検証**: [SECURITY.md](SECURITY.md)
 - **GNU General Public License v3.0 (GPL-3.0-or-later)** に基づき公開（[LICENSE](LICENSE)）。
 - Rust クレート: 単体では [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE)、同梱配布時は GPL-3.0。
-- サードパーティ表記: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) / [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)
+- サードパーティ表記: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) / [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)
 
 ---
 

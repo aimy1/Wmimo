@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`، قابل‌حمل (`.zip`) | احراز هویت امن سرویس/TUN، آیکون تطبیقی نوار منو، همگام‌سازی iCloud Drive، کلیدهای میانبر |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / TUN، پروکسی سیستم، پوسته GTK3، کلیدهای میانبر |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | APK تفکیک‌شده و نسخه جامع `.apk` | تغییر زنده پروکسی برنامه‌ای بدون ری‌استارت هسته، معافیت بهینه‌سازی باتری، کاشی تنظیمات سریع |
-| **iOS** | `arm64` | `.ipa` امضانشده (TrollStore / Sideload) | تونل VPN اکستنشن شبکه و همگام‌سازی iCloud ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)) |
+| **iOS** | `arm64` | `.ipa` امضانشده (TrollStore / Sideload) | تونل VPN اکستنشن شبکه و همگام‌سازی iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > فایل‌های رسمی را از [GitHub Releases](https://github.com/aimy1/Wmimo/releases) دریافت کرده و اثرانگشت SHA-256 را با [SECURITY.md](SECURITY.md) تطبیق دهید.
 
@@ -87,7 +87,7 @@
 
 - **Windows**: پروکسی سیستم بدون دسترسی ادمین کار می‌کند؛ برای TUN برنامه را Run as administrator اجرا کنید. پوشه `portable` حالت قابل‌حمل را فعال می‌کند.
 - **Android**: برای پایداری پس‌زمینه معافیت بهینه‌سازی باتری را فعال کنید؛ پروکسی برنامه‌ای به‌صورت زنده اعمال می‌شود.
-- **iOS**: به‌صورت `.ipa` امضانشده ارائه می‌شود ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).
+- **iOS**: به‌صورت `.ipa` امضانشده ارائه می‌شود ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).
 
 </details>
 
@@ -113,9 +113,9 @@ flutter run
 ## معیارهای کارایی و آزمون‌ها
 
 - **سرعت پردازش گره**: `~30,670 گره/ثانیه` (`5,000` گره در `~163 ms`).
-- **پوشش زبان‌ها**: **۹/۹ زبان × ۸۹۸ کلید = ۱۰۰.۰٪** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+- **پوشش زبان‌ها**: **۹/۹ زبان × ۸۹۸ کلید = ۱۰۰.۰٪** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
 
-جزئیات روش‌شناسی: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+جزئیات روش‌شناسی: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 
 ---
 
@@ -133,7 +133,7 @@ flutter run
 - **تأیید امضاها**: [SECURITY.md](SECURITY.md)
 - تحت مجوز **GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).
 - بسته‌های Rust: به‌صورت مستقل [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE) و همراه Wmimo تحت GPL-3.0.
-- مؤلفه‌های شخص ثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)
+- مؤلفه‌های شخص ثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)
 
 ---
 

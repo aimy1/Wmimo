@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg` 映像檔、可攜壓縮檔 (`.zip`) | 安全服務授權與 TUN、系統代理、自適應選單列圖示、iCloud Drive 雲端同步、全域快速鍵 |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / 服務授權 TUN 模式、系統代理、GTK3 桌面整合、全域快速鍵 |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | 分架構 APK 與通用版 `.apk` | 不斷線分應用代理熱切換（黑白名單 + 免授權預設）、電池最佳化保活偵測、快速設定磚、前景通知控制 |
-| **iOS** | `arm64` | 未簽章 `.ipa`（TrollStore / 側載） | Network Extension VPN 通道、iCloud Drive 備份同步（詳見 [Apple 開發指南](docs/APPLE_DEVELOPMENT.md)） |
+| **iOS** | `arm64` | 未簽章 `.ipa`（TrollStore / 側載） | Network Extension VPN 通道、iCloud Drive 備份同步（詳見 [Apple 開發指南](dev-docs/APPLE_DEVELOPMENT.md)） |
 
 > 請至 [GitHub Releases](https://github.com/aimy1/Wmimo/releases) 下載對應安裝檔，並參考 [SECURITY.md](SECURITY.md) 驗證 Android APK SHA-256 憑證指紋與 Wintun 簽章。
 
@@ -88,7 +88,7 @@
 - **Windows**: 免權限可直接用系統代理；TUN 模式需右鍵「以系統管理員身分執行」。於同目錄建立 `portable` 資料夾即啟用可攜模式。
 - **Android**: 建議允許忽略電池最佳化確保背景穩定運作；分應用代理支援執行期熱套用。
 - **macOS / Linux**: TUN 模式會透過安全的標準輸入與系統授權對話框請求服務權限。
-- **iOS**: 提供未簽章 `.ipa` 供 TrollStore 或自簽安裝，詳見 [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)。
+- **iOS**: 提供未簽章 `.ipa` 供 TrollStore 或自簽安裝，詳見 [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)。
 
 </details>
 
@@ -118,7 +118,7 @@ flutter run
 - **i18n 完整度**：**9 語系 × 898 詞條 = 100.0%**，且 9 語系《隱私權政策》全數齊全。
 - **本機驗證**：執行 `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`、`flutter test test/benchmark_profile_scale_test.dart`、`flutter test test/i18n_integrity_test.dart` 與 `dart run tool/verify_i18n.dart`。
 
-完整基準報告請參閱 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)。
+完整基準報告請參閱 [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)。
 
 ---
 
@@ -136,7 +136,7 @@ flutter run
 - **發行檔驗證**：Android APK SHA-256 指紋與 Wintun WHQL 簽章說明請見 [SECURITY.md](SECURITY.md)。
 - 本專案採 **GNU General Public License v3.0 (GPL-3.0-or-later)** 授權，詳見 [LICENSE](LICENSE)。
 - **Rust Workspace**：獨立使用採 [MIT](rust/LICENSE-MIT) / [Apache-2.0](rust/LICENSE-APACHE)，隨 Wmimo 散佈時受 GPL-3.0 約束。
-- **第三方與核心授權**：詳見 [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) 與 [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)。
+- **第三方與核心授權**：詳見 [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) 與 [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)。
 
 ---
 

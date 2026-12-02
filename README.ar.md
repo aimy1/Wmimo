@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg`، محمولة (`.zip`) | تفويض خدمة آمن/TUN، أيقونة شريط قوائم متكيفة، مزامنة iCloud Drive، اختصارات عامة |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / TUN، وكيل النظام، واجهة GTK3، اختصارات عامة |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | ملفات APK حسب المعمارية ونسخة شاملة `.apk` | تبديل فوري لوكيل التطبيقات دون إعادة تشغيل النواة، استثناء البطارية، لوحة الإعدادات السريعة |
-| **iOS** | `arm64` | ملف `.ipa` غير موقع (TrollStore / Sideload) | نفق Network Extension VPN ومزامنة iCloud ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)) |
+| **iOS** | `arm64` | ملف `.ipa` غير موقع (TrollStore / Sideload) | نفق Network Extension VPN ومزامنة iCloud ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > حمّل الإصدارات من [GitHub Releases](https://github.com/aimy1/Wmimo/releases) وتحقق من بصمات APK SHA-256 وWintun في [SECURITY.md](SECURITY.md).
 
@@ -87,7 +87,7 @@
 
 - **Windows**: يعمل وكيل النظام بدون صلاحيات مسؤول؛ يتطلب وضع TUN التشغيل كمسؤول. أنشئ مجلد `portable` للوضع المحمول.
 - **Android**: يُنصح باستثناء التطبيق من تحسين البطارية؛ تغييرات وكيل التطبيقات تُطبّق فوراً.
-- **iOS**: يتوفر كملف `.ipa` غير موقع ([docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md)).
+- **iOS**: يتوفر كملف `.ipa` غير موقع ([dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md)).
 
 </details>
 
@@ -113,9 +113,9 @@ flutter run
 ## معايير الأداء والتحقق
 
 - **سرعة التحليل**: `~30,670 عقدة/ث` (`5,000` عقدة خلال `~163 ms`).
-- **اكتمال اللغات**: **9/9 لغات × 898 مفتاحاً = 100.0%** ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+- **اكتمال اللغات**: **9/9 لغات × 898 مفتاحاً = 100.0%** ([dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md)).
 
-تفاصيل الاختبارات: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+تفاصيل الاختبارات: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 
 ---
 
@@ -133,7 +133,7 @@ flutter run
 - **التحقق من البصمات**: [SECURITY.md](SECURITY.md)
 - مرخص بموجب **GNU General Public License v3.0 (GPL-3.0-or-later)** ([LICENSE](LICENSE)).
 - حزم Rust: [MIT](rust/LICENSE-MIT) أو [Apache-2.0](rust/LICENSE-APACHE) منفردة، وGPL-3.0 ضمن Wmimo.
-- مكونات الطرف الثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md)
+- مكونات الطرف الثالث: [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md)، [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md)
 
 ---
 

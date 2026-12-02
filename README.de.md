@@ -51,7 +51,7 @@
 | **macOS** | `Universal` (`arm64` + `x64`) | `.dmg` Installer, Portabel (`.zip`) | Privilegierte Dienstautorisierung (`osascript`), Systemproxy & TUN, adaptives Menüleisten-Symbol, iCloud-Drive-Sync, Globale Tastenkürzel |
 | **Linux** | `x64`, `arm64` | `.deb`, `.rpm`, `.AppImage`, Arch `PKGBUILD` (`wmimo-bin`), `.tar.gz` | `setcap` / privilegierter Dienst für TUN, Systemproxy, GTK3-Desktop-Shell, Globale Tastenkürzel |
 | **Android** | `arm64-v8a`, `armeabi-v7a`, `x86_64` | Split-ABI & Universal `.apk` (inkl. F-Droid-FOSS-Flavor) | Live-Hot-Swap App-Proxy (Positiv-/Negativliste + Vorlagen), Akkuoptimierungs-Schutz, Schnelleinstellungs-Kachel, Startbildschirm-Widgets |
-| **iOS** | `arm64` | Unsignierte `.ipa` (TrollStore / Sideload) | Network-Extension-VPN-Tunnel, Startbildschirm-Widgets & iCloud-Drive-Backup (siehe [Apple Dev Guide](docs/APPLE_DEVELOPMENT.md)) |
+| **iOS** | `arm64` | Unsignierte `.ipa` (TrollStore / Sideload) | Network-Extension-VPN-Tunnel, Startbildschirm-Widgets & iCloud-Drive-Backup (siehe [Apple Dev Guide](dev-docs/APPLE_DEVELOPMENT.md)) |
 
 > Laden Sie offizielle Binärdateien von [GitHub Releases](https://github.com/aimy1/Wmimo/releases) herunter und prüfen Sie die Android-APK-SHA-256-Fingerabdrücke sowie Wintun-Hinweise anhand von [SECURITY.md](SECURITY.md).
 
@@ -88,7 +88,7 @@
 - **Windows**: Nutzen Sie den **Systemproxy-Modus** ohne erhöhte Rechte oder wählen Sie per Rechtsklick **Als Administrator ausführen** für den WHQL-Wintun-**TUN-Modus**. Erstellen Sie einen Ordner `portable` neben `wmimo.exe` (oder aktivieren Sie den portablen Modus in den Einstellungen) für eigenständige Datenspeicherung.
 - **Android**: Erteilen Sie beim ersten Verbinden die VPN-Berechtigung. Nehmen Sie Wmimo in den Einstellungen von der **Akkuoptimierung** aus, um den Hintergrundbetrieb zu sichern, und richten Sie bei Bedarf den **App-spezifischen Proxy** ein.
 - **macOS & Linux**: Der TUN-Modus fordert einmalig eine Dienstautorisierung per sicherem `stdin` (`sudo -S`) oder Systemdialog (`osascript` / `pkexec`) an.
-- **iOS**: Wird als unsignierte `.ipa` für TrollStore oder persönliches Sideloading bereitgestellt; Details zu App Group & Signierung finden Sie unter [docs/APPLE_DEVELOPMENT.md](docs/APPLE_DEVELOPMENT.md).
+- **iOS**: Wird als unsignierte `.ipa` für TrollStore oder persönliches Sideloading bereitgestellt; Details zu App Group & Signierung finden Sie unter [dev-docs/APPLE_DEVELOPMENT.md](dev-docs/APPLE_DEVELOPMENT.md).
 
 </details>
 
@@ -118,7 +118,7 @@ flutter run
 - **i18n-Vollständigkeit**: **10/10 Sprachen × 998 Schlüssel = 100,0 % Abdeckung** (`0` fehlende Schlüssel, `0` leere Werte) + 10 lokalisierte Datenschutzrichtlinien (`assets/txts/`).
 - **Lokal reproduzieren**: Führen Sie `flutter analyze lib test third_party/libclash_vpn_service`, `flutter test test/benchmark_profile_scale_test.dart` und `flutter test` aus.
 
-Vollständige Benchmark-Methodik & Hardware-Details: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Vollständige Benchmark-Methodik & Hardware-Details: [dev-docs/BENCHMARKS.md](dev-docs/BENCHMARKS.md).
 
 ---
 
@@ -136,7 +136,7 @@ Vollständige Benchmark-Methodik & Hardware-Details: [docs/BENCHMARKS.md](docs/B
 - **Authentizität der Artefakte**: Überprüfen Sie offizielle Android-APK-SHA-256-Zertifikatsfingerabdrücke und Wintun-Hinweise in [SECURITY.md](SECURITY.md).
 - Lizenziert unter der **GNU General Public License v3.0 (GPL-3.0-or-later)**. Siehe [LICENSE](LICENSE).
 - **Rust-Workspace-Crates**: Eigenständig doppelt lizenziert unter [MIT](rust/LICENSE-MIT) ODER [Apache-2.0](rust/LICENSE-APACHE), bei Verteilung als Teil von Wmimo unter GPL-3.0.
-- **Drittanbieter- & Kernkomponenten**: Siehe [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) und [docs/LICENSES_AND_COMPONENTS.md](docs/LICENSES_AND_COMPONENTS.md).
+- **Drittanbieter- & Kernkomponenten**: Siehe [THIRDPARTY_LICENSES.md](THIRDPARTY_LICENSES.md) und [dev-docs/LICENSES_AND_COMPONENTS.md](dev-docs/LICENSES_AND_COMPONENTS.md).
 
 ---
 
