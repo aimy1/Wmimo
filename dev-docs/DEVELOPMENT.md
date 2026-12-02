@@ -1,163 +1,72 @@
-# Wmimo 开发指南（Development Guide）
+# Wmimo 全栈开发文档总导航（Developer Hub）
 
-本文档汇总了 **Wmimo** 项目的全部开发相关说明，涵盖本地构建、多语言维护、Rust 工作区、Apple（macOS / iOS）适配、F-Droid 开源构建以及测试与性能基准。
-
-## 目录
-
-1. [环境准备与快速构建](#1-环境准备与快速构建)
-2. [多语言（i18n）开发与同步](#2-多语言i18n开发与同步)
-3. [Rust Workspace 核心模块](#3-rust-workspace-核心模块)
-4. [Apple（macOS & iOS）开发与打包](#4-applemacos--ios开发与打包)
-5. [F-Droid / IzzyOnDroid 开源构建与上架](#5-f-droid--izzyondroid-开源构建与上架)
-6. [静态分析、测试与性能基准](#6-静态分析测试与性能基准)
-7. [相关文档与参考索引](#7-相关文档与参考索引)
+欢迎来到 **Wmimo** 开发文档中心。本目录按 **「从零搭建教程（Tutorials）」** 与 **「分模块架构与实现深度指南（Modules）」** 两大体系独立组织，方便从零复刻项目或针对单个子系统进行二次开发与排障。
 
 ---
 
-## 1. 环境准备与快速构建
+## 一、从零搭建教程（`dev-docs/tutorials/`）
 
-### 基础工具链
-- **Flutter SDK**: `>= 3.35.0`
-- **Dart SDK**: `>= 3.12.2`
-- **平台工具链**：
-  - **Windows**: Visual Studio 2022（C++ 桌面开发）
-  - **macOS / iOS**: Xcode + CocoaPods + Go（如需编译 `Libclash.xcframework`）
-  - **Linux**: GTK3 / Clang / CMake / Ninja
-  - **Android**: Android SDK & NDK（F-Droid 源码构建需额外安装 Go）
+按项目从最底层到上层发布的构建顺序编写，包含分步命令、核心架构图与最小可运行代码结构：
 
-### 快速启动与打包
-```bash
-git clone https://github.com/aimy1/Wmimo.git && cd Wmimo
-
-# 1. 拉取依赖并生成 slang 多语言代码
-flutter pub get
-dart run slang
-
-# 2. 下载各平台 Mihomo 核心二进制
-dart run tool/download_all_cores.dart
-
-# 3. 本地运行调试
-flutter run
-
-# 4. 生产构建（按目标平台选择）
-flutter build windows --release
-flutter build macos --release
-flutter build linux --release
-flutter build apk --release --flavor standard --split-per-abi
-```
+| 章节 | 文档 | 核心主题 |
+| :--- | :--- | :--- |
+| **01** | [01-project-bootstrap.md](tutorials/01-project-bootstrap.md) | Flutter 跨平台工程初始化、目录分层、`pubspec.yaml` 与 `Biz` 启动骨架 |
+| **02** | [02-mihomo-core-integration.md](tutorials/02-mihomo-core-integration.md) | 集成 Mihomo Go 核心、二进制下载脚本与本地 HTTP / WebSocket Controller 通信 |
+| **03** | [03-vpn-tun-tunnel.md](tutorials/03-vpn-tun-tunnel.md) | 打通底层 `VPNService`、TUN 虚拟网卡与系统代理（Android / iOS / 桌面端） |
+| **04** | [04-profile-subscription-engine.md](tutorials/04-profile-subscription-engine.md) | YAML 订阅 Isolate 并发解析、配置覆写、分流模板与多跳链式代理引擎 |
+| **05** | [05-ui-shell-and-navigation.md](tutorials/05-ui-shell-and-navigation.md) | `ThemeDefine` 设计令牌、桌面侧边栏 / 移动底栏双端壳层与首次两步引导流 |
+| **06** | [06-proxy-dashboard-and-tools.md](tutorials/06-proxy-dashboard-and-tools.md) | 首页微卡片仪表盘、流量波形、代理节点面板、测速引擎与五步网络诊断 |
+| **07** | [07-i18n-backup-and-sync.md](tutorials/07-i18n-backup-and-sync.md) | Slang 10 语言国际化、安全存储与 WebDAV / iCloud / ZIP 备份同步 |
+| **08** | [08-testing-ci-and-release.md](tutorials/08-testing-ci-and-release.md) | 单元测试、性能基准、GitHub Actions 全平台自动发布与 F-Droid 开源打包 |
 
 ---
 
-## 2. 多语言（i18n）开发与同步
+## 二、分模块深度实现指南（`dev-docs/modules/`）
 
-Wmimo 当前完整支持 **10 种语言**（`zh-CN`、`zh-TW`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fa`、`ar`，共 998 个 key，100% 对齐）：
+### 1. 底层核心与运行时（`modules/core/`）
+- [app-bootstrap-and-lifecycle.md](modules/core/app-bootstrap-and-lifecycle.md) — 应用启动引导、单实例锁、`Biz` 事件总线、URL Scheme 与生命周期
+- [vpn-service-and-libclash.md](modules/core/vpn-service-and-libclash.md) — `VPNService` 状态机与 `third_party/libclash_vpn_service` 跨平台桥接
+- [clash-api-and-config.md](modules/core/clash-api-and-config.md) — `ClashHttpApi` 控制协议与 `ClashConfig` 配置模型
+- [core-watchdog.md](modules/core/core-watchdog.md) — `CoreWatchdog` 核心守护、断连恢复与状态同步
+- [rust-workspace.md](modules/core/rust-workspace.md) — `rust/` 7 个模块化 Crate 职责边界与双重许可说明
 
-- **应用文案**：位于 `lib/i18n/*.i18n.json`。修改或新增 key 后必须运行：
-  ```bash
-  dart run slang
-  ```
-- **用户协议与隐私政策**：位于 `assets/txts/user_agreement_*.txt` 与 `assets/txts/privacy_policy_*.txt`，路径映射维护在 [lib/app/utils/assets_utils.dart](../lib/app/utils/assets_utils.dart)。
-- **语言选择入口**：首次引导页 [lib/screens/welcome_language_screen.dart](../lib/screens/welcome_language_screen.dart) 与设置页 [lib/screens/language_settings_screen.dart](../lib/screens/language_settings_screen.dart)。
-- **移动端原生文案**：Android 通知栏/小组件位于 `android/app/src/main/res/values-*/strings.xml`，iOS 小组件本地化表位于 [ios/wmimoWidget/AppIntent.swift](../ios/wmimoWidget/AppIntent.swift)。
+### 2. 业务引擎与管理器（`modules/engine/`）
+- [profile-manager.md](modules/engine/profile-manager.md) — `ProfileManager` 与 `SubscriptionConverter` Isolate 并发解析引擎
+- [profile-patch-and-diversion.md](modules/engine/profile-patch-and-diversion.md) — `ProfilePatchManager` 配置覆写与 `DiversionTemplateManager` 分流模板
+- [chain-proxy-manager.md](modules/engine/chain-proxy-manager.md) — `ChainProxyManager` 多跳链式代理（`dialer-proxy`）与拓扑校验
+- [clash-setting-dns-geo-tun.md](modules/engine/clash-setting-dns-geo-tun.md) — `ClashSettingManager`、DNS / Fake-IP、Sniffer、TUN 与 GEO 离线库管理
+- [setting-backup-and-sync.md](modules/engine/setting-backup-and-sync.md) — `SettingManager`、WebDAV、iCloud Drive、局域网同步与原子 ZIP 恢复
+- [auto-update-and-fdroid.md](modules/engine/auto-update-and-fdroid.md) — `AutoUpdateManager`、`AppDistribution` 渠道隔离与 F-Droid 纯源码桩模块
+- [board-provider.md](modules/engine/board-provider.md) — 机场面板对接（`BoardProviderManager`、会话持久化、公告与登录流程）
 
----
+### 3. 五大操作系统原生实现（`modules/platforms/`）
+- [android-native.md](modules/platforms/android-native.md) — Android：`VpnService`、分应用热切换代理、快捷磁贴、通知栏与桌面小组件
+- [ios-native.md](modules/platforms/ios-native.md) — iOS：`NEPacketTunnelProvider`、`Libclash.xcframework`、App Group 与控制中心小组件
+- [windows-native.md](modules/platforms/windows-native.md) — Windows：Wintun TUN、系统代理、UWP Loopback 豁免、托盘与便携模式
+- [macos-native.md](modules/platforms/macos-native.md) — macOS：`osascript` SUID 授权、`networksetup`、菜单栏、LaunchAgent 与 DMG 打包
+- [linux-native.md](modules/platforms/linux-native.md) — Linux：`setcap` / `pkexec` TUN、GTK3 桌面集成、XDG 自启动与全格式打包
 
-## 3. Rust Workspace 核心模块
-
-`rust/` 目录包含模块化 Rust 核心库（详见 [rust/README.md](../rust/README.md)）：
-
-| Crate | 职责说明 |
-| :--- | :--- |
-| `wmimo_common` | 公共数据模型、错误类型与基础工具函数 |
-| `wmimo_client` | Mihomo Controller 异步 HTTP / WebSocket 客户端 |
-| `wmimo_config_engine` | Clash / Mihomo YAML 配置安全生成与校验 |
-| `wmimo_core_mgr` | 核心进程生命周期管理（守护、健康检查、自动重连） |
-| `wmimo_firewall` | 原生系统防火墙规则助手（Windows WFP / Linux nftables） |
-| `wmimo_sys_proxy` | Windows / macOS / Linux 系统代理编排 |
-| `wmimo_bridge` | 高层编排门面，串联各引擎组件 |
-
-- **许可说明**：各 crate 独立分发时采用 MIT / Apache-2.0 双重许可；随 Wmimo 应用整体构建分发时遵循 **GPL-3.0-or-later**（详见 [LICENSES_AND_COMPONENTS.md](LICENSES_AND_COMPONENTS.md) 与 [THIRDPARTY_LICENSES.md](../THIRDPARTY_LICENSES.md)）。
-
----
-
-## 4. Apple（macOS & iOS）开发与打包
-
-完整细节见 [APPLE_DEVELOPMENT.md](APPLE_DEVELOPMENT.md)。
-
-### macOS
-- **系统代理**：通过 `networksetup` 管理 HTTP / HTTPS / SOCKS5 与绕过列表，普通权限即可运行。
-- **TUN 模式**：通过 AppleScript（`osascript`）触发原生 Touch ID / 管理员授权弹窗，一次性赋予核心 SUID（`4755`）权限后即可免密透明运行。
-- **一键打包**：
-  ```bash
-  dart run tool/download_all_cores.dart
-  flutter build macos --release
-  bash tool/package_macos.sh
-  ```
-  产物输出到 `dist/Wmimo-macOS-universal-<version>.dmg` 与 `.zip`。
-
-### iOS
-- **Network Extension 架构**：主应用（`com.wmimo.app`）+ Packet Tunnel 扩展（`com.wmimo.app.wmimoService`）+ 控制中心与桌面小组件（`com.wmimo.app.wmimoWidget`），共享 App Group `group.com.wmimo.app`。
-- **编译 Go 核心**：在具备 Xcode 与 Go 环境的 macOS 上运行：
-  ```bash
-  bash tool/build_apple_core.sh
-  ```
-  产出包含真机与模拟器架构的 `bind/apple/Libclash.xcframework`。
+### 4. UI 页面、诊断测速与工程基建（`modules/ui/`）
+- [theme-navigation-and-onboarding.md](modules/ui/theme-navigation-and-onboarding.md) — `ThemeDefine`、`HomeScreen` 双端壳层、TV 模式、全局快捷键与首次引导流
+- [home-dashboard-and-traffic.md](modules/ui/home-dashboard-and-traffic.md) — 首页微卡片仪表盘、`TrafficChartCard`、侧边栏 `SidebarTrafficCard` 与 IP / 网站测试卡片
+- [proxy-board-and-nodes.md](modules/ui/proxy-board-and-nodes.md) — `ProxyBoardScreen` 策略组、节点地区识别、排序过滤与并发测速
+- [connections-rules-and-logs.md](modules/ui/connections-rules-and-logs.md) — `ConnectionsScreen`、`RulesScreen`、`LogsScreen` 实时流渲染与检索
+- [speedtest-engine.md](modules/ui/speedtest-engine.md) — `SpeedTestScreen` 多流测速引擎、刻度仪表盘与网络质量评级
+- [netcheck-diagnostics.md](modules/ui/netcheck-diagnostics.md) — `NetCheckScreen` 五步并发诊断流水线、高级域名查询与一键修复
+- [i18n-donate-and-ci.md](modules/ui/i18n-donate-and-ci.md) — Slang 10 语言体系、`DonateScreen` 捐赠模块、自动化测试矩阵与 CI/CD 流水线
+- [settings-framework-and-qrcode.md](modules/ui/settings-framework-and-qrcode.md) — 声明式设置页框架（`GroupScreen`）、二维码识别与 `InAppWebView` 封装
+- [tooling-and-scripts.md](modules/ui/tooling-and-scripts.md) — `tool/` 自动化脚本工具箱与标准发版 Checklist
 
 ---
 
-## 5. F-Droid / IzzyOnDroid 开源构建与上架
-
-完整清单与审核说明见 [FDROID_SUBMISSION.md](FDROID_SUBMISSION.md)。
-
-- **双风味隔离**：Android 提供 `standard`（GitHub Release）与 `fdroid`（F-Droid 纯源码风味）；`fdroid` 风味禁用 `dependenciesInfo`、剥离 `REQUEST_INSTALL_PACKAGES` 权限，并通过 `--dart-define=FDROID=true` 关闭应用内自更新与后台远程配置拉取。
-- **纯 Dart FOSS 桩模块**：`third_party/flutter_js_fdroid_stub/` 与 `third_party/app_installer_fdroid_stub/` 替代含预编译二进制或自安装权限的插件。
-- **源码准备与 Mihomo 交叉编译**：
-  - `bash tool/prepare_fdroid_source.sh`：注入 FOSS 桩依赖并清理非源码文件（支持 `--strip-asn`）。
-  - `bash tool/build_mihomo_android.sh --mihomo-src <path> --abi arm64-v8a --version v1.19.34 --ndk <ndk>`：使用 Android NDK Clang + Go 从上游源码交叉编译 `libwmimoService.so`。
-- **元数据与配方**：Fastlane 元数据位于 `fastlane/metadata/android/`，F-Droid 构建配方模板位于 [fdroid/com.wmimo.app.yml](../fdroid/com.wmimo.app.yml)。
-- **本地 F-Droid 自测**：
-  ```bash
-  fdroid lint com.wmimo.app
-  fdroid readmeta
-  fdroid build -v -l com.wmimo.app
-  fdroid scanner com.wmimo.app
-  ```
-
----
-
-## 6. 静态分析、测试与性能基准
-
-完整基准数据见 [BENCHMARKS.md](BENCHMARKS.md)。
-
-### 常用验证命令
-```bash
-# 静态分析（跳过 vendored example）
-flutter analyze lib test third_party/libclash_vpn_service
-
-# 运行全部单元测试与组件测试
-flutter test
-
-# 单独运行订阅解析性能基准（5,000 节点 Isolate 解析约 ~163 ms）
-flutter test test/benchmark_profile_scale_test.dart
-
-# 运行多语言完整性校验与报告
-flutter test test/i18n_integrity_test.dart
-dart run tool/verify_i18n.dart
-
-# 运行 F-Droid 合规与元数据测试
-flutter test test/fdroid_metadata_test.dart
-```
-
----
-
-## 7. 相关文档与参考索引
+## 三、专题参考文档
 
 | 文档 | 说明 |
 | :--- | :--- |
-| [APPLE_DEVELOPMENT.md](APPLE_DEVELOPMENT.md) | macOS / iOS 架构、签名与打包详细说明 |
+| [APPLE_DEVELOPMENT.md](APPLE_DEVELOPMENT.md) | macOS / iOS 架构、签名证书与打包速查 |
 | [FDROID_SUBMISSION.md](FDROID_SUBMISSION.md) | F-Droid 官方主仓提交流程与合规清单 |
 | [BENCHMARKS.md](BENCHMARKS.md) | 订阅解析吞吐基准与多语言完整度矩阵 |
 | [LICENSES_AND_COMPONENTS.md](LICENSES_AND_COMPONENTS.md) | 核心组件与许可证架构说明 |
-| [rust/README.md](../rust/README.md) | Rust Workspace 模块与双重许可说明 |
+| [rust/README.md](../rust/README.md) | Rust Workspace 说明 |
 | [SECURITY.md](../SECURITY.md) | 安全策略、APK SHA-256 证书指纹与 Wintun 验签 |
 | [THIRDPARTY_LICENSES.md](../THIRDPARTY_LICENSES.md) | 第三方依赖许可证全文声明 |
