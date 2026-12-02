@@ -1,6 +1,6 @@
 <div align="center">
 
-[**简体中文**](README.zh-CN.md) | [**English**](README.md) | [**繁體中文**](README.zh-TW.md) | [**日本語**](README.ja.md) | [**한국어**](README.ko.md) | [**Русский**](README.ru.md) | [**Español**](README.es.md) | [**العربية**](README.ar.md) | [**فارسی**](README.fa.md)
+[**简体中文**](README.zh-CN.md) | [**English**](README.md) | [**繁體中文**](README.zh-TW.md) | [**日本語**](README.ja.md) | [**한국어**](README.ko.md) | [**Русский**](README.ru.md) | [**Español**](README.es.md) | [**Deutsch**](README.de.md) | [**العربية**](README.ar.md) | [**فارسی**](README.fa.md)
 
 </div>
 
@@ -70,7 +70,7 @@
 | **Speed Test Engine (`SpeedTest`)** | Multi-stream HTTP download/upload, steady Ping & Jitter, real-time dual-series waveform chart, scenario grades (`Gaming / 8K / Calls`), concurrent CDN latency badges, proxy pre-flight check |
 | **Backup & Sync** | WebDAV, iCloud Drive (iOS/macOS), local & URL `.zip` export/restore; includes `chain_proxies.json`, optional-file resilience, pre-staged atomic restore & Zip-Slip protection |
 | **Micro-Card UI & Telemetry** | Light & OLED Dark themes, customizable Home Cards Manager, Auto-Orientation enabled by default, multi-span Bezier traffic wave (`1m–60m`), egress IP/Geo/ISP with privacy masking |
-| **Privacy & Localization** | Zero telemetry/analytics SDKs, strict local execution, **9 languages × 959 keys (100% parity)** plus dedicated 9-language Privacy Policy & User Agreement views |
+| **Privacy & Localization** | Zero telemetry/analytics SDKs, strict local execution, **10 languages × 998 keys (100% parity)** plus dedicated 10-language Privacy Policy & User Agreement views |
 
 ---
 
@@ -115,7 +115,7 @@ flutter run
 
 - **Subscription Parsing**: `~30,670 nodes/s` — `5,000` multi-protocol nodes parsed & grouped in `~163 ms` inside a background Isolate.
 - **Format Fast-Path**: `SubscriptionConverter.isClashYaml` detects `1,000` nodes in `~1.4 ms`.
-- **i18n Parity**: **9/9 locales × 898 keys = 100.0% coverage** (`0` missing keys, `0` empty values) + 9 localized Privacy Policies (`assets/txts/`).
+- **i18n Parity**: **10/10 locales × 998 keys = 100.0% coverage** (`0` missing keys, `0` empty values) + 10 localized Privacy Policies (`assets/txts/`).
 - **Reproduce Locally**: Run `flutter analyze --no-pub lib/ third_party/libclash_vpn_service/lib/ test/`, `flutter test test/benchmark_profile_scale_test.dart`, `flutter test test/i18n_integrity_test.dart`, and `dart run tool/verify_i18n.dart`.
 
 Full benchmark methodology & hardware details: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
