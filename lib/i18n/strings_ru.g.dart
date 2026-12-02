@@ -67,6 +67,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	@override late final _Translations$hotkeys$ru hotkeys = _Translations$hotkeys$ru._(_root);
 	@override late final _Translations$chain_proxy$ru chain_proxy = _Translations$chain_proxy$ru._(_root);
@@ -319,6 +320,39 @@ class _Translations$SpeedTestScreen$ru implements Translations$SpeedTestScreen$e
 	@override String get switchToDirect => 'Прямой режим';
 	@override String get testFailedNoData => 'Ошибка теста: не удалось подключиться к серверу.';
 	@override String get activeNode => 'Активный узел';
+	@override String get serverRegionCloudflare => 'Глобальный Anycast CDN';
+	@override String get serverRegionFast => 'Магистраль для стриминга';
+	@override String get serverRegionApple => 'Глобальные узлы Apple / Akamai';
+	@override String get serverRegionCachefly => 'Международный магистральный CDN';
+	@override String get gradeS => 'Класс S';
+	@override String get gradeSDesc => 'Киберспортивный уровень / минимальный пинг';
+	@override String get gradeA => 'Класс A';
+	@override String get gradeADesc => 'Стабильно и плавно / без задержек';
+	@override String get gradeB => 'Класс B';
+	@override String get gradeBDesc => 'Небольшая задержка / для казуальных игр';
+	@override String get gradeC => 'Класс C';
+	@override String get gradeCDesc => 'Высокая задержка / смените узел';
+	@override String get stream8k => '8K Ultra HD';
+	@override String get stream8kDesc => 'Мгновенный запуск / без потерь';
+	@override String get stream4k => '4K UHD';
+	@override String get stream4kDesc => 'Плавное воспроизведение / Dolby Vision';
+	@override String get stream1080pDesc => 'Full HD / стабильное воспроизведение';
+	@override String get streamSd => 'SD';
+	@override String get streamSdDesc => 'Возможна буферизация / базовый веб';
+	@override String get meetingExcellent => 'Отлично';
+	@override String get meetingExcellentDesc => 'HD-видеозвонки и показ экрана без лагов';
+	@override String get meetingGood => 'Хорошо';
+	@override String get meetingGoodDesc => 'Чёткая и стабильная аудио/видеосвязь';
+	@override String get meetingFair => 'Средне';
+	@override String get meetingFairDesc => 'Низкая отдача / лучше использовать аудио';
+	@override String get reportTitle => 'Отчёт о скорости Wmimo';
+	@override String get reportTestNode => 'Узел теста';
+	@override String get reportModeProxy => 'Прокси';
+	@override String get reportModeDirect => 'Напрямую';
+	@override String get reportGaming => 'Игры';
+	@override String get reportStreaming => 'Стриминг';
+	@override String get reportMeeting => 'Видеосвязь';
+	@override String get reportTestTime => 'Время теста';
 }
 
 // Path: VersionUpdateScreen
@@ -716,15 +750,15 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get ipLessDetails => 'Свернуть';
 	@override String get collapseAll => 'Свернуть все группы';
 	@override String get expandAll => 'Развернуть все группы';
-	@override String get donateTitle => '💖 Угостить автора кофе';
-	@override String get donateThankYou => 'ฅ^•ﻌ•^ฅ Ваша поддержка — главная мотивация делать Wmimo ещё лучше ~ ☕✨';
+	@override String get donateTitle => 'Поддержать Wmimo';
+	@override String get donateThankYou => 'Wmimo — бесплатный проект с открытым исходным кодом. Если он делает работу в сети удобнее, ваша поддержка поможет продолжать его развитие.';
 	@override String get tokenCurrency => 'Токен';
 	@override String get networkChain => 'Сеть';
 	@override String get depositAddress => 'Адрес для пополнения APTOS';
 	@override String get clickToCopy => 'Нажмите для копирования';
-	@override String get copyAddressBtn => 'Скопировать адрес ✨';
-	@override String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ Адрес скопирован! Большое спасибо за вашу поддержку~ 💖';
-	@override String get donateTip => '💡 Совет: Поддерживается сканирование через Bybit или любой кошелек Aptos';
+	@override String get copyAddressBtn => 'Скопировать адрес';
+	@override String get donateAddressCopied => 'Адрес скопирован. Спасибо за поддержку.';
+	@override String get donateTip => 'Перед переводом убедитесь, что выбрана сеть APTOS. Поддерживаются Bybit и любые кошельки, совместимые с Aptos.';
 	@override String get qrcodeParsing => 'Распознавание QR-кода...';
 	@override String get qrcodeNotFound => 'QR-код не обнаружен';
 	@override String get qrcodeSupportHint => 'Поддерживаются QR-коды подписок, узлов и конфигураций';
@@ -923,6 +957,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get schemeDisconnectConfirm => 'Внешний запрос на отключение прокси. Разрешить?';
 	@override String get schemeReconnectConfirm => 'Внешний запрос на переподключение прокси. Разрешить?';
 	@override String get tvModeTips => 'Оптимизировано для Android TV и пульта: защита фокуса, ввод во всплывающем окне по кнопке ОК и яркая рамка фокуса';
+	@override String get tapQrToEnlarge => 'Нажмите на QR-код, чтобы увеличить';
 }
 
 // Path: permission
@@ -1407,6 +1442,39 @@ extension on TranslationsRu {
 			'SpeedTestScreen.switchToDirect' => 'Прямой режим',
 			'SpeedTestScreen.testFailedNoData' => 'Ошибка теста: не удалось подключиться к серверу.',
 			'SpeedTestScreen.activeNode' => 'Активный узел',
+			'SpeedTestScreen.serverRegionCloudflare' => 'Глобальный Anycast CDN',
+			'SpeedTestScreen.serverRegionFast' => 'Магистраль для стриминга',
+			'SpeedTestScreen.serverRegionApple' => 'Глобальные узлы Apple / Akamai',
+			'SpeedTestScreen.serverRegionCachefly' => 'Международный магистральный CDN',
+			'SpeedTestScreen.gradeS' => 'Класс S',
+			'SpeedTestScreen.gradeSDesc' => 'Киберспортивный уровень / минимальный пинг',
+			'SpeedTestScreen.gradeA' => 'Класс A',
+			'SpeedTestScreen.gradeADesc' => 'Стабильно и плавно / без задержек',
+			'SpeedTestScreen.gradeB' => 'Класс B',
+			'SpeedTestScreen.gradeBDesc' => 'Небольшая задержка / для казуальных игр',
+			'SpeedTestScreen.gradeC' => 'Класс C',
+			'SpeedTestScreen.gradeCDesc' => 'Высокая задержка / смените узел',
+			'SpeedTestScreen.stream8k' => '8K Ultra HD',
+			'SpeedTestScreen.stream8kDesc' => 'Мгновенный запуск / без потерь',
+			'SpeedTestScreen.stream4k' => '4K UHD',
+			'SpeedTestScreen.stream4kDesc' => 'Плавное воспроизведение / Dolby Vision',
+			'SpeedTestScreen.stream1080pDesc' => 'Full HD / стабильное воспроизведение',
+			'SpeedTestScreen.streamSd' => 'SD',
+			'SpeedTestScreen.streamSdDesc' => 'Возможна буферизация / базовый веб',
+			'SpeedTestScreen.meetingExcellent' => 'Отлично',
+			'SpeedTestScreen.meetingExcellentDesc' => 'HD-видеозвонки и показ экрана без лагов',
+			'SpeedTestScreen.meetingGood' => 'Хорошо',
+			'SpeedTestScreen.meetingGoodDesc' => 'Чёткая и стабильная аудио/видеосвязь',
+			'SpeedTestScreen.meetingFair' => 'Средне',
+			'SpeedTestScreen.meetingFairDesc' => 'Низкая отдача / лучше использовать аудио',
+			'SpeedTestScreen.reportTitle' => 'Отчёт о скорости Wmimo',
+			'SpeedTestScreen.reportTestNode' => 'Узел теста',
+			'SpeedTestScreen.reportModeProxy' => 'Прокси',
+			'SpeedTestScreen.reportModeDirect' => 'Напрямую',
+			'SpeedTestScreen.reportGaming' => 'Игры',
+			'SpeedTestScreen.reportStreaming' => 'Стриминг',
+			'SpeedTestScreen.reportMeeting' => 'Видеосвязь',
+			'SpeedTestScreen.reportTestTime' => 'Время теста',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'Новая версия [${p}] доступна',
 			'VersionUpdateScreen.update' => 'Перезапустить',
 			'VersionUpdateScreen.cancel' => 'Не сейчас',
@@ -1701,6 +1769,8 @@ extension on TranslationsRu {
 			'meta.fileChoose' => 'Выбрать файл',
 			'meta.filePathCannotEmpty' => 'Путь к файлу не может быть пустым',
 			'meta.fileNotExist' => ({required Object p}) => 'Файла не существует:${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => 'Неверный тип файла:${p}',
 			'meta.uwpExemption' => 'Исключение из изоляции сети UWP',
 			'meta.getProfile' => 'Получить подписку',
@@ -1734,8 +1804,6 @@ extension on TranslationsRu {
 			'meta.daysAgo' => ({required Object p}) => '${p} дн. назад',
 			'meta.hoursAgo' => ({required Object p}) => '${p} ч. назад',
 			'meta.lessThanOneHourAgo' => '< 1 часа назад',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => 'Используется',
 			'meta.remoteSubscription' => 'Удаленная подписка',
 			'meta.noTrafficData' => 'Статистика использования отсутствует',
@@ -1793,15 +1861,15 @@ extension on TranslationsRu {
 			'meta.ipLessDetails' => 'Свернуть',
 			'meta.collapseAll' => 'Свернуть все группы',
 			'meta.expandAll' => 'Развернуть все группы',
-			'meta.donateTitle' => '💖 Угостить автора кофе',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ Ваша поддержка — главная мотивация делать Wmimo ещё лучше ~ ☕✨',
+			'meta.donateTitle' => 'Поддержать Wmimo',
+			'meta.donateThankYou' => 'Wmimo — бесплатный проект с открытым исходным кодом. Если он делает работу в сети удобнее, ваша поддержка поможет продолжать его развитие.',
 			'meta.tokenCurrency' => 'Токен',
 			'meta.networkChain' => 'Сеть',
 			'meta.depositAddress' => 'Адрес для пополнения APTOS',
 			'meta.clickToCopy' => 'Нажмите для копирования',
-			'meta.copyAddressBtn' => 'Скопировать адрес ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ Адрес скопирован! Большое спасибо за вашу поддержку~ 💖',
-			'meta.donateTip' => '💡 Совет: Поддерживается сканирование через Bybit или любой кошелек Aptos',
+			'meta.copyAddressBtn' => 'Скопировать адрес',
+			'meta.donateAddressCopied' => 'Адрес скопирован. Спасибо за поддержку.',
+			'meta.donateTip' => 'Перед переводом убедитесь, что выбрана сеть APTOS. Поддерживаются Bybit и любые кошельки, совместимые с Aptos.',
 			'meta.qrcodeParsing' => 'Распознавание QR-кода...',
 			'meta.qrcodeNotFound' => 'QR-код не обнаружен',
 			'meta.qrcodeSupportHint' => 'Поддерживаются QR-коды подписок, узлов и конфигураций',
@@ -2000,6 +2068,7 @@ extension on TranslationsRu {
 			'meta.schemeDisconnectConfirm' => 'Внешний запрос на отключение прокси. Разрешить?',
 			'meta.schemeReconnectConfirm' => 'Внешний запрос на переподключение прокси. Разрешить?',
 			'meta.tvModeTips' => 'Оптимизировано для Android TV и пульта: защита фокуса, ввод во всплывающем окне по кнопке ОК и яркая рамка фокуса',
+			'meta.tapQrToEnlarge' => 'Нажмите на QR-код, чтобы увеличить',
 			'permission.camera' => 'Камера',
 			'permission.screen' => 'Запись экрана',
 			'permission.appQuery' => 'Получить список приложений',
@@ -2107,6 +2176,7 @@ extension on TranslationsRu {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => 'Настройки горячих клавиш',
 			'hotkeys.enableGlobal' => 'Включить глобальные клавиши',
 			'hotkeys.enableGlobalTip' => 'Реагировать на клавиши даже в фоновом режиме',

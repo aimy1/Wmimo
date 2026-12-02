@@ -33,6 +33,7 @@ import 'package:wmimo/screens/net_check_screen.dart';
 import 'package:wmimo/screens/speed_test_screen.dart';
 import 'package:wmimo/screens/profiles_board_screen.dart';
 import 'package:wmimo/screens/proxy_board_screen.dart';
+import 'package:wmimo/screens/widgets/sidebar_traffic_card.dart';
 import 'package:wmimo/screens/settings_screen.dart';
 import 'package:wmimo/screens/perapp_android_screen.dart';
 import 'package:wmimo/screens/theme_define.dart';
@@ -1899,6 +1900,12 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
         upTotal: _uploadTotalRaw.value,
         downTotal: _downloadTotalRaw.value,
       );
+      SidebarTrafficController.update(
+        uploadSpeed: _uploadSpeedRaw.value,
+        downloadSpeed: _downloadSpeedRaw.value,
+        uploadTotal: _uploadTotalRaw.value,
+        downloadTotal: _downloadTotalRaw.value,
+      );
       if (AppLifecycleStateNofity.isPaused()) {
         return;
       }
@@ -1947,6 +1954,7 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
       _uploadTotalRaw.value = 0;
       _downloadTotalRaw.value = 0;
       _memoryRaw.value = 0;
+      SidebarTrafficController.reset();
       final now = DateTime.now();
       _trafficHistory.clear();
       for (int i = 59; i >= 0; i--) {
@@ -2021,6 +2029,12 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
         downSpeed: _downloadSpeedRaw.value,
         upTotal: _uploadTotalRaw.value,
         downTotal: _downloadTotalRaw.value,
+      );
+      SidebarTrafficController.update(
+        uploadSpeed: _uploadSpeedRaw.value,
+        downloadSpeed: _downloadSpeedRaw.value,
+        uploadTotal: _uploadTotalRaw.value,
+        downloadTotal: _downloadTotalRaw.value,
       );
     }
   }

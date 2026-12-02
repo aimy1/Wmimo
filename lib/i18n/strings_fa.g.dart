@@ -67,6 +67,7 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	@override late final _Translations$hotkeys$fa hotkeys = _Translations$hotkeys$fa._(_root);
 	@override late final _Translations$chain_proxy$fa chain_proxy = _Translations$chain_proxy$fa._(_root);
@@ -319,6 +320,39 @@ class _Translations$SpeedTestScreen$fa implements Translations$SpeedTestScreen$e
 	@override String get switchToDirect => 'حالت مستقیم';
 	@override String get testFailedNoData => 'آزمایش سرعت ناموفق بود: اتصال به سرور برقرار نشد.';
 	@override String get activeNode => 'گره خروجی فعال';
+	@override String get serverRegionCloudflare => 'شبکه Anycast جهانی';
+	@override String get serverRegionFast => 'زیرساخت اختصاصی استریم';
+	@override String get serverRegionApple => 'نودهای لبه با دسترس‌پذیری بالا';
+	@override String get serverRegionCachefly => 'شبکه CDN بین‌المللی';
+	@override String get gradeS => 'سطح S';
+	@override String get gradeSDesc => 'سطح حرفه‌ای / فوق‌العاده روان';
+	@override String get gradeA => 'سطح A';
+	@override String get gradeADesc => 'پایدار و روان / مناسب بازی‌های آنلاین';
+	@override String get gradeB => 'سطح B';
+	@override String get gradeBDesc => 'تاخیر جزئی / مناسب بازی‌های سبک';
+	@override String get gradeC => 'سطح C';
+	@override String get gradeCDesc => 'تاخیر بالا / تغییر نود پیشنهاد می‌شود';
+	@override String get stream8k => '8K فوق‌شفاف';
+	@override String get stream8kDesc => 'بارگذاری آنی / کیفیت بدون افت';
+	@override String get stream4k => '4K UHD';
+	@override String get stream4kDesc => 'پخش روان / پشتیبانی از Dolby Vision';
+	@override String get stream1080pDesc => 'Full HD / پخش بدون وقفه';
+	@override String get streamSd => 'کیفیت استاندارد';
+	@override String get streamSdDesc => 'بافر جزئی / مناسب وب‌گردی عادی';
+	@override String get meetingExcellent => 'عالی';
+	@override String get meetingExcellentDesc => 'تماس تصویری HD و اشتراک صفحه بدون تاخیر';
+	@override String get meetingGood => 'خوب';
+	@override String get meetingGoodDesc => 'صدا و تصویر شفاف و پایدار';
+	@override String get meetingFair => 'متوسط';
+	@override String get meetingFairDesc => 'آپلود کند / تماس صوتی پیشنهاد می‌شود';
+	@override String get reportTitle => 'گزارش تست سرعت Wmimo';
+	@override String get reportTestNode => 'نود تست';
+	@override String get reportModeProxy => 'پروکسی';
+	@override String get reportModeDirect => 'مستقیم';
+	@override String get reportGaming => 'بازی آنلاین';
+	@override String get reportStreaming => 'استریم ویدیو';
+	@override String get reportMeeting => 'تماس تصویری';
+	@override String get reportTestTime => 'زمان تست';
 }
 
 // Path: VersionUpdateScreen
@@ -716,15 +750,15 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get ipLessDetails => 'بستن جزئیات';
 	@override String get collapseAll => 'بستن همه گروه‌ها';
 	@override String get expandAll => 'باز کردن همه گروه‌ها';
-	@override String get donateTitle => '💖 خرید یک قهوه برای نویسنده';
-	@override String get donateThankYou => 'ฅ^•ﻌ•^ฅ حمایت شما بزرگترین انگیزه برای بهبود مداوم Wmimo است ~ ☕✨';
+	@override String get donateTitle => 'حمایت از Wmimo';
+	@override String get donateThankYou => 'Wmimo رایگان و متن‌باز است. اگر تجربه شبکه شما را روان‌تر کرده است، حمایت شما به تداوم توسعه و نگهداری آن کمک می‌کند.';
 	@override String get tokenCurrency => 'ارز';
 	@override String get networkChain => 'شبکه';
 	@override String get depositAddress => 'آدرس واریز APTOS';
 	@override String get clickToCopy => 'کلیک برای کپی';
-	@override String get copyAddressBtn => 'کپی آدرس ✨';
-	@override String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ آدرس کپی شد! از حمایت گرم شما بسیار سپاسگزاریم~ 💖';
-	@override String get donateTip => '💡 نکته: پشتیبانی از اسکن از طریق Bybit یا هر کیف پول سازگار با Aptos';
+	@override String get copyAddressBtn => 'کپی آدرس';
+	@override String get donateAddressCopied => 'آدرس کپی شد. از حمایت شما سپاسگزاریم.';
+	@override String get donateTip => 'پیش از انتقال حتماً مطمئن شوید شبکه APTOS انتخاب شده است. سازگار با Bybit و هر کیف پول سازگار با Aptos.';
 	@override String get qrcodeParsing => 'در حال پردازش کد QR...';
 	@override String get qrcodeNotFound => 'هیچ کد QR شناسایی نشد';
 	@override String get qrcodeSupportHint => 'پشتیبانی از کدهای QR اشتراک، نود و پیکربندی';
@@ -923,6 +957,7 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get schemeDisconnectConfirm => 'یک درخواست خارجی می‌خواهد اتصال پروکسی را قطع کند. اجازه می‌دهید؟';
 	@override String get schemeReconnectConfirm => 'یک درخواست خارجی می‌خواهد دوباره به پروکسی متصل شود. اجازه می‌دهید؟';
 	@override String get tvModeTips => 'بهینه‌شده برای تلویزیون اندروید و ریموت کنترل: پیمایش روان با دکمه‌های جهت‌نما، پنجره ورودی متن و کادر تمرکز واضح';
+	@override String get tapQrToEnlarge => 'برای بزرگ‌نمایی روی کد QR ضربه بزنید';
 }
 
 // Path: permission
@@ -1407,6 +1442,39 @@ extension on TranslationsFa {
 			'SpeedTestScreen.switchToDirect' => 'حالت مستقیم',
 			'SpeedTestScreen.testFailedNoData' => 'آزمایش سرعت ناموفق بود: اتصال به سرور برقرار نشد.',
 			'SpeedTestScreen.activeNode' => 'گره خروجی فعال',
+			'SpeedTestScreen.serverRegionCloudflare' => 'شبکه Anycast جهانی',
+			'SpeedTestScreen.serverRegionFast' => 'زیرساخت اختصاصی استریم',
+			'SpeedTestScreen.serverRegionApple' => 'نودهای لبه با دسترس‌پذیری بالا',
+			'SpeedTestScreen.serverRegionCachefly' => 'شبکه CDN بین‌المللی',
+			'SpeedTestScreen.gradeS' => 'سطح S',
+			'SpeedTestScreen.gradeSDesc' => 'سطح حرفه‌ای / فوق‌العاده روان',
+			'SpeedTestScreen.gradeA' => 'سطح A',
+			'SpeedTestScreen.gradeADesc' => 'پایدار و روان / مناسب بازی‌های آنلاین',
+			'SpeedTestScreen.gradeB' => 'سطح B',
+			'SpeedTestScreen.gradeBDesc' => 'تاخیر جزئی / مناسب بازی‌های سبک',
+			'SpeedTestScreen.gradeC' => 'سطح C',
+			'SpeedTestScreen.gradeCDesc' => 'تاخیر بالا / تغییر نود پیشنهاد می‌شود',
+			'SpeedTestScreen.stream8k' => '8K فوق‌شفاف',
+			'SpeedTestScreen.stream8kDesc' => 'بارگذاری آنی / کیفیت بدون افت',
+			'SpeedTestScreen.stream4k' => '4K UHD',
+			'SpeedTestScreen.stream4kDesc' => 'پخش روان / پشتیبانی از Dolby Vision',
+			'SpeedTestScreen.stream1080pDesc' => 'Full HD / پخش بدون وقفه',
+			'SpeedTestScreen.streamSd' => 'کیفیت استاندارد',
+			'SpeedTestScreen.streamSdDesc' => 'بافر جزئی / مناسب وب‌گردی عادی',
+			'SpeedTestScreen.meetingExcellent' => 'عالی',
+			'SpeedTestScreen.meetingExcellentDesc' => 'تماس تصویری HD و اشتراک صفحه بدون تاخیر',
+			'SpeedTestScreen.meetingGood' => 'خوب',
+			'SpeedTestScreen.meetingGoodDesc' => 'صدا و تصویر شفاف و پایدار',
+			'SpeedTestScreen.meetingFair' => 'متوسط',
+			'SpeedTestScreen.meetingFairDesc' => 'آپلود کند / تماس صوتی پیشنهاد می‌شود',
+			'SpeedTestScreen.reportTitle' => 'گزارش تست سرعت Wmimo',
+			'SpeedTestScreen.reportTestNode' => 'نود تست',
+			'SpeedTestScreen.reportModeProxy' => 'پروکسی',
+			'SpeedTestScreen.reportModeDirect' => 'مستقیم',
+			'SpeedTestScreen.reportGaming' => 'بازی آنلاین',
+			'SpeedTestScreen.reportStreaming' => 'استریم ویدیو',
+			'SpeedTestScreen.reportMeeting' => 'تماس تصویری',
+			'SpeedTestScreen.reportTestTime' => 'زمان تست',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'نسخه جدید [${p}] آماده است',
 			'VersionUpdateScreen.update' => 'راه‌اندازی مجدد برای به‌روزرسانی',
 			'VersionUpdateScreen.cancel' => 'الان‌ نه',
@@ -1701,6 +1769,8 @@ extension on TranslationsFa {
 			'meta.fileChoose' => 'انتخاب فایل',
 			'meta.filePathCannotEmpty' => 'مسیر فایل نمی‌تواند خالی باشد',
 			'meta.fileNotExist' => ({required Object p}) => 'فایل وجود ندارد:${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => 'نوع فایل نامعتبر:${p}',
 			'meta.uwpExemption' => 'معافیت جداسازی شبکه UWP',
 			'meta.getProfile' => 'دریافت اشتراک',
@@ -1734,8 +1804,6 @@ extension on TranslationsFa {
 			'meta.daysAgo' => ({required Object p}) => '${p} روز پیش',
 			'meta.hoursAgo' => ({required Object p}) => '${p} ساعت پیش',
 			'meta.lessThanOneHourAgo' => 'کمتر از ۱ ساعت پیش',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => 'در حال استفاده',
 			'meta.remoteSubscription' => 'اشتراک از راه دور',
 			'meta.noTrafficData' => 'آمار مصرف ارائه نشده است',
@@ -1793,15 +1861,15 @@ extension on TranslationsFa {
 			'meta.ipLessDetails' => 'بستن جزئیات',
 			'meta.collapseAll' => 'بستن همه گروه‌ها',
 			'meta.expandAll' => 'باز کردن همه گروه‌ها',
-			'meta.donateTitle' => '💖 خرید یک قهوه برای نویسنده',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ حمایت شما بزرگترین انگیزه برای بهبود مداوم Wmimo است ~ ☕✨',
+			'meta.donateTitle' => 'حمایت از Wmimo',
+			'meta.donateThankYou' => 'Wmimo رایگان و متن‌باز است. اگر تجربه شبکه شما را روان‌تر کرده است، حمایت شما به تداوم توسعه و نگهداری آن کمک می‌کند.',
 			'meta.tokenCurrency' => 'ارز',
 			'meta.networkChain' => 'شبکه',
 			'meta.depositAddress' => 'آدرس واریز APTOS',
 			'meta.clickToCopy' => 'کلیک برای کپی',
-			'meta.copyAddressBtn' => 'کپی آدرس ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ آدرس کپی شد! از حمایت گرم شما بسیار سپاسگزاریم~ 💖',
-			'meta.donateTip' => '💡 نکته: پشتیبانی از اسکن از طریق Bybit یا هر کیف پول سازگار با Aptos',
+			'meta.copyAddressBtn' => 'کپی آدرس',
+			'meta.donateAddressCopied' => 'آدرس کپی شد. از حمایت شما سپاسگزاریم.',
+			'meta.donateTip' => 'پیش از انتقال حتماً مطمئن شوید شبکه APTOS انتخاب شده است. سازگار با Bybit و هر کیف پول سازگار با Aptos.',
 			'meta.qrcodeParsing' => 'در حال پردازش کد QR...',
 			'meta.qrcodeNotFound' => 'هیچ کد QR شناسایی نشد',
 			'meta.qrcodeSupportHint' => 'پشتیبانی از کدهای QR اشتراک، نود و پیکربندی',
@@ -2000,6 +2068,7 @@ extension on TranslationsFa {
 			'meta.schemeDisconnectConfirm' => 'یک درخواست خارجی می‌خواهد اتصال پروکسی را قطع کند. اجازه می‌دهید؟',
 			'meta.schemeReconnectConfirm' => 'یک درخواست خارجی می‌خواهد دوباره به پروکسی متصل شود. اجازه می‌دهید؟',
 			'meta.tvModeTips' => 'بهینه‌شده برای تلویزیون اندروید و ریموت کنترل: پیمایش روان با دکمه‌های جهت‌نما، پنجره ورودی متن و کادر تمرکز واضح',
+			'meta.tapQrToEnlarge' => 'برای بزرگ‌نمایی روی کد QR ضربه بزنید',
 			'permission.camera' => 'دوربین',
 			'permission.screen' => 'ضبط صفحه',
 			'permission.appQuery' => 'دریافت فهرست برنامه‌ها',
@@ -2107,6 +2176,7 @@ extension on TranslationsFa {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => 'تنظیمات کلیدهای میانبر',
 			'hotkeys.enableGlobal' => 'فعال‌سازی کلیدهای میانبر سراسری',
 			'hotkeys.enableGlobalTip' => 'پاسخ به کلیدهای میانبر حتی در پس‌زمینه',

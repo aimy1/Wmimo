@@ -303,45 +303,32 @@ class _SpeedTestScreenState extends LasyRenderingState<SpeedTestScreen>
   void _shareResult() {
     final tcontext = Translations.of(context);
     final isZh = tcontext.$meta.locale.languageCode.startsWith('zh');
+    final st = tcontext.SpeedTestScreen;
     final nodeName = _useProxy
         ? _getProxyNodeName()
-        : tcontext.SpeedTestScreen.directConnection;
+        : st.directConnection;
     final grade = NetworkGrade.calculate(
       ping: _pingMs,
       jitter: _jitterMs,
       download: _downloadFinalMbps,
       upload: _uploadFinalMbps,
       isZh: isZh,
+      t: tcontext,
     );
 
     final sb = StringBuffer();
-    if (isZh) {
-      sb.writeln("🚀 Wmimo 网络测速战报");
-      sb.writeln("---------------------------------");
-      sb.writeln("📍 测试节点: $nodeName (${_useProxy ? '代理加速' : '本地直连'})");
-      sb.writeln("🌐 测速服务: ${_currentServer.name} (${_currentServer.getDisplayRegion(true)})");
-      sb.writeln("⏱️ 网络延迟: ${_pingMs.toStringAsFixed(0)} ms (抖动: ${_jitterMs.toStringAsFixed(0)} ms)");
-      sb.writeln("📥 下载速率: ${_downloadFinalMbps.toStringAsFixed(1)} Mbps");
-      sb.writeln("📤 上传速率: ${_uploadFinalMbps.toStringAsFixed(1)} Mbps");
-      sb.writeln("---------------------------------");
-      sb.writeln("🎮 电竞体验: ${grade.gameGrade} (${grade.gameDesc})");
-      sb.writeln("🎬 超清流媒体: ${grade.streamGrade} (${grade.streamDesc})");
-      sb.writeln("💼 协同办公: ${grade.meetingGrade} (${grade.meetingDesc})");
-      sb.writeln("⏰ 测速时间: ${DateTime.now().toString().substring(0, 19)}");
-    } else {
-      sb.writeln("🚀 Wmimo Speed Test Report");
-      sb.writeln("---------------------------------");
-      sb.writeln("📍 Test Node: $nodeName (${_useProxy ? 'Proxy' : 'Direct'})");
-      sb.writeln("🌐 Server: ${_currentServer.name} (${_currentServer.getDisplayRegion(false)})");
-      sb.writeln("⏱️ Latency: ${_pingMs.toStringAsFixed(0)} ms (Jitter: ${_jitterMs.toStringAsFixed(0)} ms)");
-      sb.writeln("📥 Download: ${_downloadFinalMbps.toStringAsFixed(1)} Mbps");
-      sb.writeln("📤 Upload: ${_uploadFinalMbps.toStringAsFixed(1)} Mbps");
-      sb.writeln("---------------------------------");
-      sb.writeln("🎮 Gaming: ${grade.gameGrade} (${grade.gameDesc})");
-      sb.writeln("🎬 Streaming: ${grade.streamGrade} (${grade.streamDesc})");
-      sb.writeln("💼 Video Conference: ${grade.meetingGrade} (${grade.meetingDesc})");
-      sb.writeln("⏰ Test Time: ${DateTime.now().toString().substring(0, 19)}");
-    }
+    sb.writeln("🚀 ${st.reportTitle}");
+    sb.writeln("---------------------------------");
+    sb.writeln("📍 ${st.reportTestNode}: $nodeName (${_useProxy ? st.reportModeProxy : st.reportModeDirect})");
+    sb.writeln("🌐 ${st.server}: ${_currentServer.name} (${_currentServer.getDisplayRegion(isZh, tcontext)})");
+    sb.writeln("⏱️ ${st.ping}: ${_pingMs.toStringAsFixed(0)} ms (${st.jitter}: ${_jitterMs.toStringAsFixed(0)} ms)");
+    sb.writeln("📥 ${st.download}: ${_downloadFinalMbps.toStringAsFixed(1)} Mbps");
+    sb.writeln("📤 ${st.upload}: ${_uploadFinalMbps.toStringAsFixed(1)} Mbps");
+    sb.writeln("---------------------------------");
+    sb.writeln("🎮 ${st.reportGaming}: ${grade.gameGrade} (${grade.gameDesc})");
+    sb.writeln("🎬 ${st.reportStreaming}: ${grade.streamGrade} (${grade.streamDesc})");
+    sb.writeln("💼 ${st.reportMeeting}: ${grade.meetingGrade} (${grade.meetingDesc})");
+    sb.writeln("⏰ ${st.reportTestTime}: ${DateTime.now().toString().substring(0, 19)}");
 
     Clipboard.setData(ClipboardData(text: sb.toString()));
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -1244,7 +1231,7 @@ class _SpeedTestScreenState extends LasyRenderingState<SpeedTestScreen>
                                       const SizedBox(width: 5),
                                       Flexible(
                                         child: Text(
-                                          '${_currentServer.name} (${_currentServer.getDisplayRegion(isZh)})',
+                                          '${_currentServer.name} (${_currentServer.getDisplayRegion(isZh, tcontext)})',
                                           style: TextStyle(
                                             fontSize: 11,
                                             color: (isDark ? Colors.white : Colors.black)
@@ -1672,7 +1659,7 @@ class _SpeedTestScreenState extends LasyRenderingState<SpeedTestScreen>
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          server.getDisplayRegion(isZh),
+                                          server.getDisplayRegion(isZh, tcontext),
                                           style: TextStyle(
                                             fontSize: 10.5,
                                             color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
@@ -1981,6 +1968,7 @@ class _SpeedTestScreenState extends LasyRenderingState<SpeedTestScreen>
       download: _downloadFinalMbps,
       upload: _uploadFinalMbps,
       isZh: isZh,
+      t: tcontext,
     );
 
     return Card(

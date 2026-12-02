@@ -9,6 +9,7 @@ import 'package:wmimo/app/modules/auto_update_manager.dart';
 import 'package:wmimo/app/modules/biz.dart';
 import 'package:wmimo/app/modules/profile_manager.dart';
 import 'package:wmimo/app/modules/remote_config_manager.dart';
+import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/app/utils/app_lifecycle_state_notify.dart';
 import 'package:wmimo/app/utils/home_widget_service.dart';
 import 'package:wmimo/screens/widgets/routes.dart';
@@ -21,6 +22,7 @@ import 'package:wmimo/app/utils/move_to_background_utils.dart';
 import 'package:wmimo/app/utils/platform_utils.dart';
 import 'package:wmimo/screens/widgets/animated_indexed_stack.dart';
 import 'package:wmimo/screens/widgets/desktop_window_caption_bar.dart';
+import 'package:wmimo/screens/widgets/sidebar_traffic_card.dart';
 import 'package:wmimo/app/utils/system_scheme_utils.dart';
 import 'package:wmimo/app/utils/vpn_action_handler.dart';
 import 'package:wmimo/i18n/strings.g.dart';
@@ -34,7 +36,6 @@ import 'package:wmimo/screens/proxy_board_screen.dart';
 import 'package:wmimo/screens/scheme_handler.dart';
 import 'package:wmimo/screens/theme_define.dart';
 import 'package:wmimo/screens/themes.dart';
-import 'package:wmimo/screens/user_agreement_screen.dart';
 import 'package:wmimo/screens/webview_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -219,37 +220,34 @@ class _HomeScreenState extends State<HomeScreen>
       languageSelected = await LocalStorage.read(firstLaunchLanguageKey);
     } catch (e) {}
 
-    if (languageSelected == null) {
-      if (!mounted) return;
-      await Navigator.push(
-        context,
-        MaterialPageRoute(
-          settings: WelcomeLanguageScreen.routSettings(),
-          fullscreenDialog: true,
-          builder: (context) => const WelcomeLanguageScreen(),
-        ),
-      );
-      await LocalStorage.write(firstLaunchLanguageKey, "true");
-    }
-
     String? agreement;
     try {
       agreement = await LocalStorage.read(userAgreementAgreedIdKey);
     } catch (e) {}
 
-    if (agreement != null) {
+    if (languageSelected != null && agreement != null) {
       return;
     }
+
     if (!mounted) return;
     await Navigator.push(
       context,
       MaterialPageRoute(
-        settings: UserAgreementScreen.routSettings(),
+        settings: WelcomeLanguageScreen.routSettings(),
         fullscreenDialog: true,
-        builder: (context) => const UserAgreementScreen(),
+        builder: (context) => WelcomeLanguageScreen(
+          initialStep: languageSelected == null ? 0 : 1,
+          onLanguageConfirmed: (locale) async {
+            SettingManager.getConfig().languageTag = locale.languageTag;
+            SettingManager.save();
+            await LocalStorage.write(firstLaunchLanguageKey, "true");
+          },
+          onAgreementAccepted: () async {
+            await LocalStorage.write(userAgreementAgreedIdKey, "true");
+          },
+        ),
       ),
     );
-    LocalStorage.write(userAgreementAgreedIdKey, "true");
   }
 
   void _init() async {
@@ -994,6 +992,17 @@ class _HomeScreenState extends State<HomeScreen>
                                 ),
                               ],
                             ),
+                          ),
+                          SidebarTrafficCard(
+                            isConnected:
+                                _vpnState == FlutterVpnServiceState.connected,
+                            onTap: () {
+                              if (_currentNavIndex != 3) {
+                                setState(() {
+                                  _currentNavIndex = 3;
+                                });
+                              }
+                            },
                           ),
                           _buildSidebarFooter(context),
                         ],

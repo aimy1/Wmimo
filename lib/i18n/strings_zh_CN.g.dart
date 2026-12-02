@@ -67,6 +67,7 @@ class TranslationsZhCn with BaseTranslations<AppLocale, Translations> implements
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	@override late final Translations$hotkeys$zh_CN hotkeys = Translations$hotkeys$zh_CN.internal(_root);
 	@override late final Translations$chain_proxy$zh_CN chain_proxy = Translations$chain_proxy$zh_CN.internal(_root);
@@ -319,6 +320,39 @@ class Translations$SpeedTestScreen$zh_CN implements Translations$SpeedTestScreen
 	@override String get switchToDirect => '切至直连';
 	@override String get testFailedNoData => '测速失败：无法连通当前测速服务器，请检查网络或切换线路';
 	@override String get activeNode => '当前出口节点';
+	@override String get serverRegionCloudflare => '全球边缘加速 (Anycast)';
+	@override String get serverRegionFast => '流媒体专属加速骨干';
+	@override String get serverRegionApple => '全球高可用边缘节点';
+	@override String get serverRegionCachefly => '国际骨干 CDN 节点';
+	@override String get gradeS => 'S 级';
+	@override String get gradeSDesc => '职业电竞级 / 极速丝滑';
+	@override String get gradeA => 'A 级';
+	@override String get gradeADesc => '稳定顺畅 / 主流竞技无压力';
+	@override String get gradeB => 'B 级';
+	@override String get gradeBDesc => '略有延迟 / 轻度休闲可用';
+	@override String get gradeC => 'C 级';
+	@override String get gradeCDesc => '延迟偏高 / 建议切换优质节点';
+	@override String get stream8k => '8K 超清';
+	@override String get stream8kDesc => '极速秒开 / 蓝光无损画质';
+	@override String get stream4k => '4K 臻彩';
+	@override String get stream4kDesc => '秒播无阻 / 杜比视界';
+	@override String get stream1080pDesc => '高清流畅 / 无缝播放';
+	@override String get streamSd => '标清';
+	@override String get streamSdDesc => '轻微缓冲 / 适合基础网页';
+	@override String get meetingExcellent => '极佳';
+	@override String get meetingExcellentDesc => '高清多方视讯 / 桌面演示无延迟';
+	@override String get meetingGood => '良好';
+	@override String get meetingGoodDesc => '日常语音视频清晰连贯';
+	@override String get meetingFair => '一般';
+	@override String get meetingFairDesc => '上行较慢 / 建议优先音频';
+	@override String get reportTitle => 'Wmimo 网络测速战报';
+	@override String get reportTestNode => '测试节点';
+	@override String get reportModeProxy => '代理加速';
+	@override String get reportModeDirect => '本地直连';
+	@override String get reportGaming => '电竞体验';
+	@override String get reportStreaming => '超清流媒体';
+	@override String get reportMeeting => '协同办公';
+	@override String get reportTestTime => '测速时间';
 }
 
 // Path: VersionUpdateScreen
@@ -716,15 +750,15 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get ipLessDetails => '收起详情';
 	@override String get collapseAll => '折叠所有代理组';
 	@override String get expandAll => '展开所有代理组';
-	@override String get donateTitle => '💖 请作者喝杯咖啡';
-	@override String get donateThankYou => 'ฅ^•ﻌ•^ฅ 你的每一份投喂，都是 Wmimo 不断打磨与更新的最大动力呀 ~ ☕✨';
+	@override String get donateTitle => '支持 Wmimo';
+	@override String get donateThankYou => 'Wmimo 保持免费与开源。如果它让你的网络体验更顺畅，欢迎赞助支持项目的持续维护与迭代。';
 	@override String get tokenCurrency => '币种';
 	@override String get networkChain => '网络';
 	@override String get depositAddress => 'APTOS 收款地址';
 	@override String get clickToCopy => '点击复制';
-	@override String get copyAddressBtn => '复制地址 ✨';
-	@override String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ 地址已复制！非常感谢你的投喂与陪伴~ 💖';
-	@override String get donateTip => '💡 提示：支持 Bybit 或任意 Aptos 兼容钱包扫码转账';
+	@override String get copyAddressBtn => '复制收款地址';
+	@override String get donateAddressCopied => '收款地址已复制，感谢支持';
+	@override String get donateTip => '转账前请务必确认网络为 APTOS，支持 Bybit 及任意 Aptos 兼容钱包扫码或复制转账。';
 	@override String get qrcodeParsing => '正在解析...';
 	@override String get qrcodeNotFound => '未识别到二维码';
 	@override String get qrcodeSupportHint => '支持解析各类订阅、节点及配置二维码图片';
@@ -923,6 +957,7 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get schemeDisconnectConfirm => '外部请求断开代理，是否允许？';
 	@override String get schemeReconnectConfirm => '外部请求重新连接代理，是否允许？';
 	@override String get tvModeTips => '专为 Android TV 与遥控器优化：方向键防卡焦点、确认键弹窗输入及高对比度焦点边框';
+	@override String get tapQrToEnlarge => '点击二维码放大预览';
 }
 
 // Path: permission
@@ -1407,6 +1442,39 @@ extension on TranslationsZhCn {
 			'SpeedTestScreen.switchToDirect' => '切至直连',
 			'SpeedTestScreen.testFailedNoData' => '测速失败：无法连通当前测速服务器，请检查网络或切换线路',
 			'SpeedTestScreen.activeNode' => '当前出口节点',
+			'SpeedTestScreen.serverRegionCloudflare' => '全球边缘加速 (Anycast)',
+			'SpeedTestScreen.serverRegionFast' => '流媒体专属加速骨干',
+			'SpeedTestScreen.serverRegionApple' => '全球高可用边缘节点',
+			'SpeedTestScreen.serverRegionCachefly' => '国际骨干 CDN 节点',
+			'SpeedTestScreen.gradeS' => 'S 级',
+			'SpeedTestScreen.gradeSDesc' => '职业电竞级 / 极速丝滑',
+			'SpeedTestScreen.gradeA' => 'A 级',
+			'SpeedTestScreen.gradeADesc' => '稳定顺畅 / 主流竞技无压力',
+			'SpeedTestScreen.gradeB' => 'B 级',
+			'SpeedTestScreen.gradeBDesc' => '略有延迟 / 轻度休闲可用',
+			'SpeedTestScreen.gradeC' => 'C 级',
+			'SpeedTestScreen.gradeCDesc' => '延迟偏高 / 建议切换优质节点',
+			'SpeedTestScreen.stream8k' => '8K 超清',
+			'SpeedTestScreen.stream8kDesc' => '极速秒开 / 蓝光无损画质',
+			'SpeedTestScreen.stream4k' => '4K 臻彩',
+			'SpeedTestScreen.stream4kDesc' => '秒播无阻 / 杜比视界',
+			'SpeedTestScreen.stream1080pDesc' => '高清流畅 / 无缝播放',
+			'SpeedTestScreen.streamSd' => '标清',
+			'SpeedTestScreen.streamSdDesc' => '轻微缓冲 / 适合基础网页',
+			'SpeedTestScreen.meetingExcellent' => '极佳',
+			'SpeedTestScreen.meetingExcellentDesc' => '高清多方视讯 / 桌面演示无延迟',
+			'SpeedTestScreen.meetingGood' => '良好',
+			'SpeedTestScreen.meetingGoodDesc' => '日常语音视频清晰连贯',
+			'SpeedTestScreen.meetingFair' => '一般',
+			'SpeedTestScreen.meetingFairDesc' => '上行较慢 / 建议优先音频',
+			'SpeedTestScreen.reportTitle' => 'Wmimo 网络测速战报',
+			'SpeedTestScreen.reportTestNode' => '测试节点',
+			'SpeedTestScreen.reportModeProxy' => '代理加速',
+			'SpeedTestScreen.reportModeDirect' => '本地直连',
+			'SpeedTestScreen.reportGaming' => '电竞体验',
+			'SpeedTestScreen.reportStreaming' => '超清流媒体',
+			'SpeedTestScreen.reportMeeting' => '协同办公',
+			'SpeedTestScreen.reportTestTime' => '测速时间',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新版本[${p}]已就绪',
 			'VersionUpdateScreen.update' => '重启更新',
 			'VersionUpdateScreen.cancel' => '暂不更新',
@@ -1701,6 +1769,8 @@ extension on TranslationsZhCn {
 			'meta.fileChoose' => '选择文件',
 			'meta.filePathCannotEmpty' => '文件路径不能为空',
 			'meta.fileNotExist' => ({required Object p}) => '文件不存在:${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => '无效的文件类型:${p}',
 			'meta.uwpExemption' => 'UWP网络隔离豁免',
 			'meta.getProfile' => '获取订阅',
@@ -1734,8 +1804,6 @@ extension on TranslationsZhCn {
 			'meta.daysAgo' => ({required Object p}) => '${p}天前',
 			'meta.hoursAgo' => ({required Object p}) => '${p}小时前',
 			'meta.lessThanOneHourAgo' => '< 1小时前',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => '使用中',
 			'meta.remoteSubscription' => '远程订阅',
 			'meta.noTrafficData' => '未提供用量统计',
@@ -1793,15 +1861,15 @@ extension on TranslationsZhCn {
 			'meta.ipLessDetails' => '收起详情',
 			'meta.collapseAll' => '折叠所有代理组',
 			'meta.expandAll' => '展开所有代理组',
-			'meta.donateTitle' => '💖 请作者喝杯咖啡',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ 你的每一份投喂，都是 Wmimo 不断打磨与更新的最大动力呀 ~ ☕✨',
+			'meta.donateTitle' => '支持 Wmimo',
+			'meta.donateThankYou' => 'Wmimo 保持免费与开源。如果它让你的网络体验更顺畅，欢迎赞助支持项目的持续维护与迭代。',
 			'meta.tokenCurrency' => '币种',
 			'meta.networkChain' => '网络',
 			'meta.depositAddress' => 'APTOS 收款地址',
 			'meta.clickToCopy' => '点击复制',
-			'meta.copyAddressBtn' => '复制地址 ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ 地址已复制！非常感谢你的投喂与陪伴~ 💖',
-			'meta.donateTip' => '💡 提示：支持 Bybit 或任意 Aptos 兼容钱包扫码转账',
+			'meta.copyAddressBtn' => '复制收款地址',
+			'meta.donateAddressCopied' => '收款地址已复制，感谢支持',
+			'meta.donateTip' => '转账前请务必确认网络为 APTOS，支持 Bybit 及任意 Aptos 兼容钱包扫码或复制转账。',
 			'meta.qrcodeParsing' => '正在解析...',
 			'meta.qrcodeNotFound' => '未识别到二维码',
 			'meta.qrcodeSupportHint' => '支持解析各类订阅、节点及配置二维码图片',
@@ -2000,6 +2068,7 @@ extension on TranslationsZhCn {
 			'meta.schemeDisconnectConfirm' => '外部请求断开代理，是否允许？',
 			'meta.schemeReconnectConfirm' => '外部请求重新连接代理，是否允许？',
 			'meta.tvModeTips' => '专为 Android TV 与遥控器优化：方向键防卡焦点、确认键弹窗输入及高对比度焦点边框',
+			'meta.tapQrToEnlarge' => '点击二维码放大预览',
 			'permission.camera' => '摄像头',
 			'permission.screen' => '屏幕录制',
 			'permission.appQuery' => '获取应用列表',
@@ -2107,6 +2176,7 @@ extension on TranslationsZhCn {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => '快捷键设置',
 			'hotkeys.enableGlobal' => '启用全局快捷键',
 			'hotkeys.enableGlobalTip' => '在后台或非激活状态下也可响应快捷键',

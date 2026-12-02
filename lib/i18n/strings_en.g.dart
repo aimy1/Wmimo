@@ -77,6 +77,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	late final Translations$hotkeys$en hotkeys = Translations$hotkeys$en._(_root);
 	late final Translations$chain_proxy$en chain_proxy = Translations$chain_proxy$en._(_root);
@@ -720,6 +721,105 @@ class Translations$SpeedTestScreen$en {
 
 	/// en: 'Active Exit Node'
 	String get activeNode => 'Active Exit Node';
+
+	/// en: 'Global Anycast CDN'
+	String get serverRegionCloudflare => 'Global Anycast CDN';
+
+	/// en: 'Media Streaming Backbone'
+	String get serverRegionFast => 'Media Streaming Backbone';
+
+	/// en: 'Apple / Akamai Edge CDN'
+	String get serverRegionApple => 'Apple / Akamai Edge CDN';
+
+	/// en: 'Global Backbone CDN'
+	String get serverRegionCachefly => 'Global Backbone CDN';
+
+	/// en: 'S Tier'
+	String get gradeS => 'S Tier';
+
+	/// en: 'Pro Esports / Ultra Smooth'
+	String get gradeSDesc => 'Pro Esports / Ultra Smooth';
+
+	/// en: 'A Tier'
+	String get gradeA => 'A Tier';
+
+	/// en: 'Stable & Smooth / Flawless'
+	String get gradeADesc => 'Stable & Smooth / Flawless';
+
+	/// en: 'B Tier'
+	String get gradeB => 'B Tier';
+
+	/// en: 'Minor Latency / Casual Gaming'
+	String get gradeBDesc => 'Minor Latency / Casual Gaming';
+
+	/// en: 'C Tier'
+	String get gradeC => 'C Tier';
+
+	/// en: 'High Latency / Better Node Needed'
+	String get gradeCDesc => 'High Latency / Better Node Needed';
+
+	/// en: '8K Ultra HD'
+	String get stream8k => '8K Ultra HD';
+
+	/// en: 'Instant Load / Lossless Quality'
+	String get stream8kDesc => 'Instant Load / Lossless Quality';
+
+	/// en: '4K UHD'
+	String get stream4k => '4K UHD';
+
+	/// en: 'Smooth Playback / Dolby Vision'
+	String get stream4kDesc => 'Smooth Playback / Dolby Vision';
+
+	/// en: 'Full HD / Seamless Playback'
+	String get stream1080pDesc => 'Full HD / Seamless Playback';
+
+	/// en: 'SD'
+	String get streamSd => 'SD';
+
+	/// en: 'Minor Buffering / Basic Web'
+	String get streamSdDesc => 'Minor Buffering / Basic Web';
+
+	/// en: 'Excellent'
+	String get meetingExcellent => 'Excellent';
+
+	/// en: 'HD Video Calling / Zero Lag'
+	String get meetingExcellentDesc => 'HD Video Calling / Zero Lag';
+
+	/// en: 'Good'
+	String get meetingGood => 'Good';
+
+	/// en: 'Clear & Consistent Voice/Video'
+	String get meetingGoodDesc => 'Clear & Consistent Voice/Video';
+
+	/// en: 'Fair'
+	String get meetingFair => 'Fair';
+
+	/// en: 'Slow Upload / Audio Preferred'
+	String get meetingFairDesc => 'Slow Upload / Audio Preferred';
+
+	/// en: 'Wmimo Speed Test Report'
+	String get reportTitle => 'Wmimo Speed Test Report';
+
+	/// en: 'Test Node'
+	String get reportTestNode => 'Test Node';
+
+	/// en: 'Proxy'
+	String get reportModeProxy => 'Proxy';
+
+	/// en: 'Direct'
+	String get reportModeDirect => 'Direct';
+
+	/// en: 'Gaming'
+	String get reportGaming => 'Gaming';
+
+	/// en: 'Streaming'
+	String get reportStreaming => 'Streaming';
+
+	/// en: 'Video Conference'
+	String get reportMeeting => 'Video Conference';
+
+	/// en: 'Test Time'
+	String get reportTestTime => 'Test Time';
 }
 
 // Path: loginScreen
@@ -1817,11 +1917,11 @@ class Translations$meta$en {
 	/// en: 'Expand All Groups'
 	String get expandAll => 'Expand All Groups';
 
-	/// en: '💖 Buy Author a Coffee'
-	String get donateTitle => '💖 Buy Author a Coffee';
+	/// en: 'Support Wmimo'
+	String get donateTitle => 'Support Wmimo';
 
-	/// en: 'ฅ^•ﻌ•^ฅ Every donation is our greatest motivation to keep polishing Wmimo ~ ☕✨'
-	String get donateThankYou => 'ฅ^•ﻌ•^ฅ Every donation is our greatest motivation to keep polishing Wmimo ~ ☕✨';
+	/// en: 'Wmimo is free and open-source. If it makes your network experience smoother, your support helps sustain ongoing development and maintenance.'
+	String get donateThankYou => 'Wmimo is free and open-source. If it makes your network experience smoother, your support helps sustain ongoing development and maintenance.';
 
 	/// en: 'Token'
 	String get tokenCurrency => 'Token';
@@ -1835,14 +1935,14 @@ class Translations$meta$en {
 	/// en: 'Click to copy'
 	String get clickToCopy => 'Click to copy';
 
-	/// en: 'Copy Address ✨'
-	String get copyAddressBtn => 'Copy Address ✨';
+	/// en: 'Copy Address'
+	String get copyAddressBtn => 'Copy Address';
 
-	/// en: '( ੭ ˙ᗜ˙ )੭ Address copied! Thank you so much for your support and company~ 💖'
-	String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ Address copied! Thank you so much for your support and company~ 💖';
+	/// en: 'Address copied. Thank you for your support.'
+	String get donateAddressCopied => 'Address copied. Thank you for your support.';
 
-	/// en: '💡 Tip: Supports scanning via Bybit or any Aptos-compatible wallet'
-	String get donateTip => '💡 Tip: Supports scanning via Bybit or any Aptos-compatible wallet';
+	/// en: 'Please make sure the selected network is APTOS before transferring. Compatible with Bybit and any Aptos wallet.'
+	String get donateTip => 'Please make sure the selected network is APTOS before transferring. Compatible with Bybit and any Aptos wallet.';
 
 	/// en: 'Parsing QR code...'
 	String get qrcodeParsing => 'Parsing QR code...';
@@ -2437,6 +2537,9 @@ class Translations$meta$en {
 
 	/// en: 'Optimized for Android TV & D-pad remotes: focus traversal guard, popup input on Select, and high-contrast focus ring'
 	String get tvModeTips => 'Optimized for Android TV & D-pad remotes: focus traversal guard, popup input on Select, and high-contrast focus ring';
+
+	/// en: 'Tap QR code to enlarge'
+	String get tapQrToEnlarge => 'Tap QR code to enlarge';
 }
 
 // Path: permission
@@ -3323,6 +3426,39 @@ extension on Translations {
 			'SpeedTestScreen.switchToDirect' => 'Use Direct',
 			'SpeedTestScreen.testFailedNoData' => 'Speed test failed: unable to reach server. Check network or switch server.',
 			'SpeedTestScreen.activeNode' => 'Active Exit Node',
+			'SpeedTestScreen.serverRegionCloudflare' => 'Global Anycast CDN',
+			'SpeedTestScreen.serverRegionFast' => 'Media Streaming Backbone',
+			'SpeedTestScreen.serverRegionApple' => 'Apple / Akamai Edge CDN',
+			'SpeedTestScreen.serverRegionCachefly' => 'Global Backbone CDN',
+			'SpeedTestScreen.gradeS' => 'S Tier',
+			'SpeedTestScreen.gradeSDesc' => 'Pro Esports / Ultra Smooth',
+			'SpeedTestScreen.gradeA' => 'A Tier',
+			'SpeedTestScreen.gradeADesc' => 'Stable & Smooth / Flawless',
+			'SpeedTestScreen.gradeB' => 'B Tier',
+			'SpeedTestScreen.gradeBDesc' => 'Minor Latency / Casual Gaming',
+			'SpeedTestScreen.gradeC' => 'C Tier',
+			'SpeedTestScreen.gradeCDesc' => 'High Latency / Better Node Needed',
+			'SpeedTestScreen.stream8k' => '8K Ultra HD',
+			'SpeedTestScreen.stream8kDesc' => 'Instant Load / Lossless Quality',
+			'SpeedTestScreen.stream4k' => '4K UHD',
+			'SpeedTestScreen.stream4kDesc' => 'Smooth Playback / Dolby Vision',
+			'SpeedTestScreen.stream1080pDesc' => 'Full HD / Seamless Playback',
+			'SpeedTestScreen.streamSd' => 'SD',
+			'SpeedTestScreen.streamSdDesc' => 'Minor Buffering / Basic Web',
+			'SpeedTestScreen.meetingExcellent' => 'Excellent',
+			'SpeedTestScreen.meetingExcellentDesc' => 'HD Video Calling / Zero Lag',
+			'SpeedTestScreen.meetingGood' => 'Good',
+			'SpeedTestScreen.meetingGoodDesc' => 'Clear & Consistent Voice/Video',
+			'SpeedTestScreen.meetingFair' => 'Fair',
+			'SpeedTestScreen.meetingFairDesc' => 'Slow Upload / Audio Preferred',
+			'SpeedTestScreen.reportTitle' => 'Wmimo Speed Test Report',
+			'SpeedTestScreen.reportTestNode' => 'Test Node',
+			'SpeedTestScreen.reportModeProxy' => 'Proxy',
+			'SpeedTestScreen.reportModeDirect' => 'Direct',
+			'SpeedTestScreen.reportGaming' => 'Gaming',
+			'SpeedTestScreen.reportStreaming' => 'Streaming',
+			'SpeedTestScreen.reportMeeting' => 'Video Conference',
+			'SpeedTestScreen.reportTestTime' => 'Test Time',
 			'loginScreen.login' => 'Login',
 			'loginScreen.register' => 'Register Account',
 			'loginScreen.forgotPassword' => 'Forgot Password',
@@ -3613,6 +3749,8 @@ extension on Translations {
 			'meta.fileChoose' => 'Select File',
 			'meta.filePathCannotEmpty' => 'The file path can not be empty',
 			'meta.fileNotExist' => ({required Object p}) => 'File does not exist:${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => 'Invalid file type:${p}',
 			'meta.uwpExemption' => 'UWP Network Isolation Exemptions',
 			'meta.getProfile' => 'Get Subscription',
@@ -3646,8 +3784,6 @@ extension on Translations {
 			'meta.daysAgo' => ({required Object p}) => '${p} days ago',
 			'meta.hoursAgo' => ({required Object p}) => '${p} hours ago',
 			'meta.lessThanOneHourAgo' => '< 1 hour ago',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => 'In Use',
 			'meta.remoteSubscription' => 'Remote Subscription',
 			'meta.noTrafficData' => 'No usage statistics provided',
@@ -3705,15 +3841,15 @@ extension on Translations {
 			'meta.ipLessDetails' => 'Collapse',
 			'meta.collapseAll' => 'Collapse All Groups',
 			'meta.expandAll' => 'Expand All Groups',
-			'meta.donateTitle' => '💖 Buy Author a Coffee',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ Every donation is our greatest motivation to keep polishing Wmimo ~ ☕✨',
+			'meta.donateTitle' => 'Support Wmimo',
+			'meta.donateThankYou' => 'Wmimo is free and open-source. If it makes your network experience smoother, your support helps sustain ongoing development and maintenance.',
 			'meta.tokenCurrency' => 'Token',
 			'meta.networkChain' => 'Network',
 			'meta.depositAddress' => 'APTOS Deposit Address',
 			'meta.clickToCopy' => 'Click to copy',
-			'meta.copyAddressBtn' => 'Copy Address ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ Address copied! Thank you so much for your support and company~ 💖',
-			'meta.donateTip' => '💡 Tip: Supports scanning via Bybit or any Aptos-compatible wallet',
+			'meta.copyAddressBtn' => 'Copy Address',
+			'meta.donateAddressCopied' => 'Address copied. Thank you for your support.',
+			'meta.donateTip' => 'Please make sure the selected network is APTOS before transferring. Compatible with Bybit and any Aptos wallet.',
 			'meta.qrcodeParsing' => 'Parsing QR code...',
 			'meta.qrcodeNotFound' => 'No QR code detected',
 			'meta.qrcodeSupportHint' => 'Supports subscription, node and config QR codes',
@@ -3912,6 +4048,7 @@ extension on Translations {
 			'meta.schemeDisconnectConfirm' => 'An external request wants to disconnect the proxy. Allow?',
 			'meta.schemeReconnectConfirm' => 'An external request wants to reconnect the proxy. Allow?',
 			'meta.tvModeTips' => 'Optimized for Android TV & D-pad remotes: focus traversal guard, popup input on Select, and high-contrast focus ring',
+			'meta.tapQrToEnlarge' => 'Tap QR code to enlarge',
 			'permission.camera' => 'Camera',
 			'permission.screen' => 'Screen Recording',
 			'permission.appQuery' => 'Get Application List',
@@ -4019,6 +4156,7 @@ extension on Translations {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => 'Hotkey Settings',
 			'hotkeys.enableGlobal' => 'Enable Global Hotkeys',
 			'hotkeys.enableGlobalTip' => 'Respond to hotkeys even when in background or inactive',

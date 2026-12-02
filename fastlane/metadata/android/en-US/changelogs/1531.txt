@@ -1,0 +1,5 @@
+- Added German (Deutsch) localization across app UI, legal docs, and Android/iOS widgets (10 languages total)
+- Redesigned Donate screen and unified 2-step first-launch onboarding (Language Selection + Privacy & Terms)
+- Added compact live Traffic Statistics card to the desktop left sidebar
+- Optimized Speed Test dial tick spacing and labels
+- Added F-Droid / IzzyOnDroid FOSS build flavor and reproducible metadata

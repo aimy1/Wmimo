@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:wmimo/i18n/strings.g.dart';
 
 enum SpeedTestPhase {
   idle,
@@ -31,8 +32,21 @@ class SpeedTestServer {
     required this.uploadUrl,
   });
 
-  String getDisplayRegion(bool isZh) =>
-      isZh || regionEn.isEmpty ? region : regionEn;
+  String getDisplayRegion(bool isZh, [Translations? t]) {
+    if (t != null) {
+      switch (id) {
+        case 'cloudflare':
+          return t.SpeedTestScreen.serverRegionCloudflare;
+        case 'fast':
+          return t.SpeedTestScreen.serverRegionFast;
+        case 'apple':
+          return t.SpeedTestScreen.serverRegionApple;
+        case 'cachefly':
+          return t.SpeedTestScreen.serverRegionCachefly;
+      }
+    }
+    return isZh || regionEn.isEmpty ? region : regionEn;
+  }
 
   static const List<SpeedTestServer> presets = [
     SpeedTestServer(
@@ -120,25 +134,27 @@ class NetworkGrade {
     required double download,
     required double upload,
     bool isZh = true,
+    Translations? t,
   }) {
+    final st = t?.SpeedTestScreen;
     String gGrade;
     String gDesc;
     Color gColor;
     if (ping > 0 && ping <= 45 && jitter <= 10) {
-      gGrade = isZh ? 'S 级' : 'S Tier';
-      gDesc = isZh ? '职业电竞级 / 极速丝滑' : 'Pro Esports / Ultra Smooth';
+      gGrade = st?.gradeS ?? (isZh ? 'S 级' : 'S Tier');
+      gDesc = st?.gradeSDesc ?? (isZh ? '职业电竞级 / 极速丝滑' : 'Pro Esports / Ultra Smooth');
       gColor = const Color(0xFF10B981);
     } else if (ping > 0 && ping <= 85 && jitter <= 20) {
-      gGrade = isZh ? 'A 级' : 'A Tier';
-      gDesc = isZh ? '稳定顺畅 / 主流竞技无压力' : 'Stable & Smooth / Flawless';
+      gGrade = st?.gradeA ?? (isZh ? 'A 级' : 'A Tier');
+      gDesc = st?.gradeADesc ?? (isZh ? '稳定顺畅 / 主流竞技无压力' : 'Stable & Smooth / Flawless');
       gColor = const Color(0xFF00E5FF);
     } else if (ping > 0 && ping <= 160) {
-      gGrade = isZh ? 'B 级' : 'B Tier';
-      gDesc = isZh ? '略有延迟 / 轻度休闲可用' : 'Minor Latency / Casual Gaming';
+      gGrade = st?.gradeB ?? (isZh ? 'B 级' : 'B Tier');
+      gDesc = st?.gradeBDesc ?? (isZh ? '略有延迟 / 轻度休闲可用' : 'Minor Latency / Casual Gaming');
       gColor = const Color(0xFFF59E0B);
     } else {
-      gGrade = isZh ? 'C 级' : 'C Tier';
-      gDesc = isZh ? '延迟偏高 / 建议切换优质节点' : 'High Latency / Better Node Needed';
+      gGrade = st?.gradeC ?? (isZh ? 'C 级' : 'C Tier');
+      gDesc = st?.gradeCDesc ?? (isZh ? '延迟偏高 / 建议切换优质节点' : 'High Latency / Better Node Needed');
       gColor = const Color(0xFFEF4444);
     }
 
@@ -146,20 +162,20 @@ class NetworkGrade {
     String sDesc;
     Color sColor;
     if (download >= 80) {
-      sGrade = isZh ? '8K 超清' : '8K Ultra HD';
-      sDesc = isZh ? '极速秒开 / 蓝光无损画质' : 'Instant Load / Lossless Quality';
+      sGrade = st?.stream8k ?? (isZh ? '8K 超清' : '8K Ultra HD');
+      sDesc = st?.stream8kDesc ?? (isZh ? '极速秒开 / 蓝光无损画质' : 'Instant Load / Lossless Quality');
       sColor = const Color(0xFF8B5CF6);
     } else if (download >= 30) {
-      sGrade = isZh ? '4K 臻彩' : '4K UHD';
-      sDesc = isZh ? '秒播无阻 / 杜比视界' : 'Smooth Playback / Dolby Vision';
+      sGrade = st?.stream4k ?? (isZh ? '4K 臻彩' : '4K UHD');
+      sDesc = st?.stream4kDesc ?? (isZh ? '秒播无阻 / 杜比视界' : 'Smooth Playback / Dolby Vision');
       sColor = const Color(0xFF00E5FF);
     } else if (download >= 12) {
       sGrade = '1080P';
-      sDesc = isZh ? '高清流畅 / 无缝播放' : 'Full HD / Seamless Playback';
+      sDesc = st?.stream1080pDesc ?? (isZh ? '高清流畅 / 无缝播放' : 'Full HD / Seamless Playback');
       sColor = const Color(0xFF10B981);
     } else {
-      sGrade = isZh ? '标清' : 'SD';
-      sDesc = isZh ? '轻微缓冲 / 适合基础网页' : 'Minor Buffering / Basic Web';
+      sGrade = st?.streamSd ?? (isZh ? '标清' : 'SD');
+      sDesc = st?.streamSdDesc ?? (isZh ? '轻微缓冲 / 适合基础网页' : 'Minor Buffering / Basic Web');
       sColor = const Color(0xFFF59E0B);
     }
 
@@ -167,16 +183,16 @@ class NetworkGrade {
     String mDesc;
     Color mColor;
     if (upload >= 20 && jitter <= 15) {
-      mGrade = isZh ? '极佳' : 'Excellent';
-      mDesc = isZh ? '高清多方视讯 / 桌面演示无延迟' : 'HD Video Calling / Zero Lag';
+      mGrade = st?.meetingExcellent ?? (isZh ? '极佳' : 'Excellent');
+      mDesc = st?.meetingExcellentDesc ?? (isZh ? '高清多方视讯 / 桌面演示无延迟' : 'HD Video Calling / Zero Lag');
       mColor = const Color(0xFF10B981);
     } else if (upload >= 6 && jitter <= 30) {
-      mGrade = isZh ? '良好' : 'Good';
-      mDesc = isZh ? '日常语音视频清晰连贯' : 'Clear & Consistent Voice/Video';
+      mGrade = st?.meetingGood ?? (isZh ? '良好' : 'Good');
+      mDesc = st?.meetingGoodDesc ?? (isZh ? '日常语音视频清晰连贯' : 'Clear & Consistent Voice/Video');
       mColor = const Color(0xFF00E5FF);
     } else {
-      mGrade = isZh ? '一般' : 'Fair';
-      mDesc = isZh ? '上行较慢 / 建议优先音频' : 'Slow Upload / Audio Preferred';
+      mGrade = st?.meetingFair ?? (isZh ? '一般' : 'Fair');
+      mDesc = st?.meetingFairDesc ?? (isZh ? '上行较慢 / 建议优先音频' : 'Slow Upload / Audio Preferred');
       mColor = const Color(0xFFF59E0B);
     }
 
@@ -242,17 +258,39 @@ class SpeedTestRecord {
   }
 }
 
-/// Official Ookla Speedtest Piecewise Scale Mapping
+/// Uniformly-spaced major dial stops (in Mbps) across the 270° gauge arc.
+///
+/// Using equal angular intervals (`1 / 8` per segment) keeps the dial balanced
+/// left-to-right (with `50` Mbps centered at 12 o'clock) and lets minor ticks
+/// subdivide every segment cleanly without colliding with major ticks.
+const List<({double value, String label})> kSpeedtestDialTicks = [
+  (value: 0.0, label: '0'),
+  (value: 1.0, label: '1'),
+  (value: 5.0, label: '5'),
+  (value: 10.0, label: '10'),
+  (value: 50.0, label: '50'),
+  (value: 100.0, label: '100'),
+  (value: 250.0, label: '250'),
+  (value: 500.0, label: '500'),
+  (value: 1000.0, label: '1G'),
+];
+
+/// Piecewise linear mapping from speed (Mbps) to normalized dial progress `[0, 1]`,
+/// aligned strictly to [kSpeedtestDialTicks].
 double speedToProgress(double speed) {
   if (speed <= 0) return 0.0;
-  if (speed <= 1.0) return (speed / 1.0) * 0.08;
-  if (speed <= 5.0) return 0.08 + ((speed - 1.0) / 4.0) * 0.12;
-  if (speed <= 10.0) return 0.20 + ((speed - 5.0) / 5.0) * 0.12;
-  if (speed <= 50.0) return 0.32 + ((speed - 10.0) / 40.0) * 0.20;
-  if (speed <= 100.0) return 0.52 + ((speed - 50.0) / 50.0) * 0.16;
-  if (speed <= 250.0) return 0.68 + ((speed - 100.0) / 150.0) * 0.14;
-  if (speed <= 500.0) return 0.82 + ((speed - 250.0) / 250.0) * 0.10;
-  if (speed <= 1000.0) return 0.92 + ((speed - 500.0) / 500.0) * 0.08;
+  final lastIndex = kSpeedtestDialTicks.length - 1;
+  if (speed >= kSpeedtestDialTicks[lastIndex].value) return 1.0;
+
+  final segmentSpan = 1.0 / lastIndex;
+  for (int i = 0; i < lastIndex; i++) {
+    final low = kSpeedtestDialTicks[i].value;
+    final high = kSpeedtestDialTicks[i + 1].value;
+    if (speed <= high) {
+      final localT = (speed - low) / (high - low);
+      return i * segmentSpan + localT * segmentSpan;
+    }
+  }
   return 1.0;
 }
 
@@ -273,15 +311,19 @@ class SpeedtestDialPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 16;
+    final radius = min(size.width, size.height) / 2 - 14;
     const startAngle = 135.0 * (pi / 180.0);
     const sweepTotalAngle = 270.0 * (pi / 180.0);
+    final clampedProgress = progress.clamp(0.0, 1.0);
+    final hasActiveProgress = clampedProgress > 0.005;
+
+    final baseInk = isDark ? Colors.white : Colors.black;
 
     // 1. Background Track Arc
     final bgPaint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08)
+      ..color = baseInk.withValues(alpha: isDark ? 0.10 : 0.08)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.5
+      ..strokeWidth = 5.0
       ..strokeCap = StrokeCap.round;
 
     canvas.drawArc(
@@ -292,94 +334,28 @@ class SpeedtestDialPainter extends CustomPainter {
       bgPaint,
     );
 
-    // 2. Speedtest Major & Minor Radial Ticks + Labels
-    final majorTicks = [
-      {'val': 0.0, 'label': '0'},
-      {'val': 1.0, 'label': '1'},
-      {'val': 5.0, 'label': '5'},
-      {'val': 10.0, 'label': '10'},
-      {'val': 50.0, 'label': '50'},
-      {'val': 100.0, 'label': '100'},
-      {'val': 250.0, 'label': '250'},
-      {'val': 500.0, 'label': '500'},
-      {'val': 1000.0, 'label': '1G'},
-    ];
-
-    final majorTickPaint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.28)
-      ..strokeWidth = 1.5;
-
-    for (final tick in majorTicks) {
-      final val = tick['val'] as double;
-      final label = tick['label'] as String;
-      final fraction = speedToProgress(val);
-      final angle = startAngle + sweepTotalAngle * fraction;
-
-      final innerR = radius - 10;
-      final outerR = radius - 3;
-
-      final p1 = Offset(
-        center.dx + innerR * cos(angle),
-        center.dy + innerR * sin(angle),
-      );
-      final p2 = Offset(
-        center.dx + outerR * cos(angle),
-        center.dy + outerR * sin(angle),
-      );
-      canvas.drawLine(p1, p2, majorTickPaint);
-
-      // Major tick text label
-      final textSpan = TextSpan(
-        text: label,
-        style: TextStyle(
-          color: (isDark ? Colors.white : Colors.black)
-              .withValues(alpha: 0.45),
-          fontSize: 8.5,
-          fontWeight: FontWeight.w600,
-        ),
-      );
-      final textPainter = TextPainter(
-        text: textSpan,
-        textDirection: TextDirection.ltr,
-      );
-      textPainter.layout();
-      final textR = radius - 20;
-      final textX = center.dx + textR * cos(angle) - textPainter.width / 2;
-      final textY = center.dy + textR * sin(angle) - textPainter.height / 2;
-      textPainter.paint(canvas, Offset(textX, textY));
-    }
-
-    // Minor ticks
-    final minorTickPaint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12)
-      ..strokeWidth = 1.0;
-
-    for (int i = 0; i <= 36; i++) {
-      final fraction = i / 36.0;
-      final angle = startAngle + sweepTotalAngle * fraction;
-      final innerR = radius - 6;
-      final outerR = radius - 3;
-
-      final p1 = Offset(
-        center.dx + innerR * cos(angle),
-        center.dy + innerR * sin(angle),
-      );
-      final p2 = Offset(
-        center.dx + outerR * cos(angle),
-        center.dy + outerR * sin(angle),
-      );
-      canvas.drawLine(p1, p2, minorTickPaint);
-    }
-
-    // 3. Active Filled Arc (Trails from 0 up to needle)
-    final clampedProgress = progress.clamp(0.0, 1.0);
+    // 2. Active Filled Arc (with subtle glow)
     final activeAngle = sweepTotalAngle * clampedProgress;
+    if (hasActiveProgress && activeAngle > 0.005) {
+      final glowPaint = Paint()
+        ..color = color.withValues(alpha: isDark ? 0.30 : 0.20)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 8.0
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.0);
 
-    if (activeAngle > 0.005) {
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        startAngle,
+        activeAngle,
+        false,
+        glowPaint,
+      );
+
       final activeArcPaint = Paint()
         ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.5
+        ..strokeWidth = 5.0
         ..strokeCap = StrokeCap.round;
 
       canvas.drawArc(
@@ -391,9 +367,106 @@ class SpeedtestDialPainter extends CustomPainter {
       );
     }
 
-    // 4. The Authentic Speedtest Needle
-    final needleAngle = startAngle + sweepTotalAngle * progress;
-    final needleLength = radius - 24;
+    // 3. Minor Ticks — strictly aligned inside each major segment (no overlap with major ticks)
+    final majorCount = kSpeedtestDialTicks.length;
+    final segmentCount = majorCount - 1;
+    const subDivisionsPerSegment = 5;
+
+    final minorInactivePaint = Paint()
+      ..color = baseInk.withValues(alpha: isDark ? 0.18 : 0.14)
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+
+    final minorActivePaint = Paint()
+      ..color = color.withValues(alpha: isDark ? 0.78 : 0.72)
+      ..strokeWidth = 1.3
+      ..strokeCap = StrokeCap.round;
+
+    for (int seg = 0; seg < segmentCount; seg++) {
+      for (int sub = 1; sub < subDivisionsPerSegment; sub++) {
+        final fraction = (seg + sub / subDivisionsPerSegment) / segmentCount;
+        final angle = startAngle + sweepTotalAngle * fraction;
+        final isReached = hasActiveProgress && fraction <= clampedProgress;
+
+        final innerR = radius - 10.0;
+        final outerR = radius - 5.5;
+
+        final p1 = Offset(
+          center.dx + innerR * cos(angle),
+          center.dy + innerR * sin(angle),
+        );
+        final p2 = Offset(
+          center.dx + outerR * cos(angle),
+          center.dy + outerR * sin(angle),
+        );
+        canvas.drawLine(
+          p1,
+          p2,
+          isReached ? minorActivePaint : minorInactivePaint,
+        );
+      }
+    }
+
+    // 4. Major Radial Ticks & Crisp Tabular Labels
+    final majorInactivePaint = Paint()
+      ..color = baseInk.withValues(alpha: isDark ? 0.42 : 0.34)
+      ..strokeWidth = 2.0
+      ..strokeCap = StrokeCap.round;
+
+    final majorActivePaint = Paint()
+      ..color = color
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+
+    for (int i = 0; i < majorCount; i++) {
+      final tick = kSpeedtestDialTicks[i];
+      final fraction = i / segmentCount;
+      final angle = startAngle + sweepTotalAngle * fraction;
+      final isReached =
+          hasActiveProgress && fraction <= clampedProgress + 0.0001;
+
+      final innerR = radius - 15.0;
+      final outerR = radius - 5.5;
+
+      final p1 = Offset(
+        center.dx + innerR * cos(angle),
+        center.dy + innerR * sin(angle),
+      );
+      final p2 = Offset(
+        center.dx + outerR * cos(angle),
+        center.dy + outerR * sin(angle),
+      );
+      canvas.drawLine(
+        p1,
+        p2,
+        isReached ? majorActivePaint : majorInactivePaint,
+      );
+
+      final textSpan = TextSpan(
+        text: tick.label,
+        style: TextStyle(
+          color: isReached
+              ? (isDark ? color.withValues(alpha: 0.95) : color)
+              : baseInk.withValues(alpha: isDark ? 0.60 : 0.54),
+          fontSize: 10.5,
+          fontWeight: isReached ? FontWeight.w700 : FontWeight.w600,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
+      );
+      final textPainter = TextPainter(
+        text: textSpan,
+        textDirection: TextDirection.ltr,
+      )..layout();
+
+      final textR = radius - 28.5;
+      final textX = center.dx + textR * cos(angle) - textPainter.width / 2;
+      final textY = center.dy + textR * sin(angle) - textPainter.height / 2;
+      textPainter.paint(canvas, Offset(textX, textY));
+    }
+
+    // 5. The Authentic Speedtest Needle (clears the inner label ring cleanly)
+    final needleAngle = startAngle + sweepTotalAngle * clampedProgress;
+    final needleLength = radius - 38.0;
 
     final needleTip = Offset(
       center.dx + needleLength * cos(needleAngle),
@@ -427,18 +500,20 @@ class SpeedtestDialPainter extends CustomPainter {
       ..close();
 
     final needlePaint = Paint()
-      ..color = (progress > 0.01) ? color : (isDark ? Colors.white70 : Colors.black45)
+      ..color = hasActiveProgress
+          ? color
+          : (isDark ? Colors.white70 : Colors.black45)
       ..style = PaintingStyle.fill;
     canvas.drawPath(needlePath, needlePaint);
 
-    // 5. Center Hub Disc
+    // 6. Center Hub Disc
     final hubOuterPaint = Paint()
       ..color = isDark ? const Color(0xFF262629) : const Color(0xFFF1F5F9)
       ..style = PaintingStyle.fill;
     canvas.drawCircle(center, 9, hubOuterPaint);
 
     final hubBorderPaint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.2)
+      ..color = baseInk.withValues(alpha: 0.2)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     canvas.drawCircle(center, 9, hubBorderPaint);

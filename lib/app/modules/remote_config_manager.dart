@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:wmimo/app/local_services/vpn_service.dart';
 import 'package:wmimo/app/modules/remote_config.dart';
 import 'package:wmimo/app/runtime/return_result.dart';
+import 'package:wmimo/app/utils/app_distribution.dart';
 import 'package:wmimo/app/utils/app_lifecycle_state_notify.dart';
 import 'package:wmimo/app/utils/auto_update_utils.dart';
 import 'package:wmimo/app/utils/did.dart';
@@ -36,6 +37,9 @@ class RemoteConfigManager {
 
   static Future<void> init() async {
     await _loadConfig();
+    if (AppDistribution.isFdroid) {
+      return;
+    }
     if (!VPNService.onEventStateChanged.contains(_onVpnStateChanged)) {
       VPNService.onEventStateChanged.add(_onVpnStateChanged);
     }
@@ -99,7 +103,7 @@ class RemoteConfigManager {
   }
 
   static Future<void> _check() async {
-    if (_checking) {
+    if (AppDistribution.isFdroid || _checking) {
       return;
     }
 

@@ -26,6 +26,10 @@ android {
     buildToolsVersion = "36.0.0"
     ndkVersion = "28.2.13676358"
 
+    val isFdroidBuild = gradle.startParameter.taskNames.any {
+        it.contains("fdroid", ignoreCase = true)
+    } || project.hasProperty("fdroid") || System.getenv("FDROID_BUILD") == "true"
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -42,43 +46,62 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("standard") {
+            dimension = "distribution"
+        }
+        create("fdroid") {
+            dimension = "distribution"
+        }
+    }
+
+    dependenciesInfo {
+        // Disables dependency metadata when building APKs (required for IzzyOnDroid / F-Droid).
+        includeInApk = false
+        // Disables dependency metadata when building Android App Bundles.
+        includeInBundle = false
+    }
+
     val keystoreProps = Properties()
     val keystoreFile = rootProject.file("key.properties")
     var releaseKeyFile: java.io.File? = null
 
-    if (keystoreFile.exists()) {
-        try {
-            keystoreFile.inputStream().use { keystoreProps.load(it) }
-            val storeFilePath = keystoreProps.getProperty("storeFile.release")
-            if (storeFilePath != null) {
-                val candidate = if (rootProject.file(storeFilePath).exists()) {
-                    rootProject.file(storeFilePath)
-                } else if (file(storeFilePath).exists()) {
-                    file(storeFilePath)
-                } else {
-                    null
+    if (!isFdroidBuild) {
+        if (keystoreFile.exists()) {
+            try {
+                keystoreFile.inputStream().use { keystoreProps.load(it) }
+                val storeFilePath = keystoreProps.getProperty("storeFile.release")
+                if (storeFilePath != null) {
+                    val candidate = if (rootProject.file(storeFilePath).exists()) {
+                        rootProject.file(storeFilePath)
+                    } else if (file(storeFilePath).exists()) {
+                        file(storeFilePath)
+                    } else {
+                        null
+                    }
+                    if (candidate != null) {
+                        releaseKeyFile = candidate
+                    }
                 }
-                if (candidate != null) {
-                    releaseKeyFile = candidate
-                }
+            } catch (_: Exception) {}
+        }
+        if (releaseKeyFile == null) {
+            val fallbackKey = file("wmimo.release.keystore")
+            if (fallbackKey.exists()) {
+                releaseKeyFile = fallbackKey
+                val envStorePass = System.getenv("WMIMO_KEYSTORE_PASSWORD") ?: "wmimo"
+                val envKeyPass = System.getenv("WMIMO_KEY_PASSWORD") ?: "wmimo"
+                val envKeyAlias = System.getenv("WMIMO_KEY_ALIAS") ?: "wmimo"
+                keystoreProps.setProperty("storePassword.release", envStorePass)
+                keystoreProps.setProperty("keyPassword.release", envKeyPass)
+                keystoreProps.setProperty("keyAlias.release", envKeyAlias)
             }
-        } catch (_: Exception) {}
-    }
-    if (releaseKeyFile == null) {
-        val fallbackKey = file("wmimo.release.keystore")
-        if (fallbackKey.exists()) {
-            releaseKeyFile = fallbackKey
-            val envStorePass = System.getenv("WMIMO_KEYSTORE_PASSWORD") ?: "wmimo"
-            val envKeyPass = System.getenv("WMIMO_KEY_PASSWORD") ?: "wmimo"
-            val envKeyAlias = System.getenv("WMIMO_KEY_ALIAS") ?: "wmimo"
-            keystoreProps.setProperty("storePassword.release", envStorePass)
-            keystoreProps.setProperty("keyPassword.release", envKeyPass)
-            keystoreProps.setProperty("keyAlias.release", envKeyAlias)
         }
     }
 
     signingConfigs {
-        if (releaseKeyFile != null) {
+        if (!isFdroidBuild && releaseKeyFile != null) {
             create("release") {
                 storeFile = releaseKeyFile
                 storePassword = keystoreProps.getProperty("storePassword.release", "wmimo")
@@ -91,11 +114,11 @@ android {
     buildTypes {
         named("debug") { ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64", "x86") } }
         named("profile") {
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            signingConfig = if (isFdroidBuild) null else (signingConfigs.findByName("release") ?: signingConfigs.getByName("debug"))
             ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64", "x86") }
         }
         named("release") {
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            signingConfig = if (isFdroidBuild) null else (signingConfigs.findByName("release") ?: signingConfigs.getByName("debug"))
             ndk {
                 abiFilters.clear()
                 abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")

@@ -67,6 +67,7 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	@override late final _Translations$hotkeys$ja hotkeys = _Translations$hotkeys$ja._(_root);
 	@override late final _Translations$chain_proxy$ja chain_proxy = _Translations$chain_proxy$ja._(_root);
@@ -319,6 +320,39 @@ class _Translations$SpeedTestScreen$ja implements Translations$SpeedTestScreen$e
 	@override String get switchToDirect => '直結に切替';
 	@override String get testFailedNoData => '速度測定に失敗しました。ネットワークやサーバーを確認してください。';
 	@override String get activeNode => '現在の出力ノード';
+	@override String get serverRegionCloudflare => 'グローバル Anycast CDN';
+	@override String get serverRegionFast => 'ストリーミング専用バックボーン';
+	@override String get serverRegionApple => 'グローバル高可用エッジノード';
+	@override String get serverRegionCachefly => '国際バックボーン CDN';
+	@override String get gradeS => 'S ランク';
+	@override String get gradeSDesc => 'プロ e スポーツ級 / 超低遅延';
+	@override String get gradeA => 'A ランク';
+	@override String get gradeADesc => '安定・快適 / 主要対戦ゲーム最適';
+	@override String get gradeB => 'B ランク';
+	@override String get gradeBDesc => 'わずかな遅延 / カジュアル向け';
+	@override String get gradeC => 'C ランク';
+	@override String get gradeCDesc => '高遅延 / ノード切替を推奨';
+	@override String get stream8k => '8K 超高画質';
+	@override String get stream8kDesc => '即座に再生 / ロスレス品質';
+	@override String get stream4k => '4K UHD';
+	@override String get stream4kDesc => '快適再生 / Dolby Vision 対応';
+	@override String get stream1080pDesc => 'フル HD / スムーズ再生';
+	@override String get streamSd => '標準画質';
+	@override String get streamSdDesc => '軽微なバッファ / 通常ブラウジング向け';
+	@override String get meetingExcellent => '極めて良好';
+	@override String get meetingExcellentDesc => '高画質多人数会議 / 画面共有も遅延なし';
+	@override String get meetingGood => '良好';
+	@override String get meetingGoodDesc => '日常の音声・ビデオ通話が安定';
+	@override String get meetingFair => '普通';
+	@override String get meetingFairDesc => '上り低速 / 音声通話優先を推奨';
+	@override String get reportTitle => 'Wmimo 回線速度テスト結果';
+	@override String get reportTestNode => 'テストノード';
+	@override String get reportModeProxy => 'プロキシ';
+	@override String get reportModeDirect => '直接接続';
+	@override String get reportGaming => 'ゲーム体験';
+	@override String get reportStreaming => '動画ストリーミング';
+	@override String get reportMeeting => 'オンライン会議';
+	@override String get reportTestTime => '計測時刻';
 }
 
 // Path: VersionUpdateScreen
@@ -716,15 +750,15 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get ipLessDetails => '折りたたむ';
 	@override String get collapseAll => 'すべてのグループを折りたたむ';
 	@override String get expandAll => 'すべてのグループを展開';
-	@override String get donateTitle => '💖 開発者にコーヒーをおごる';
-	@override String get donateThankYou => 'ฅ^•ﻌ•^ฅ 皆様のご支援が、Wmimoを磨き続ける最大の力になります ~ ☕✨';
+	@override String get donateTitle => 'Wmimo を支援する';
+	@override String get donateThankYou => 'Wmimo は無料でオープンソースのプロジェクトです。快適なネットワーク体験に役立ちましたら、継続的な開発と保守をご支援ください。';
 	@override String get tokenCurrency => '通貨';
 	@override String get networkChain => 'ネットワーク';
 	@override String get depositAddress => 'APTOS 受取先アドレス';
 	@override String get clickToCopy => 'クリックしてコピー';
-	@override String get copyAddressBtn => 'アドレスをコピー ✨';
-	@override String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ アドレスをコピーしました！応援ありがとうございます~ 💖';
-	@override String get donateTip => '💡 ヒント：BybitまたはAptos互換ウォレットでのスキャンに対応';
+	@override String get copyAddressBtn => 'アドレスをコピー';
+	@override String get donateAddressCopied => 'アドレスをコピーしました。ご支援ありがとうございます。';
+	@override String get donateTip => '送金前にネットワークが APTOS であることを必ずご確認ください。Bybit や各種 Aptos 対応ウォレットでご利用いただけます。';
 	@override String get qrcodeParsing => 'QRコードを解析中...';
 	@override String get qrcodeNotFound => 'QRコードが検出されませんでした';
 	@override String get qrcodeSupportHint => '各種サブスクリプション、ノード、設定QRコードの解析に対応';
@@ -923,6 +957,7 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get schemeDisconnectConfirm => '外部からプロキシ切断のリクエストがあります。許可しますか？';
 	@override String get schemeReconnectConfirm => '外部からプロキシ再接続のリクエストがあります。許可しますか？';
 	@override String get tvModeTips => 'Android TV・リモコン操作に最適化：十字キーのフォーカス移動保護、決定キーでのポップアップ入力、高コントラスト枠線';
+	@override String get tapQrToEnlarge => 'QR コードをタップして拡大';
 }
 
 // Path: permission
@@ -1407,6 +1442,39 @@ extension on TranslationsJa {
 			'SpeedTestScreen.switchToDirect' => '直結に切替',
 			'SpeedTestScreen.testFailedNoData' => '速度測定に失敗しました。ネットワークやサーバーを確認してください。',
 			'SpeedTestScreen.activeNode' => '現在の出力ノード',
+			'SpeedTestScreen.serverRegionCloudflare' => 'グローバル Anycast CDN',
+			'SpeedTestScreen.serverRegionFast' => 'ストリーミング専用バックボーン',
+			'SpeedTestScreen.serverRegionApple' => 'グローバル高可用エッジノード',
+			'SpeedTestScreen.serverRegionCachefly' => '国際バックボーン CDN',
+			'SpeedTestScreen.gradeS' => 'S ランク',
+			'SpeedTestScreen.gradeSDesc' => 'プロ e スポーツ級 / 超低遅延',
+			'SpeedTestScreen.gradeA' => 'A ランク',
+			'SpeedTestScreen.gradeADesc' => '安定・快適 / 主要対戦ゲーム最適',
+			'SpeedTestScreen.gradeB' => 'B ランク',
+			'SpeedTestScreen.gradeBDesc' => 'わずかな遅延 / カジュアル向け',
+			'SpeedTestScreen.gradeC' => 'C ランク',
+			'SpeedTestScreen.gradeCDesc' => '高遅延 / ノード切替を推奨',
+			'SpeedTestScreen.stream8k' => '8K 超高画質',
+			'SpeedTestScreen.stream8kDesc' => '即座に再生 / ロスレス品質',
+			'SpeedTestScreen.stream4k' => '4K UHD',
+			'SpeedTestScreen.stream4kDesc' => '快適再生 / Dolby Vision 対応',
+			'SpeedTestScreen.stream1080pDesc' => 'フル HD / スムーズ再生',
+			'SpeedTestScreen.streamSd' => '標準画質',
+			'SpeedTestScreen.streamSdDesc' => '軽微なバッファ / 通常ブラウジング向け',
+			'SpeedTestScreen.meetingExcellent' => '極めて良好',
+			'SpeedTestScreen.meetingExcellentDesc' => '高画質多人数会議 / 画面共有も遅延なし',
+			'SpeedTestScreen.meetingGood' => '良好',
+			'SpeedTestScreen.meetingGoodDesc' => '日常の音声・ビデオ通話が安定',
+			'SpeedTestScreen.meetingFair' => '普通',
+			'SpeedTestScreen.meetingFairDesc' => '上り低速 / 音声通話優先を推奨',
+			'SpeedTestScreen.reportTitle' => 'Wmimo 回線速度テスト結果',
+			'SpeedTestScreen.reportTestNode' => 'テストノード',
+			'SpeedTestScreen.reportModeProxy' => 'プロキシ',
+			'SpeedTestScreen.reportModeDirect' => '直接接続',
+			'SpeedTestScreen.reportGaming' => 'ゲーム体験',
+			'SpeedTestScreen.reportStreaming' => '動画ストリーミング',
+			'SpeedTestScreen.reportMeeting' => 'オンライン会議',
+			'SpeedTestScreen.reportTestTime' => '計測時刻',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新しいバージョン [${p}] の準備ができました',
 			'VersionUpdateScreen.update' => '再起動して更新',
 			'VersionUpdateScreen.cancel' => '今はしない',
@@ -1701,6 +1769,8 @@ extension on TranslationsJa {
 			'meta.fileChoose' => 'ファイルを選択',
 			'meta.filePathCannotEmpty' => 'ファイルパスを空にすることはできません',
 			'meta.fileNotExist' => ({required Object p}) => 'ファイルが存在しません: ${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => '無効なファイルタイプ: ${p}',
 			'meta.uwpExemption' => 'UWPネットワーク分離免除',
 			'meta.getProfile' => 'サブスクリプションを取得',
@@ -1734,8 +1804,6 @@ extension on TranslationsJa {
 			'meta.daysAgo' => ({required Object p}) => '${p}日前',
 			'meta.hoursAgo' => ({required Object p}) => '${p}時間前',
 			'meta.lessThanOneHourAgo' => '1時間以内',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => '使用中',
 			'meta.remoteSubscription' => 'リモートサブスクリプション',
 			'meta.noTrafficData' => '利用統計なし',
@@ -1793,15 +1861,15 @@ extension on TranslationsJa {
 			'meta.ipLessDetails' => '折りたたむ',
 			'meta.collapseAll' => 'すべてのグループを折りたたむ',
 			'meta.expandAll' => 'すべてのグループを展開',
-			'meta.donateTitle' => '💖 開発者にコーヒーをおごる',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ 皆様のご支援が、Wmimoを磨き続ける最大の力になります ~ ☕✨',
+			'meta.donateTitle' => 'Wmimo を支援する',
+			'meta.donateThankYou' => 'Wmimo は無料でオープンソースのプロジェクトです。快適なネットワーク体験に役立ちましたら、継続的な開発と保守をご支援ください。',
 			'meta.tokenCurrency' => '通貨',
 			'meta.networkChain' => 'ネットワーク',
 			'meta.depositAddress' => 'APTOS 受取先アドレス',
 			'meta.clickToCopy' => 'クリックしてコピー',
-			'meta.copyAddressBtn' => 'アドレスをコピー ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ アドレスをコピーしました！応援ありがとうございます~ 💖',
-			'meta.donateTip' => '💡 ヒント：BybitまたはAptos互換ウォレットでのスキャンに対応',
+			'meta.copyAddressBtn' => 'アドレスをコピー',
+			'meta.donateAddressCopied' => 'アドレスをコピーしました。ご支援ありがとうございます。',
+			'meta.donateTip' => '送金前にネットワークが APTOS であることを必ずご確認ください。Bybit や各種 Aptos 対応ウォレットでご利用いただけます。',
 			'meta.qrcodeParsing' => 'QRコードを解析中...',
 			'meta.qrcodeNotFound' => 'QRコードが検出されませんでした',
 			'meta.qrcodeSupportHint' => '各種サブスクリプション、ノード、設定QRコードの解析に対応',
@@ -2000,6 +2068,7 @@ extension on TranslationsJa {
 			'meta.schemeDisconnectConfirm' => '外部からプロキシ切断のリクエストがあります。許可しますか？',
 			'meta.schemeReconnectConfirm' => '外部からプロキシ再接続のリクエストがあります。許可しますか？',
 			'meta.tvModeTips' => 'Android TV・リモコン操作に最適化：十字キーのフォーカス移動保護、決定キーでのポップアップ入力、高コントラスト枠線',
+			'meta.tapQrToEnlarge' => 'QR コードをタップして拡大',
 			'permission.camera' => 'カメラ',
 			'permission.screen' => '画面録画',
 			'permission.appQuery' => 'アプリケーションリストを取得',
@@ -2107,6 +2176,7 @@ extension on TranslationsJa {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => 'ショートカット設定',
 			'hotkeys.enableGlobal' => 'グローバルショートカットを有効化',
 			'hotkeys.enableGlobalTip' => 'バックグラウンド時でもショートカットに反応します',

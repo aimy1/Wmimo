@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:wmimo/app/local_services/vpn_service.dart';
 import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/app/runtime/return_result.dart';
+import 'package:wmimo/app/utils/app_distribution.dart';
 import 'package:wmimo/app/utils/app_lifecycle_state_notify.dart';
 import 'package:wmimo/app/utils/app_utils.dart';
 import 'package:wmimo/app/utils/auto_update_utils.dart';
@@ -156,6 +157,9 @@ class AutoUpdateManager {
   static final AutoUpdateCheckVersion _versionCheck = AutoUpdateCheckVersion();
 
   static bool isSupport() {
+    if (AppDistribution.isFdroid) {
+      return false;
+    }
     return Platform.isWindows ||
         Platform.isAndroid ||
         Platform.isMacOS ||
@@ -167,6 +171,10 @@ class AutoUpdateManager {
   }
 
   static Future<void> init() async {
+    if (AppDistribution.isFdroid) {
+      _versionCheck.clear();
+      return;
+    }
     await load();
     String version = AppUtils.getBuildinVersion();
 
@@ -238,6 +246,13 @@ class AutoUpdateManager {
   static Completer<AutoUpdateCheckResult>? _activeCheckCompleter;
 
   static Future<AutoUpdateCheckResult> check({bool force = false}) async {
+    if (AppDistribution.isFdroid) {
+      _versionCheck.clear();
+      return AutoUpdateCheckResult(
+        status: AutoUpdateCheckStatus.alreadyLatest,
+        versionCheck: _versionCheck,
+      );
+    }
     if (_checking && _activeCheckCompleter != null) {
       return _activeCheckCompleter!.future;
     }
@@ -458,6 +473,13 @@ class AutoUpdateManager {
   }
 
   static Future<AutoUpdateCheckResult> _check({bool manual = false}) async {
+    if (AppDistribution.isFdroid) {
+      _versionCheck.clear();
+      return AutoUpdateCheckResult(
+        status: AutoUpdateCheckStatus.alreadyLatest,
+        versionCheck: _versionCheck,
+      );
+    }
     if (_checking && _activeCheckCompleter != null) {
       return _activeCheckCompleter!.future;
     }

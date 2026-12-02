@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wmimo</string>
+    <string name="tile_connected">Verbunden</string>
+    <string name="tile_disconnected">Getrennt</string>
+    <string name="tile_connecting">Verbinde…</string>
+    <string name="tile_unavailable">Nicht konfiguriert</string>
+    <string name="notif_connected">Verbunden</string>
+    <string name="notif_vpn_connected">VPN-Proxy verbunden</string>
+    <string name="notif_action_disconnect">Trennen</string>
+    <string name="notif_action_switch_node">Knoten wechseln</string>
+    <string name="notif_label_current_node">Aktueller Knoten</string>
+    <string name="notif_label_mode">Modus</string>
+    <string name="notif_label_port">Port</string>
+    <string name="notif_label_profile">Profil</string>
+    <string name="widget_status_name">Wmimo · Knotenstatus</string>
+    <string name="widget_status_desc">VPN-Status und Latenz ansehen sowie Proxy mit einem Tipp umschalten</string>
+    <string name="widget_traffic_name">Wmimo · Live-Datenverkehr</string>
+    <string name="widget_traffic_desc">Upload-/Download-Geschwindigkeit, Sitzungsdaten und Kontingent überwachen</string>
+    <string name="widget_quick_switch_name">Wmimo · Schnellwechsel</string>
+    <string name="widget_quick_switch_desc">Knoten, Modi und Profile direkt vom Startbildschirm wechseln</string>
+    <string name="widget_status_title">Knotenstatus</string>
+    <string name="widget_traffic_title">Live-Datenverkehr</string>
+    <string name="widget_quick_switch_title">Schnellwechsel</string>
+    <string name="widget_upload">Upload</string>
+    <string name="widget_download">Download</string>
+    <string name="widget_session_total">Sitzung</string>
+    <string name="widget_quota">Kontingent</string>
+    <string name="widget_remaining">Rest</string>
+    <string name="widget_no_profile">Kein Profil</string>
+    <string name="widget_no_nodes">Keine Knoten</string>
+    <string name="widget_tap_connect">Zum Verbinden tippen</string>
+    <string name="widget_tap_disconnect">Zum Trennen tippen</string>
+    <string name="widget_mode_rule">Regel</string>
+    <string name="widget_mode_global">Global</string>
+    <string name="widget_mode_direct">Direkt</string>
+    <string name="widget_refresh">Aktualisieren</string>
+</resources>

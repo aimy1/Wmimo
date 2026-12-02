@@ -67,6 +67,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	@override late final _Translations$hotkeys$ar hotkeys = _Translations$hotkeys$ar._(_root);
 	@override late final _Translations$chain_proxy$ar chain_proxy = _Translations$chain_proxy$ar._(_root);
@@ -319,6 +320,39 @@ class _Translations$SpeedTestScreen$ar implements Translations$SpeedTestScreen$e
 	@override String get switchToDirect => 'اتصال مباشر';
 	@override String get testFailedNoData => 'فشل اختبار السرعة: تعذر الوصول إلى الخادم.';
 	@override String get activeNode => 'العقدة النشطة';
+	@override String get serverRegionCloudflare => 'شبكة Anycast العالمية';
+	@override String get serverRegionFast => 'عمود فقري مخصص للبث';
+	@override String get serverRegionApple => 'عقد طرفية عالية التوافر';
+	@override String get serverRegionCachefly => 'شبكة CDN دولية رئيسية';
+	@override String get gradeS => 'الفئة S';
+	@override String get gradeSDesc => 'مستوى احترافي / سلاسة فائقة';
+	@override String get gradeA => 'الفئة A';
+	@override String get gradeADesc => 'مستقر وسلس / مثالي للألعاب';
+	@override String get gradeB => 'الفئة B';
+	@override String get gradeBDesc => 'زمن استجابة بسيط / مناسب للألعاب الخفيفة';
+	@override String get gradeC => 'الفئة C';
+	@override String get gradeCDesc => 'تأخير مرتفع / يُنصح بتبديل العقدة';
+	@override String get stream8k => '8K فائق الدقة';
+	@override String get stream8kDesc => 'تشغيل فوري / جودة عالية دون فقد';
+	@override String get stream4k => '4K UHD';
+	@override String get stream4kDesc => 'تشغيل سلس / دعم Dolby Vision';
+	@override String get stream1080pDesc => 'Full HD / تشغيل مستقر';
+	@override String get streamSd => 'جودة قياسية';
+	@override String get streamSdDesc => 'تخزين مؤقت بسيط / مناسب للتصفح الأساسي';
+	@override String get meetingExcellent => 'ممتاز';
+	@override String get meetingExcellentDesc => 'مكالمات فيديو HD ومشاركة شاشة دون تأخير';
+	@override String get meetingGood => 'جيد';
+	@override String get meetingGoodDesc => 'صوت وفيديو واضح ومستقر';
+	@override String get meetingFair => 'مقبول';
+	@override String get meetingFairDesc => 'رفع بطيء / يُفضل استخدام الصوت';
+	@override String get reportTitle => 'تقرير اختبار سرعة Wmimo';
+	@override String get reportTestNode => 'عقدة الاختبار';
+	@override String get reportModeProxy => 'وكيل';
+	@override String get reportModeDirect => 'مباشر';
+	@override String get reportGaming => 'الألعاب';
+	@override String get reportStreaming => 'البث المرئي';
+	@override String get reportMeeting => 'اجتماعات الفيديو';
+	@override String get reportTestTime => 'وقت الاختبار';
 }
 
 // Path: VersionUpdateScreen
@@ -716,15 +750,15 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get ipLessDetails => 'طي التفاصيل';
 	@override String get collapseAll => 'طي جميع المجموعات';
 	@override String get expandAll => 'توسيع جميع المجموعات';
-	@override String get donateTitle => '💖 اشترِ قهوة للمطور';
-	@override String get donateThankYou => 'ฅ^•ﻌ•^ฅ دعمكم هو أكبر دافع لنا لمواصلة تطوير Wmimo ~ ☕✨';
+	@override String get donateTitle => 'دعم Wmimo';
+	@override String get donateThankYou => 'Wmimo مجاني ومفتوح المصدر. إذا كان يجعل تجربتك على الشبكة أكثر سلاسة، فإن دعمك يساعد في استمرار تطويره وصيانته.';
 	@override String get tokenCurrency => 'العملة';
 	@override String get networkChain => 'الشبكة';
 	@override String get depositAddress => 'عنوان إيداع APTOS';
 	@override String get clickToCopy => 'انقر للنسخ';
-	@override String get copyAddressBtn => 'نسخ العنوان ✨';
-	@override String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ تم نسخ العنوان! شكراً جزيلاً لدعمكم الرائع~ 💖';
-	@override String get donateTip => '💡 تلميح: يدعم المسح عبر Bybit أو أي محفظة متوافقة مع Aptos';
+	@override String get copyAddressBtn => 'نسخ العنوان';
+	@override String get donateAddressCopied => 'تم نسخ العنوان. شكراً لدعمك.';
+	@override String get donateTip => 'يرجى التأكد من اختيار شبكة APTOS قبل التحويل. متوافق مع Bybit وأي محفظة تدعم Aptos.';
 	@override String get qrcodeParsing => 'جارٍ تحليل رمز الاستجابة السريعة...';
 	@override String get qrcodeNotFound => 'لم يتم العثور على رمز الاستجابة السريعة';
 	@override String get qrcodeSupportHint => 'يدعم تحليل رموز QR للاشتراكات والعقد والتكوينات';
@@ -923,6 +957,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get schemeDisconnectConfirm => 'طلب خارجي يريد قطع الاتصال بالوكيل. هل تسمح؟';
 	@override String get schemeReconnectConfirm => 'طلب خارجي يريد إعادة الاتصال بالوكيل. هل تسمح؟';
 	@override String get tvModeTips => 'محسّن لتلفزيون أندرويد وجهاز التحكم: تنقل سلس بالأسهم، إدخال منبثق بزر التأكيد وإطار تركيز واضح';
+	@override String get tapQrToEnlarge => 'اضغط على رمز QR للتكبير';
 }
 
 // Path: permission
@@ -1407,6 +1442,39 @@ extension on TranslationsAr {
 			'SpeedTestScreen.switchToDirect' => 'اتصال مباشر',
 			'SpeedTestScreen.testFailedNoData' => 'فشل اختبار السرعة: تعذر الوصول إلى الخادم.',
 			'SpeedTestScreen.activeNode' => 'العقدة النشطة',
+			'SpeedTestScreen.serverRegionCloudflare' => 'شبكة Anycast العالمية',
+			'SpeedTestScreen.serverRegionFast' => 'عمود فقري مخصص للبث',
+			'SpeedTestScreen.serverRegionApple' => 'عقد طرفية عالية التوافر',
+			'SpeedTestScreen.serverRegionCachefly' => 'شبكة CDN دولية رئيسية',
+			'SpeedTestScreen.gradeS' => 'الفئة S',
+			'SpeedTestScreen.gradeSDesc' => 'مستوى احترافي / سلاسة فائقة',
+			'SpeedTestScreen.gradeA' => 'الفئة A',
+			'SpeedTestScreen.gradeADesc' => 'مستقر وسلس / مثالي للألعاب',
+			'SpeedTestScreen.gradeB' => 'الفئة B',
+			'SpeedTestScreen.gradeBDesc' => 'زمن استجابة بسيط / مناسب للألعاب الخفيفة',
+			'SpeedTestScreen.gradeC' => 'الفئة C',
+			'SpeedTestScreen.gradeCDesc' => 'تأخير مرتفع / يُنصح بتبديل العقدة',
+			'SpeedTestScreen.stream8k' => '8K فائق الدقة',
+			'SpeedTestScreen.stream8kDesc' => 'تشغيل فوري / جودة عالية دون فقد',
+			'SpeedTestScreen.stream4k' => '4K UHD',
+			'SpeedTestScreen.stream4kDesc' => 'تشغيل سلس / دعم Dolby Vision',
+			'SpeedTestScreen.stream1080pDesc' => 'Full HD / تشغيل مستقر',
+			'SpeedTestScreen.streamSd' => 'جودة قياسية',
+			'SpeedTestScreen.streamSdDesc' => 'تخزين مؤقت بسيط / مناسب للتصفح الأساسي',
+			'SpeedTestScreen.meetingExcellent' => 'ممتاز',
+			'SpeedTestScreen.meetingExcellentDesc' => 'مكالمات فيديو HD ومشاركة شاشة دون تأخير',
+			'SpeedTestScreen.meetingGood' => 'جيد',
+			'SpeedTestScreen.meetingGoodDesc' => 'صوت وفيديو واضح ومستقر',
+			'SpeedTestScreen.meetingFair' => 'مقبول',
+			'SpeedTestScreen.meetingFairDesc' => 'رفع بطيء / يُفضل استخدام الصوت',
+			'SpeedTestScreen.reportTitle' => 'تقرير اختبار سرعة Wmimo',
+			'SpeedTestScreen.reportTestNode' => 'عقدة الاختبار',
+			'SpeedTestScreen.reportModeProxy' => 'وكيل',
+			'SpeedTestScreen.reportModeDirect' => 'مباشر',
+			'SpeedTestScreen.reportGaming' => 'الألعاب',
+			'SpeedTestScreen.reportStreaming' => 'البث المرئي',
+			'SpeedTestScreen.reportMeeting' => 'اجتماعات الفيديو',
+			'SpeedTestScreen.reportTestTime' => 'وقت الاختبار',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'الإصدار الجديد [${p}] جاهز',
 			'VersionUpdateScreen.update' => 'أعد التشغيل للتحديث',
 			'VersionUpdateScreen.cancel' => 'ليس الآن',
@@ -1701,6 +1769,8 @@ extension on TranslationsAr {
 			'meta.fileChoose' => 'حدد الملف',
 			'meta.filePathCannotEmpty' => 'لا يمكن أن يكون مسار الملف فارغًا',
 			'meta.fileNotExist' => ({required Object p}) => 'الملف غير موجود: ${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => 'نوع الملف غير صالح:${p}',
 			'meta.uwpExemption' => 'إعفاء عزل شبكة UWP',
 			'meta.getProfile' => 'الحصول على اشتراك',
@@ -1734,8 +1804,6 @@ extension on TranslationsAr {
 			'meta.daysAgo' => ({required Object p}) => 'منذ ${p} أيام',
 			'meta.hoursAgo' => ({required Object p}) => 'منذ ${p} ساعات',
 			'meta.lessThanOneHourAgo' => 'أقل من ساعة',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => 'قيد الاستخدام',
 			'meta.remoteSubscription' => 'اشتراك عن بُعد',
 			'meta.noTrafficData' => 'لا توجد إحصائيات للاستخدام',
@@ -1793,15 +1861,15 @@ extension on TranslationsAr {
 			'meta.ipLessDetails' => 'طي التفاصيل',
 			'meta.collapseAll' => 'طي جميع المجموعات',
 			'meta.expandAll' => 'توسيع جميع المجموعات',
-			'meta.donateTitle' => '💖 اشترِ قهوة للمطور',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ دعمكم هو أكبر دافع لنا لمواصلة تطوير Wmimo ~ ☕✨',
+			'meta.donateTitle' => 'دعم Wmimo',
+			'meta.donateThankYou' => 'Wmimo مجاني ومفتوح المصدر. إذا كان يجعل تجربتك على الشبكة أكثر سلاسة، فإن دعمك يساعد في استمرار تطويره وصيانته.',
 			'meta.tokenCurrency' => 'العملة',
 			'meta.networkChain' => 'الشبكة',
 			'meta.depositAddress' => 'عنوان إيداع APTOS',
 			'meta.clickToCopy' => 'انقر للنسخ',
-			'meta.copyAddressBtn' => 'نسخ العنوان ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ تم نسخ العنوان! شكراً جزيلاً لدعمكم الرائع~ 💖',
-			'meta.donateTip' => '💡 تلميح: يدعم المسح عبر Bybit أو أي محفظة متوافقة مع Aptos',
+			'meta.copyAddressBtn' => 'نسخ العنوان',
+			'meta.donateAddressCopied' => 'تم نسخ العنوان. شكراً لدعمك.',
+			'meta.donateTip' => 'يرجى التأكد من اختيار شبكة APTOS قبل التحويل. متوافق مع Bybit وأي محفظة تدعم Aptos.',
 			'meta.qrcodeParsing' => 'جارٍ تحليل رمز الاستجابة السريعة...',
 			'meta.qrcodeNotFound' => 'لم يتم العثور على رمز الاستجابة السريعة',
 			'meta.qrcodeSupportHint' => 'يدعم تحليل رموز QR للاشتراكات والعقد والتكوينات',
@@ -2000,6 +2068,7 @@ extension on TranslationsAr {
 			'meta.schemeDisconnectConfirm' => 'طلب خارجي يريد قطع الاتصال بالوكيل. هل تسمح؟',
 			'meta.schemeReconnectConfirm' => 'طلب خارجي يريد إعادة الاتصال بالوكيل. هل تسمح؟',
 			'meta.tvModeTips' => 'محسّن لتلفزيون أندرويد وجهاز التحكم: تنقل سلس بالأسهم، إدخال منبثق بزر التأكيد وإطار تركيز واضح',
+			'meta.tapQrToEnlarge' => 'اضغط على رمز QR للتكبير',
 			'permission.camera' => 'الكاميرا',
 			'permission.screen' => 'تسجيل الشاشة',
 			'permission.appQuery' => 'الحصول على قائمة التطبيقات',
@@ -2107,6 +2176,7 @@ extension on TranslationsAr {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => 'إعدادات مفاتيح الاختصار',
 			'hotkeys.enableGlobal' => 'تمكين الاختصارات العامة',
 			'hotkeys.enableGlobalTip' => 'الاستجابة للاختصارات حتى أثناء العمل في الخلفية',

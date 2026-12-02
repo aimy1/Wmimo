@@ -48,19 +48,23 @@ class ClashSettingManager {
 
     try {
       for (final fileName in fileNameList) {
-        final filePath = File(path.join(homePath, fileName));
-        final isExists = await filePath.exists();
-        if (isExists) {
-          final stat = await filePath.stat();
-          final dur = DateTime.now().difference(stat.modified);
-          if (dur.inDays < 7) {
-            continue;
+        try {
+          final filePath = File(path.join(homePath, fileName));
+          final isExists = await filePath.exists();
+          if (isExists) {
+            final stat = await filePath.stat();
+            final dur = DateTime.now().difference(stat.modified);
+            if (dur.inDays < 7) {
+              continue;
+            }
           }
-        }
 
-        final data = await rootBundle.load('assets/datas/$fileName');
-        List<int> bytes = data.buffer.asUint8List();
-        await filePath.writeAsBytes(bytes, flush: true);
+          final data = await rootBundle.load('assets/datas/$fileName');
+          List<int> bytes = data.buffer.asUint8List();
+          await filePath.writeAsBytes(bytes, flush: true);
+        } catch (err) {
+          Log.w("ClashSettingManager.initGeo($fileName) skipped: ${err.toString()} ");
+        }
       }
       unawaited(GeoAssetManager.ensureCoreGeoFiles());
     } catch (err) {

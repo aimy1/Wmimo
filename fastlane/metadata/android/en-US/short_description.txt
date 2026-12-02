@@ -1,0 +1,1 @@
+Modern Clash/Mihomo GUI proxy client with per-app routing and widgets

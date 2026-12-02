@@ -220,7 +220,6 @@ void main(List<String> args) async {
   if (srcPath.isEmpty || !File(srcPath).existsSync()) {
     final candidatePaths = [
       r'tool/app_icon_source.jpg',
-      r'C:\Users\win\.gemini\antigravity\brain\1f108630-e8e6-497c-9b4e-f2e6f46cf6fa\.user_uploaded\media_1791461892194_3d6be7c5.jpg',
       r'assets/images/app_icon_1024.png',
     ];
     for (final p in candidatePaths) {

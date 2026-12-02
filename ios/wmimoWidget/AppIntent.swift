@@ -145,6 +145,15 @@ public enum WmimoWidgetBuiltInI18n {
             "modeRule": "Regla", "modeGlobal": "Global", "modeDirect": "Directo",
             "refresh": "Actualizar", "switchNode": "Cambiar nodo", "switchProfile": "Cambiar perfil"
         ],
+        "de": [
+            "connected": "Verbunden", "connecting": "Verbinde", "disconnected": "Getrennt",
+            "statusTitle": "Knotenstatus", "trafficTitle": "Live-Datenverkehr", "quickSwitchTitle": "Schnellwechsel",
+            "upload": "Upload", "download": "Download", "sessionTotal": "Sitzung", "quota": "Kontingent",
+            "remaining": "Rest", "noProfile": "Kein Profil", "noNodes": "Keine Knoten",
+            "tapToConnect": "Verbinden", "tapToDisconnect": "Trennen",
+            "modeRule": "Regel", "modeGlobal": "Global", "modeDirect": "Direkt",
+            "refresh": "Aktualisieren", "switchNode": "Knoten wechseln", "switchProfile": "Profil wechseln"
+        ],
         "ar": [
             "connected": "متصل", "connecting": "جارٍ الاتصال", "disconnected": "غير متصل",
             "statusTitle": "حالة الخادم", "trafficTitle": "حركة المرور الحية", "quickSwitchTitle": "تبديل سريع",
@@ -180,6 +189,8 @@ public enum WmimoWidgetBuiltInI18n {
             langKey = "ru"
         } else if preferred.hasPrefix("es") {
             langKey = "es"
+        } else if preferred.hasPrefix("de") {
+            langKey = "de"
         } else if preferred.hasPrefix("ar") {
             langKey = "ar"
         } else if preferred.hasPrefix("fa") {

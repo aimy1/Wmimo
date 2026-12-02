@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: flutter_js
+description: Pure-Dart FOSS stub of flutter_js for F-Droid reproducible source builds.
+version: 0.8.7
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"

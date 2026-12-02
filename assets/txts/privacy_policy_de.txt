@@ -1,0 +1,21 @@
+Wmimo Datenschutzrichtlinie
+
+Vielen Dank, dass Sie Wmimo nutzen. Wir setzen uns dafür ein, Ihre Privatsphäre zu schützen und Ihre Netzwerkkonfiguration sowie Ihren Datenverkehr vollständig unter Ihrer Kontrolle zu halten.
+
+1. Keine Datenerhebung
+- Keine Erfassung personenbezogener Daten: Wmimo ist ein strikt lokaler Netzwerk-Client. Wir erheben, erfassen, laden hoch, verkaufen oder teilen keine persönlichen Kennungen, IP-Adressen, Standorte, Abonnement-URLs oder Proxy-Zugangsdaten.
+- Keine Protokollierung außerhalb des Geräts: Sämtliches Traffic-Routing, Regel-Matching, DNS-Auflösung (einschließlich DoH/DoT und Fake-IP), Geschwindigkeitstests und Netzwerkdiagnosen laufen lokal auf Ihrem Gerät und werden niemals an Server der Entwickler übertragen.
+- Keine Telemetrie oder Werbe-SDKs: Wmimo enthält keinerlei kommerzielle Analyse-, Tracking-, Telemetrie- oder Werbebibliotheken.
+
+2. Lokaler Speicher, Zugangsdaten & Cloud-Backups
+- Geschützter lokaler Speicher: Importierte Abonnements, Routing-Vorlagen, Profil-Überschreibungen, Ketten-Proxy-Konfigurationen und Testverläufe verbleiben im Anwendungsdatenverzeichnis Ihres Geräts.
+- Vom Nutzer gesteuertes Backup & Sync: Wenn Sie Backup & Synchronisation (WebDAV, iCloud Drive oder lokalen ZIP-Export) nutzen, werden Sicherungsarchive ausschließlich an den von Ihnen festgelegten privaten Speicherort übertragen. Sie sind selbst für den Schutz Ihrer WebDAV-Zugangsdaten und exportierten ZIP-Dateien verantwortlich.
+- Drittanbieter-Knoten: Wmimo stellt keine Proxy-Server oder Abonnements bereit und betreibt keine solchen Dienste. Von Ihnen konfigurierte Drittanbieter-Server unterliegen den Richtlinien der jeweiligen Anbieter.
+
+3. Verwendete Berechtigungen
+- Netzwerk- & VPN-/TUN-Zugriff: Erforderlich zum Einrichten lokaler Tunnel-Schnittstellen und zum Weiterleiten des Datenverkehrs gemäß Ihrer Konfiguration.
+- Liste installierter Apps (nur Android App-spezifischer Proxy): Wird ausschließlich lokal beim Konfigurieren von Positiv-/Negativlisten gelesen und niemals vom Gerät übertragen.
+- Speicher-/Dateizugriff (bei Bedarf): Wird ausschließlich beim Importieren oder Exportieren von Konfigurationsarchiven und Diagnoseberichten verwendet.
+
+4. Open-Source-Transparenz
+Wmimo wird unter der GNU General Public License v3.0 (GPL-3.0) mit dem Mihomo-Kern veröffentlicht. Sie können den vollständigen Quellcode unter github.com/aimy1/Wmimo einsehen.

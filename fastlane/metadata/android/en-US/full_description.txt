@@ -1,0 +1,18 @@
+Wmimo is an open-source, cross-platform Clash/Mihomo GUI proxy client built with Flutter and Mihomo core. Designed for zero telemetry, flexibility, and deep Android system integration.
+
+Core Features:
+- Rule, Global, and Direct outbound routing modes with one-tap switching
+- Multi-protocol support: VMess, VLESS, Trojan, Shadowsocks, Hysteria2, TUIC, WireGuard, and more
+- Multi-hop proxy chaining and flexible profile / rule override support (YAML & JS patches)
+- Subscription link import, QR code scanning, local profiles, and WebDAV backup sync
+
+Android Integration:
+- Live hot-swap Per-App Proxy (whitelist/blacklist modes with quick app presets)
+- Quick Settings Tile with lockscreen unlock prompt and background silent start
+- Interactive home-screen widgets for node status, live traffic & quota, and quick node/mode switching
+- Battery optimization keep-alive helper and Android TV remote navigation support
+
+Diagnostics & Tools:
+- Real-time upload/download throughput charts and session statistics
+- Connection monitor, routing rules inspector, latency/website reachability testing, and Geo asset management
+- Multi-language UI (9 languages) with clean Light & Dark themes

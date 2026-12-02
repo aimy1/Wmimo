@@ -67,6 +67,7 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	@override late final _Translations$hotkeys$es hotkeys = _Translations$hotkeys$es._(_root);
 	@override late final _Translations$chain_proxy$es chain_proxy = _Translations$chain_proxy$es._(_root);
@@ -332,6 +333,39 @@ class _Translations$SpeedTestScreen$es implements Translations$SpeedTestScreen$e
 	@override String get switchToDirect => 'Modo directo';
 	@override String get testFailedNoData => 'Error en la prueba: no se pudo conectar con el servidor.';
 	@override String get activeNode => 'Nodo activo';
+	@override String get serverRegionCloudflare => 'CDN Anycast global';
+	@override String get serverRegionFast => 'Red troncal de streaming';
+	@override String get serverRegionApple => 'Nodos perimetrales Apple / Akamai';
+	@override String get serverRegionCachefly => 'CDN troncal internacional';
+	@override String get gradeS => 'Nivel S';
+	@override String get gradeSDesc => 'Nivel eSports / ultra fluido';
+	@override String get gradeA => 'Nivel A';
+	@override String get gradeADesc => 'Estable y fluido / sin problemas';
+	@override String get gradeB => 'Nivel B';
+	@override String get gradeBDesc => 'Latencia leve / juego casual';
+	@override String get gradeC => 'Nivel C';
+	@override String get gradeCDesc => 'Latencia alta / conviene cambiar de nodo';
+	@override String get stream8k => '8K Ultra HD';
+	@override String get stream8kDesc => 'Carga instantánea / calidad sin pérdidas';
+	@override String get stream4k => '4K UHD';
+	@override String get stream4kDesc => 'Reproducción fluida / Dolby Vision';
+	@override String get stream1080pDesc => 'Full HD / reproducción continua';
+	@override String get streamSd => 'SD';
+	@override String get streamSdDesc => 'Leve almacenamiento en búfer / web básica';
+	@override String get meetingExcellent => 'Excelente';
+	@override String get meetingExcellentDesc => 'Videollamadas HD / pantalla compartida sin retraso';
+	@override String get meetingGood => 'Buena';
+	@override String get meetingGoodDesc => 'Voz y video claros y estables';
+	@override String get meetingFair => 'Regular';
+	@override String get meetingFairDesc => 'Subida lenta / preferible solo audio';
+	@override String get reportTitle => 'Informe de velocidad de Wmimo';
+	@override String get reportTestNode => 'Nodo de prueba';
+	@override String get reportModeProxy => 'Proxy';
+	@override String get reportModeDirect => 'Directo';
+	@override String get reportGaming => 'Juegos';
+	@override String get reportStreaming => 'Streaming';
+	@override String get reportMeeting => 'Videoconferencia';
+	@override String get reportTestTime => 'Hora de prueba';
 }
 
 // Path: loginScreen
@@ -716,15 +750,15 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get ipLessDetails => 'Contraer';
 	@override String get collapseAll => 'Contraer todos los grupos';
 	@override String get expandAll => 'Expandir todos los grupos';
-	@override String get donateTitle => '💖 Invitar un café al autor';
-	@override String get donateThankYou => 'ฅ^•ﻌ•^ฅ ¡Tu apoyo es la mayor motivación para seguir mejorando Wmimo! ~ ☕✨';
+	@override String get donateTitle => 'Apoyar a Wmimo';
+	@override String get donateThankYou => 'Wmimo es gratuito y de código abierto. Si mejora tu experiencia de red, tu apoyo ayuda a mantener su desarrollo continuo.';
 	@override String get tokenCurrency => 'Token';
 	@override String get networkChain => 'Red';
 	@override String get depositAddress => 'Dirección de depósito APTOS';
 	@override String get clickToCopy => 'Clic para copiar';
-	@override String get copyAddressBtn => 'Copiar dirección ✨';
-	@override String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ ¡Dirección copiada! ¡Muchas gracias por tu generoso apoyo!~ 💖';
-	@override String get donateTip => '💡 Consejo: Admite escaneo a través de Bybit o cualquier billetera Aptos';
+	@override String get copyAddressBtn => 'Copiar dirección';
+	@override String get donateAddressCopied => 'Dirección copiada. Gracias por tu apoyo.';
+	@override String get donateTip => 'Asegúrate de seleccionar la red APTOS antes de transferir. Compatible con Bybit y cualquier billetera Aptos.';
 	@override String get qrcodeParsing => 'Analizando código QR...';
 	@override String get qrcodeNotFound => 'No se detectó ningún código QR';
 	@override String get qrcodeSupportHint => 'Soporta QR de suscripciones, nodos y configuraciones';
@@ -923,6 +957,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get schemeDisconnectConfirm => 'Una solicitud externa desea desconectar el proxy. ¿Permitir?';
 	@override String get schemeReconnectConfirm => 'Una solicitud externa desea reconectar el proxy. ¿Permitir?';
 	@override String get tvModeTips => 'Optimizado para Android TV y control remoto: navegación fluida con cruceta, entrada emergente y borde de enfoque';
+	@override String get tapQrToEnlarge => 'Toca el código QR para ampliar';
 }
 
 // Path: permission
@@ -1411,6 +1446,39 @@ extension on TranslationsEs {
 			'SpeedTestScreen.switchToDirect' => 'Modo directo',
 			'SpeedTestScreen.testFailedNoData' => 'Error en la prueba: no se pudo conectar con el servidor.',
 			'SpeedTestScreen.activeNode' => 'Nodo activo',
+			'SpeedTestScreen.serverRegionCloudflare' => 'CDN Anycast global',
+			'SpeedTestScreen.serverRegionFast' => 'Red troncal de streaming',
+			'SpeedTestScreen.serverRegionApple' => 'Nodos perimetrales Apple / Akamai',
+			'SpeedTestScreen.serverRegionCachefly' => 'CDN troncal internacional',
+			'SpeedTestScreen.gradeS' => 'Nivel S',
+			'SpeedTestScreen.gradeSDesc' => 'Nivel eSports / ultra fluido',
+			'SpeedTestScreen.gradeA' => 'Nivel A',
+			'SpeedTestScreen.gradeADesc' => 'Estable y fluido / sin problemas',
+			'SpeedTestScreen.gradeB' => 'Nivel B',
+			'SpeedTestScreen.gradeBDesc' => 'Latencia leve / juego casual',
+			'SpeedTestScreen.gradeC' => 'Nivel C',
+			'SpeedTestScreen.gradeCDesc' => 'Latencia alta / conviene cambiar de nodo',
+			'SpeedTestScreen.stream8k' => '8K Ultra HD',
+			'SpeedTestScreen.stream8kDesc' => 'Carga instantánea / calidad sin pérdidas',
+			'SpeedTestScreen.stream4k' => '4K UHD',
+			'SpeedTestScreen.stream4kDesc' => 'Reproducción fluida / Dolby Vision',
+			'SpeedTestScreen.stream1080pDesc' => 'Full HD / reproducción continua',
+			'SpeedTestScreen.streamSd' => 'SD',
+			'SpeedTestScreen.streamSdDesc' => 'Leve almacenamiento en búfer / web básica',
+			'SpeedTestScreen.meetingExcellent' => 'Excelente',
+			'SpeedTestScreen.meetingExcellentDesc' => 'Videollamadas HD / pantalla compartida sin retraso',
+			'SpeedTestScreen.meetingGood' => 'Buena',
+			'SpeedTestScreen.meetingGoodDesc' => 'Voz y video claros y estables',
+			'SpeedTestScreen.meetingFair' => 'Regular',
+			'SpeedTestScreen.meetingFairDesc' => 'Subida lenta / preferible solo audio',
+			'SpeedTestScreen.reportTitle' => 'Informe de velocidad de Wmimo',
+			'SpeedTestScreen.reportTestNode' => 'Nodo de prueba',
+			'SpeedTestScreen.reportModeProxy' => 'Proxy',
+			'SpeedTestScreen.reportModeDirect' => 'Directo',
+			'SpeedTestScreen.reportGaming' => 'Juegos',
+			'SpeedTestScreen.reportStreaming' => 'Streaming',
+			'SpeedTestScreen.reportMeeting' => 'Videoconferencia',
+			'SpeedTestScreen.reportTestTime' => 'Hora de prueba',
 			'loginScreen.login' => 'Iniciar sesión',
 			'loginScreen.register' => 'Registrar cuenta',
 			'loginScreen.forgotPassword' => 'Olvidé mi contraseña',
@@ -1701,6 +1769,8 @@ extension on TranslationsEs {
 			'meta.fileChoose' => 'Seleccionar Archivo',
 			'meta.filePathCannotEmpty' => 'La ruta del archivo no puede estar vacía',
 			'meta.fileNotExist' => ({required Object p}) => 'El archivo no existe: ${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => 'Tipo de archivo no válido: ${p}',
 			'meta.uwpExemption' => 'Exenciones de Aislamiento de Red UWP',
 			'meta.getProfile' => 'Obtener suscripción',
@@ -1734,8 +1804,6 @@ extension on TranslationsEs {
 			'meta.daysAgo' => ({required Object p}) => 'hace ${p} días',
 			'meta.hoursAgo' => ({required Object p}) => 'hace ${p} horas',
 			'meta.lessThanOneHourAgo' => '< 1 hora',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => 'En uso',
 			'meta.remoteSubscription' => 'Suscripción remota',
 			'meta.noTrafficData' => 'Sin estadísticas de uso',
@@ -1793,15 +1861,15 @@ extension on TranslationsEs {
 			'meta.ipLessDetails' => 'Contraer',
 			'meta.collapseAll' => 'Contraer todos los grupos',
 			'meta.expandAll' => 'Expandir todos los grupos',
-			'meta.donateTitle' => '💖 Invitar un café al autor',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ ¡Tu apoyo es la mayor motivación para seguir mejorando Wmimo! ~ ☕✨',
+			'meta.donateTitle' => 'Apoyar a Wmimo',
+			'meta.donateThankYou' => 'Wmimo es gratuito y de código abierto. Si mejora tu experiencia de red, tu apoyo ayuda a mantener su desarrollo continuo.',
 			'meta.tokenCurrency' => 'Token',
 			'meta.networkChain' => 'Red',
 			'meta.depositAddress' => 'Dirección de depósito APTOS',
 			'meta.clickToCopy' => 'Clic para copiar',
-			'meta.copyAddressBtn' => 'Copiar dirección ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ ¡Dirección copiada! ¡Muchas gracias por tu generoso apoyo!~ 💖',
-			'meta.donateTip' => '💡 Consejo: Admite escaneo a través de Bybit o cualquier billetera Aptos',
+			'meta.copyAddressBtn' => 'Copiar dirección',
+			'meta.donateAddressCopied' => 'Dirección copiada. Gracias por tu apoyo.',
+			'meta.donateTip' => 'Asegúrate de seleccionar la red APTOS antes de transferir. Compatible con Bybit y cualquier billetera Aptos.',
 			'meta.qrcodeParsing' => 'Analizando código QR...',
 			'meta.qrcodeNotFound' => 'No se detectó ningún código QR',
 			'meta.qrcodeSupportHint' => 'Soporta QR de suscripciones, nodos y configuraciones',
@@ -2000,6 +2068,7 @@ extension on TranslationsEs {
 			'meta.schemeDisconnectConfirm' => 'Una solicitud externa desea desconectar el proxy. ¿Permitir?',
 			'meta.schemeReconnectConfirm' => 'Una solicitud externa desea reconectar el proxy. ¿Permitir?',
 			'meta.tvModeTips' => 'Optimizado para Android TV y control remoto: navegación fluida con cruceta, entrada emergente y borde de enfoque',
+			'meta.tapQrToEnlarge' => 'Toca el código QR para ampliar',
 			'permission.camera' => 'Cámara',
 			'permission.screen' => 'Grabación de Pantalla',
 			'permission.appQuery' => 'Obtener Lista de Aplicaciones',
@@ -2107,6 +2176,7 @@ extension on TranslationsEs {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => 'Ajustes de Atajos',
 			'hotkeys.enableGlobal' => 'Activar Atajos Globales',
 			'hotkeys.enableGlobalTip' => 'Responder a atajos incluso en segundo plano',

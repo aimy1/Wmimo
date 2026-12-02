@@ -91,6 +91,12 @@ class _LanguageSettingsScreenState
       flag: '🇪🇸',
     ),
     _LanguageOption(
+      locale: AppLocale.de,
+      nativeName: 'Deutsch',
+      englishName: 'German',
+      flag: '🇩🇪',
+    ),
+    _LanguageOption(
       locale: AppLocale.fa,
       nativeName: 'فارسی',
       englishName: 'Persian',

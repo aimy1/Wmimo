@@ -1,0 +1,4 @@
+- Improved Quick Settings Tile with silent background start and lockscreen unlock prompt before toggling
+- Fixed home-screen widgets so taps perform in-place actions (toggle, mode, node switch, refresh) instead of opening the main UI
+- Added live /traffic, /configs, and /proxies widget refresh and clearer connecting state indicators
+- Disabled Gradle dependency metadata block (dependenciesInfo) and removed stale metadata for F-Droid/IzzyOnDroid compliance

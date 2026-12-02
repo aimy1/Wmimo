@@ -67,6 +67,7 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
+		'de': 'Deutsch',
 	};
 	@override late final _Translations$hotkeys$ko hotkeys = _Translations$hotkeys$ko._(_root);
 	@override late final _Translations$chain_proxy$ko chain_proxy = _Translations$chain_proxy$ko._(_root);
@@ -319,6 +320,39 @@ class _Translations$SpeedTestScreen$ko implements Translations$SpeedTestScreen$e
 	@override String get switchToDirect => '직접 연결';
 	@override String get testFailedNoData => '속도 측정 실패: 서버에 연결할 수 없습니다.';
 	@override String get activeNode => '현재 출구 노드';
+	@override String get serverRegionCloudflare => '글로벌 Anycast CDN';
+	@override String get serverRegionFast => '스트리밍 전용 백본';
+	@override String get serverRegionApple => '글로벌 고가용성 엣지 노드';
+	@override String get serverRegionCachefly => '글로벌 백본 CDN';
+	@override String get gradeS => 'S 등급';
+	@override String get gradeSDesc => '프로 e스포츠급 / 초저지연';
+	@override String get gradeA => 'A 등급';
+	@override String get gradeADesc => '안정적이고 쾌적 / 주요 게임 원활';
+	@override String get gradeB => 'B 등급';
+	@override String get gradeBDesc => '약간의 지연 / 캐주얼 게임 적합';
+	@override String get gradeC => 'C 등급';
+	@override String get gradeCDesc => '높은 지연 / 다른 노드 전환 권장';
+	@override String get stream8k => '8K 초고화질';
+	@override String get stream8kDesc => '즉시 재생 / 무손실 화질';
+	@override String get stream4k => '4K UHD';
+	@override String get stream4kDesc => '끊김 없는 재생 / Dolby Vision';
+	@override String get stream1080pDesc => 'Full HD / 부드러운 재생';
+	@override String get streamSd => '표준 화질';
+	@override String get streamSdDesc => '약간의 버퍼링 / 일반 웹 서핑 적합';
+	@override String get meetingExcellent => '최상';
+	@override String get meetingExcellentDesc => 'HD 다자간 화상회의 / 화면 공유 지연 없음';
+	@override String get meetingGood => '양호';
+	@override String get meetingGoodDesc => '일상 음성 및 영상 통화 안정적';
+	@override String get meetingFair => '보통';
+	@override String get meetingFairDesc => '업로드 느림 / 음성 통화 권장';
+	@override String get reportTitle => 'Wmimo 속도 측정 리포트';
+	@override String get reportTestNode => '테스트 노드';
+	@override String get reportModeProxy => '프록시';
+	@override String get reportModeDirect => '직접 연결';
+	@override String get reportGaming => '게이밍';
+	@override String get reportStreaming => '스트리밍';
+	@override String get reportMeeting => '화상 회의';
+	@override String get reportTestTime => '측정 시각';
 }
 
 // Path: VersionUpdateScreen
@@ -716,15 +750,15 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get ipLessDetails => '접기';
 	@override String get collapseAll => '모든 그룹 접기';
 	@override String get expandAll => '모든 그룹 펼치기';
-	@override String get donateTitle => '💖 개발자에게 커피 한 잔 후원하기';
-	@override String get donateThankYou => 'ฅ^•ﻌ•^ฅ 여러분의 따뜻한 후원은 Wmimo를 발전시키는 가장 큰 원동력입니다 ~ ☕✨';
+	@override String get donateTitle => 'Wmimo 후원하기';
+	@override String get donateThankYou => 'Wmimo는 무료 오픈소스 프로젝트입니다. 더 쾌적한 네트워크 경험에 도움이 되었다면 지속적인 개발과 유지보수를 후원해 주세요.';
 	@override String get tokenCurrency => '토큰';
 	@override String get networkChain => '네트워크';
 	@override String get depositAddress => 'APTOS 입금 주소';
 	@override String get clickToCopy => '클릭하여 복사';
-	@override String get copyAddressBtn => '주소 복사 ✨';
-	@override String get donateAddressCopied => '( ੭ ˙ᗜ˙ )੭ 주소가 복사되었습니다! 후원해 주셔서 진심으로 감사드립니다~ 💖';
-	@override String get donateTip => '💡 팁: Bybit 또는 모든 Aptos 호환 지갑 스캔 지원';
+	@override String get copyAddressBtn => '주소 복사';
+	@override String get donateAddressCopied => '주소가 복사되었습니다. 후원해 주셔서 감사합니다.';
+	@override String get donateTip => '송금 전 네트워크가 APTOS인지 반드시 확인해 주세요. Bybit 및 모든 Aptos 호환 지갑을 지원합니다.';
 	@override String get qrcodeParsing => 'QR 코드 분석 중...';
 	@override String get qrcodeNotFound => 'QR 코드가 감지되지 않았습니다';
 	@override String get qrcodeSupportHint => '각종 구독, 노드 및 설정 QR 코드 이미지 분석 지원';
@@ -923,6 +957,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get schemeDisconnectConfirm => '외부에서 프록시 연결 해제를 요청했습니다. 허용하시겠습니까?';
 	@override String get schemeReconnectConfirm => '외부에서 프록시 재연결을 요청했습니다. 허용하시겠습니까?';
 	@override String get tvModeTips => 'Android TV 및 리모컨 최적화: 방향키 포커스 갇힘 방지, 확인 키 팝업 입력 및 고대비 포커스 테두리';
+	@override String get tapQrToEnlarge => 'QR 코드를 탭하여 확대';
 }
 
 // Path: permission
@@ -1407,6 +1442,39 @@ extension on TranslationsKo {
 			'SpeedTestScreen.switchToDirect' => '직접 연결',
 			'SpeedTestScreen.testFailedNoData' => '속도 측정 실패: 서버에 연결할 수 없습니다.',
 			'SpeedTestScreen.activeNode' => '현재 출구 노드',
+			'SpeedTestScreen.serverRegionCloudflare' => '글로벌 Anycast CDN',
+			'SpeedTestScreen.serverRegionFast' => '스트리밍 전용 백본',
+			'SpeedTestScreen.serverRegionApple' => '글로벌 고가용성 엣지 노드',
+			'SpeedTestScreen.serverRegionCachefly' => '글로벌 백본 CDN',
+			'SpeedTestScreen.gradeS' => 'S 등급',
+			'SpeedTestScreen.gradeSDesc' => '프로 e스포츠급 / 초저지연',
+			'SpeedTestScreen.gradeA' => 'A 등급',
+			'SpeedTestScreen.gradeADesc' => '안정적이고 쾌적 / 주요 게임 원활',
+			'SpeedTestScreen.gradeB' => 'B 등급',
+			'SpeedTestScreen.gradeBDesc' => '약간의 지연 / 캐주얼 게임 적합',
+			'SpeedTestScreen.gradeC' => 'C 등급',
+			'SpeedTestScreen.gradeCDesc' => '높은 지연 / 다른 노드 전환 권장',
+			'SpeedTestScreen.stream8k' => '8K 초고화질',
+			'SpeedTestScreen.stream8kDesc' => '즉시 재생 / 무손실 화질',
+			'SpeedTestScreen.stream4k' => '4K UHD',
+			'SpeedTestScreen.stream4kDesc' => '끊김 없는 재생 / Dolby Vision',
+			'SpeedTestScreen.stream1080pDesc' => 'Full HD / 부드러운 재생',
+			'SpeedTestScreen.streamSd' => '표준 화질',
+			'SpeedTestScreen.streamSdDesc' => '약간의 버퍼링 / 일반 웹 서핑 적합',
+			'SpeedTestScreen.meetingExcellent' => '최상',
+			'SpeedTestScreen.meetingExcellentDesc' => 'HD 다자간 화상회의 / 화면 공유 지연 없음',
+			'SpeedTestScreen.meetingGood' => '양호',
+			'SpeedTestScreen.meetingGoodDesc' => '일상 음성 및 영상 통화 안정적',
+			'SpeedTestScreen.meetingFair' => '보통',
+			'SpeedTestScreen.meetingFairDesc' => '업로드 느림 / 음성 통화 권장',
+			'SpeedTestScreen.reportTitle' => 'Wmimo 속도 측정 리포트',
+			'SpeedTestScreen.reportTestNode' => '테스트 노드',
+			'SpeedTestScreen.reportModeProxy' => '프록시',
+			'SpeedTestScreen.reportModeDirect' => '직접 연결',
+			'SpeedTestScreen.reportGaming' => '게이밍',
+			'SpeedTestScreen.reportStreaming' => '스트리밍',
+			'SpeedTestScreen.reportMeeting' => '화상 회의',
+			'SpeedTestScreen.reportTestTime' => '측정 시각',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '새 버전 [${p}]이 준비되었습니다',
 			'VersionUpdateScreen.update' => '업데이트를 위해 재시작',
 			'VersionUpdateScreen.cancel' => '나중에',
@@ -1701,6 +1769,8 @@ extension on TranslationsKo {
 			'meta.fileChoose' => '파일 선택',
 			'meta.filePathCannotEmpty' => '파일 경로는 비워둘 수 없습니다',
 			'meta.fileNotExist' => ({required Object p}) => '파일이 존재하지 않습니다: ${p}',
+			_ => null,
+		} ?? switch (path) {
 			'meta.fileTypeInvalid' => ({required Object p}) => '유효하지 않은 파일 형식: ${p}',
 			'meta.uwpExemption' => 'UWP 네트워크 격리 면제',
 			'meta.getProfile' => '구독 가져오기',
@@ -1734,8 +1804,6 @@ extension on TranslationsKo {
 			'meta.daysAgo' => ({required Object p}) => '${p}일 전',
 			'meta.hoursAgo' => ({required Object p}) => '${p}시간 전',
 			'meta.lessThanOneHourAgo' => '1시간 이내',
-			_ => null,
-		} ?? switch (path) {
 			'meta.inUse' => '사용 중',
 			'meta.remoteSubscription' => '원격 구독',
 			'meta.noTrafficData' => '사용량 통계 없음',
@@ -1793,15 +1861,15 @@ extension on TranslationsKo {
 			'meta.ipLessDetails' => '접기',
 			'meta.collapseAll' => '모든 그룹 접기',
 			'meta.expandAll' => '모든 그룹 펼치기',
-			'meta.donateTitle' => '💖 개발자에게 커피 한 잔 후원하기',
-			'meta.donateThankYou' => 'ฅ^•ﻌ•^ฅ 여러분의 따뜻한 후원은 Wmimo를 발전시키는 가장 큰 원동력입니다 ~ ☕✨',
+			'meta.donateTitle' => 'Wmimo 후원하기',
+			'meta.donateThankYou' => 'Wmimo는 무료 오픈소스 프로젝트입니다. 더 쾌적한 네트워크 경험에 도움이 되었다면 지속적인 개발과 유지보수를 후원해 주세요.',
 			'meta.tokenCurrency' => '토큰',
 			'meta.networkChain' => '네트워크',
 			'meta.depositAddress' => 'APTOS 입금 주소',
 			'meta.clickToCopy' => '클릭하여 복사',
-			'meta.copyAddressBtn' => '주소 복사 ✨',
-			'meta.donateAddressCopied' => '( ੭ ˙ᗜ˙ )੭ 주소가 복사되었습니다! 후원해 주셔서 진심으로 감사드립니다~ 💖',
-			'meta.donateTip' => '💡 팁: Bybit 또는 모든 Aptos 호환 지갑 스캔 지원',
+			'meta.copyAddressBtn' => '주소 복사',
+			'meta.donateAddressCopied' => '주소가 복사되었습니다. 후원해 주셔서 감사합니다.',
+			'meta.donateTip' => '송금 전 네트워크가 APTOS인지 반드시 확인해 주세요. Bybit 및 모든 Aptos 호환 지갑을 지원합니다.',
 			'meta.qrcodeParsing' => 'QR 코드 분석 중...',
 			'meta.qrcodeNotFound' => 'QR 코드가 감지되지 않았습니다',
 			'meta.qrcodeSupportHint' => '각종 구독, 노드 및 설정 QR 코드 이미지 분석 지원',
@@ -2000,6 +2068,7 @@ extension on TranslationsKo {
 			'meta.schemeDisconnectConfirm' => '외부에서 프록시 연결 해제를 요청했습니다. 허용하시겠습니까?',
 			'meta.schemeReconnectConfirm' => '외부에서 프록시 재연결을 요청했습니다. 허용하시겠습니까?',
 			'meta.tvModeTips' => 'Android TV 및 리모컨 최적화: 방향키 포커스 갇힘 방지, 확인 키 팝업 입력 및 고대비 포커스 테두리',
+			'meta.tapQrToEnlarge' => 'QR 코드를 탭하여 확대',
 			'permission.camera' => '카메라',
 			'permission.screen' => '화면 녹화',
 			'permission.appQuery' => '애플리케이션 목록 가져오기',
@@ -2107,6 +2176,7 @@ extension on TranslationsKo {
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
+			'locales.de' => 'Deutsch',
 			'hotkeys.title' => '단축키 설정',
 			'hotkeys.enableGlobal' => '글로벌 단축키 활성화',
 			'hotkeys.enableGlobalTip' => '백그라운드 또는 비활성 상태에서도 단축키가 작동합니다',

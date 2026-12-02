@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:app_installer/app_installer.dart';
 import 'package:wmimo/app/local_services/vpn_service.dart';
 import 'package:wmimo/app/modules/auto_update_manager.dart';
+import 'package:wmimo/app/utils/app_distribution.dart';
 import 'package:wmimo/app/utils/file_utils.dart';
 import 'package:wmimo/app/utils/log.dart';
 import 'package:wmimo/i18n/strings.g.dart';
@@ -246,7 +247,7 @@ class _VersionUpdateScreenState
         await launchUrl(Uri.file(installer));
         await Future.delayed(const Duration(milliseconds: 500));
         await ServicesBinding.instance.exitApplication(AppExitType.required);
-      } else if (Platform.isAndroid) {
+      } else if (Platform.isAndroid && !AppDistribution.isFdroid) {
         await AppInstaller.installApk(installer);
       } else if (Platform.isLinux) {
         if (!mounted) {

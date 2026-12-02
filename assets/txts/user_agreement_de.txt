@@ -1,0 +1,17 @@
+Willkommen bei Wmimo. Bitte lesen Sie diese Nutzungsbedingungen und Datenschutzrichtlinie sorgfältig durch, bevor Sie diese Software verwenden.
+
+1. Datenschutz & Keine Datenerhebung
+- Keine Telemetrie: Wmimo ist ein lokal arbeitender Client. Es werden keinerlei personenbezogene Daten, Browserverläufe, Netzwerkverkehr oder DNS-Abfrageprotokolle erhoben, aufgezeichnet, gespeichert, übertragen oder weitergegeben.
+- Lokale Ausführung: Alle Routing-Entscheidungen, Regelprüfungen und Proxy-Tunnel-Operationen laufen vollständig auf Ihrem lokalen Gerät, ohne über von Entwicklern betriebene Server geleitet zu werden.
+- Keine Tracker: Wmimo enthält keine Werbe-SDKs von Drittanbietern, keine kommerzielle Telemetrie und keine Tracking-Komponenten.
+
+2. Nutzungsbedingungen & Verantwortung der Nutzer
+- Rechtmäßige Nutzung: Sie verpflichten sich, diese Software ausschließlich im Einklang mit den geltenden lokalen Gesetzen und Vorschriften zu verwenden. Eine rechtswidrige oder schädliche Nutzung ist untersagt.
+- Vom Nutzer bereitgestellte Konfigurationen: Diese Software stellt lediglich ein lokales Client-Framework und eine Routing-Engine bereit. Sie bietet, vertreibt oder verkauft keine Proxy-Knoten oder Internetzugangsdienste. Nutzer sind selbst dafür verantwortlich, rechtmäßige Konfigurationsabonnements zu beziehen und zu verwalten.
+- Sicherheit von Zugangsdaten: Alle importierten Konfigurationen und Zugangsdaten werden sicher lokal auf Ihrem Gerät gespeichert. Sie sind für den Schutz Ihres Geräts und Ihrer Konfigurationen selbst verantwortlich.
+
+3. Open-Source-Lizenz & Haftungsausschluss
+- Bereitstellung „WIE BESEHEN“: Diese Software wird unter ihrer Open-Source-Lizenz ohne jegliche ausdrückliche oder stillschweigende Gewährleistung bereitgestellt.
+- Haftungsbeschränkung: Die Entwickler haften nicht für Schäden oder Verluste, die durch nicht verfügbare Drittanbieter-Knoten, Netzwerkstörungen oder rechtswidrige Nutzung durch Nutzer entstehen.
+
+Mit dem Klick auf „Zustimmen & Weiter“ bestätigen Sie, dass Sie diese Bedingungen gelesen, verstanden und akzeptiert haben. Wenn Sie nicht zustimmen, klicken Sie bitte auf „Ablehnen & Beenden“, um die Anwendung zu schließen.

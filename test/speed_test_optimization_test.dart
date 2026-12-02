@@ -139,4 +139,55 @@ void main() {
       await tester.pump(const Duration(milliseconds: 10));
     });
   });
+
+  group('SpeedtestDial Scale & Painter Tests', () {
+    test('speedToProgress aligns major stops uniformly across [0, 1]', () {
+      expect(speedToProgress(-10), 0.0);
+      expect(speedToProgress(0), 0.0);
+      expect(speedToProgress(1500), 1.0);
+
+      final segmentCount = kSpeedtestDialTicks.length - 1;
+      for (int i = 0; i < kSpeedtestDialTicks.length; i++) {
+        final expected = i / segmentCount;
+        expect(
+          speedToProgress(kSpeedtestDialTicks[i].value),
+          closeTo(expected, 1e-9),
+          reason: 'Tick ${kSpeedtestDialTicks[i].label} should map to $expected',
+        );
+      }
+
+      // 50 Mbps sits at exact 12 o'clock midpoint (0.5); 30 Mbps sits halfway between 10 (0.375) and 50 (0.5)
+      expect(speedToProgress(50.0), closeTo(0.5, 1e-9));
+      expect(speedToProgress(30.0), closeTo(0.4375, 1e-9));
+    });
+
+    testWidgets('SpeedtestDialPainter renders cleanly in light and dark modes', (tester) async {
+      for (final isDark in [false, true]) {
+        for (final p in [0.0, 0.5, 1.0, 1.2]) {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: Center(
+                  child: SizedBox(
+                    width: 270,
+                    height: 270,
+                    child: CustomPaint(
+                      painter: SpeedtestDialPainter(
+                        progress: p,
+                        color: const Color(0xFF00BCDF),
+                        isDark: isDark,
+                        phase: p > 0 ? SpeedTestPhase.download : SpeedTestPhase.idle,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+        }
+      }
+      expect(find.byType(CustomPaint), findsWidgets);
+    });
+  });
 }
