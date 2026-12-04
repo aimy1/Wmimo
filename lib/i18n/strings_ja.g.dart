@@ -1130,6 +1130,15 @@ class _Translations$hotkeys$ja implements Translations$hotkeys$en {
 	@override String get cycleMode => 'ルーティングモードの順次切り替え';
 	@override String get cycleModeTip => '順次切り替え：ルール ➔ グローバル ➔ 直接';
 	@override String get resetDefault => 'デフォルトに戻す';
+	@override String get toggleTun => 'TUN モードを切替';
+	@override String get toggleTunTip => '仮想 TUN ネットワークモードを素早くオン/オフ';
+	@override String get pressShortcut => 'キーを入力…';
+	@override String get recordHint => 'ショートカットをクリックして再設定（Esc でキャンセル、Backspace で解除）';
+	@override String get unbound => '未設定';
+	@override String conflictTip({required Object action}) => '「${action}」と重複しています';
+	@override String get modifierRequired => '修飾キー（Ctrl / Alt / Shift / ⌘）を1つ以上含めてください';
+	@override String get registerFailed => '登録失敗（他のアプリで使用中の可能性）';
+	@override String get clearShortcut => 'ショートカットを解除';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsJa {
 			'hotkeys.cycleMode' => 'ルーティングモードの順次切り替え',
 			'hotkeys.cycleModeTip' => '順次切り替え：ルール ➔ グローバル ➔ 直接',
 			'hotkeys.resetDefault' => 'デフォルトに戻す',
+			'hotkeys.toggleTun' => 'TUN モードを切替',
+			'hotkeys.toggleTunTip' => '仮想 TUN ネットワークモードを素早くオン/オフ',
+			'hotkeys.pressShortcut' => 'キーを入力…',
+			'hotkeys.recordHint' => 'ショートカットをクリックして再設定（Esc でキャンセル、Backspace で解除）',
+			'hotkeys.unbound' => '未設定',
+			'hotkeys.conflictTip' => ({required Object action}) => '「${action}」と重複しています',
+			'hotkeys.modifierRequired' => '修飾キー（Ctrl / Alt / Shift / ⌘）を1つ以上含めてください',
+			'hotkeys.registerFailed' => '登録失敗（他のアプリで使用中の可能性）',
+			'hotkeys.clearShortcut' => 'ショートカットを解除',
 			'chain_proxy.title' => 'チェーンプロキシ',
 			'chain_proxy.desc' => 'dialer-proxy で2ホップ以上のノードを連結（入口 ➔ 中継 ➔ 出口）し、低遅延とネイティブIPを両立。有効時は選択グループへ自動追加されます。',
 			'chain_proxy.add' => 'チェーンプロキシを作成',

@@ -26,22 +26,21 @@ void main() {
     );
   }
 
-  testWidgets('renders compact traffic card and updates live values', (
+  testWidgets('renders compact non-interactive traffic card and updates live values', (
     tester,
   ) async {
-    bool tapped = false;
-
     await tester.pumpWidget(
       buildSidebarHost(
-        child: SidebarTrafficCard(
+        child: const SidebarTrafficCard(
           isConnected: true,
-          onTap: () => tapped = true,
         ),
       ),
     );
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('sidebar_traffic_card')), findsOneWidget);
+    expect(find.byType(InkWell), findsNothing);
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNothing);
     expect(find.byKey(const Key('sidebar_upload_speed')), findsOneWidget);
     expect(find.byKey(const Key('sidebar_download_speed')), findsOneWidget);
     expect(find.text('0 B/s'), findsNWidgets(2));
@@ -58,9 +57,6 @@ void main() {
     expect(find.text('1.0 MB/s'), findsOneWidget);
     expect(find.text('512.0 KB'), findsOneWidget);
     expect(find.text('10.0 MB'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('sidebar_traffic_card')));
-    expect(tapped, isTrue);
 
     SidebarTrafficController.reset();
     await tester.pump();

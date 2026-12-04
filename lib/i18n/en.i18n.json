@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "Quickly turn system proxy on or off",
     "cycleMode": "Cycle Routing Mode",
     "cycleModeTip": "Cycle sequentially: Rule ➔ Global ➔ Direct",
-    "resetDefault": "Reset to Defaults"
+    "resetDefault": "Reset to Defaults",
+    "toggleTun": "Toggle TUN Mode",
+    "toggleTunTip": "Quickly turn virtual TUN adapter mode on or off",
+    "pressShortcut": "Press shortcut...",
+    "recordHint": "Click a shortcut to rebind. Press Esc to cancel, Backspace to clear.",
+    "unbound": "Not set",
+    "conflictTip": "Shortcut conflicts with \"$action\"",
+    "modifierRequired": "Include at least one modifier key (Ctrl / Alt / Shift / ⌘)",
+    "registerFailed": "Registration failed (may be in use)",
+    "clearShortcut": "Clear shortcut"
   },
   "chain_proxy": {
     "title": "Chain Proxy",

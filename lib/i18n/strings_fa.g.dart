@@ -1130,6 +1130,15 @@ class _Translations$hotkeys$fa implements Translations$hotkeys$en {
 	@override String get cycleMode => 'تغییر دوره‌ای حالت مسیریابی';
 	@override String get cycleModeTip => 'به ترتیب: قوانین ➔ سراسری ➔ مستقیم';
 	@override String get resetDefault => 'بازنشانی به پیش‌فرض';
+	@override String get toggleTun => 'تغییر وضعیت حالت TUN';
+	@override String get toggleTunTip => 'روشن یا خاموش کردن سریع رابط مجازی TUN';
+	@override String get pressShortcut => 'کلید میانبر را بزنید…';
+	@override String get recordHint => 'برای ثبت کلیک کنید (Esc لغو، Backspace پاک‌سازی)';
+	@override String get unbound => 'تنظیم نشده';
+	@override String conflictTip({required Object action}) => 'تداخل با «${action}»';
+	@override String get modifierRequired => 'حداقل یک کلید ترکیبی (Ctrl / Alt / Shift / ⌘) وارد کنید';
+	@override String get registerFailed => 'ثبت ناموفق بود (ممکن است اشغال باشد)';
+	@override String get clearShortcut => 'پاک کردن میانبر';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsFa {
 			'hotkeys.cycleMode' => 'تغییر دوره‌ای حالت مسیریابی',
 			'hotkeys.cycleModeTip' => 'به ترتیب: قوانین ➔ سراسری ➔ مستقیم',
 			'hotkeys.resetDefault' => 'بازنشانی به پیش‌فرض',
+			'hotkeys.toggleTun' => 'تغییر وضعیت حالت TUN',
+			'hotkeys.toggleTunTip' => 'روشن یا خاموش کردن سریع رابط مجازی TUN',
+			'hotkeys.pressShortcut' => 'کلید میانبر را بزنید…',
+			'hotkeys.recordHint' => 'برای ثبت کلیک کنید (Esc لغو، Backspace پاک‌سازی)',
+			'hotkeys.unbound' => 'تنظیم نشده',
+			'hotkeys.conflictTip' => ({required Object action}) => 'تداخل با «${action}»',
+			'hotkeys.modifierRequired' => 'حداقل یک کلید ترکیبی (Ctrl / Alt / Shift / ⌘) وارد کنید',
+			'hotkeys.registerFailed' => 'ثبت ناموفق بود (ممکن است اشغال باشد)',
+			'hotkeys.clearShortcut' => 'پاک کردن میانبر',
 			'chain_proxy.title' => 'پروکسی زنجیره‌ای',
 			'chain_proxy.desc' => 'متصل کردن دو گره به صورت متوالی (گره ورودی ➔ گره خروجی) برای دسترسی به تاخیر کم و رفع مسدودیت محتوا.',
 			'chain_proxy.add' => 'افزودن پروکسی زنجیره‌ای',

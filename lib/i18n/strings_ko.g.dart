@@ -1130,6 +1130,15 @@ class _Translations$hotkeys$ko implements Translations$hotkeys$en {
 	@override String get cycleMode => '라우팅 모드 순환 전환';
 	@override String get cycleModeTip => '순차 순환: 규칙 ➔ 글로벌 ➔ 직결';
 	@override String get resetDefault => '기본값 복원';
+	@override String get toggleTun => 'TUN 모드 전환';
+	@override String get toggleTunTip => '가상 TUN 어댑터 모드를 빠르게 켜거나 끕니다';
+	@override String get pressShortcut => '단축키 입력…';
+	@override String get recordHint => '단축키를 클릭하여 변경 (Esc 취소, Backspace 해제)';
+	@override String get unbound => '설정 안 됨';
+	@override String conflictTip({required Object action}) => '"${action}" 단축키와 충돌합니다';
+	@override String get modifierRequired => '최소 하나의 보조 키(Ctrl / Alt / Shift / ⌘)를 포함하세요';
+	@override String get registerFailed => '등록 실패(이미 사용 중일 수 있음)';
+	@override String get clearShortcut => '단축키 지우기';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsKo {
 			'hotkeys.cycleMode' => '라우팅 모드 순환 전환',
 			'hotkeys.cycleModeTip' => '순차 순환: 규칙 ➔ 글로벌 ➔ 직결',
 			'hotkeys.resetDefault' => '기본값 복원',
+			'hotkeys.toggleTun' => 'TUN 모드 전환',
+			'hotkeys.toggleTunTip' => '가상 TUN 어댑터 모드를 빠르게 켜거나 끕니다',
+			'hotkeys.pressShortcut' => '단축키 입력…',
+			'hotkeys.recordHint' => '단축키를 클릭하여 변경 (Esc 취소, Backspace 해제)',
+			'hotkeys.unbound' => '설정 안 됨',
+			'hotkeys.conflictTip' => ({required Object action}) => '"${action}" 단축키와 충돌합니다',
+			'hotkeys.modifierRequired' => '최소 하나의 보조 키(Ctrl / Alt / Shift / ⌘)를 포함하세요',
+			'hotkeys.registerFailed' => '등록 실패(이미 사용 중일 수 있음)',
+			'hotkeys.clearShortcut' => '단축키 지우기',
 			'chain_proxy.title' => '체인 프록시',
 			'chain_proxy.desc' => 'dialer-proxy로 2개 이상의 노드를 연결(진입 ➔ 경유 ➔ 출구)하여 낮은 지연 시간과 로컬 IP를 동시에 확보하고 선택 그룹에 자동 동기화합니다.',
 			'chain_proxy.add' => '체인 프록시 추가',

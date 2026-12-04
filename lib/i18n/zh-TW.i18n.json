@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "快速切換系統網路代理設定",
     "cycleMode": "循環切換分流模式",
     "cycleModeTip": "依序輪轉：規則 ➔ 全域 ➔ 直連",
-    "resetDefault": "恢復預設設定"
+    "resetDefault": "恢復預設設定",
+    "toggleTun": "切換 TUN 模式",
+    "toggleTunTip": "快速開啟或關閉虛擬網卡全域接管",
+    "pressShortcut": "請按下組合鍵…",
+    "recordHint": "點擊鍵帽可自訂錄製，按 Esc 取消，按 Backspace 清空",
+    "unbound": "未設定",
+    "conflictTip": "快捷鍵與「$action」衝突",
+    "modifierRequired": "請至少包含一個修飾鍵（Ctrl / Alt / Shift / ⌘）",
+    "registerFailed": "註冊失敗，可能已被佔用",
+    "clearShortcut": "清除快捷鍵"
   },
   "chain_proxy": {
     "title": "鏈式代理",

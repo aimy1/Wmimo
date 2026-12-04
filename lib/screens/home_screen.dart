@@ -996,13 +996,6 @@ class _HomeScreenState extends State<HomeScreen>
                           SidebarTrafficCard(
                             isConnected:
                                 _vpnState == FlutterVpnServiceState.connected,
-                            onTap: () {
-                              if (_currentNavIndex != 3) {
-                                setState(() {
-                                  _currentNavIndex = 3;
-                                });
-                              }
-                            },
                           ),
                           _buildSidebarFooter(context),
                         ],

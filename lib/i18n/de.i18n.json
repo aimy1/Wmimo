@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "Systemproxy schnell ein- oder ausschalten",
     "cycleMode": "Routing-Modus durchschalten",
     "cycleModeTip": "Nacheinander wechseln: Regel ➔ Global ➔ Direkt",
-    "resetDefault": "Auf Standard zurücksetzen"
+    "resetDefault": "Auf Standard zurücksetzen",
+    "toggleTun": "TUN-Modus umschalten",
+    "toggleTunTip": "Virtuellen TUN-Adapter schnell ein- oder ausschalten",
+    "pressShortcut": "Tastenkürzel drücken…",
+    "recordHint": "Zum Ändern klicken (Esc abbrechen, Rücktaste löschen)",
+    "unbound": "Nicht belegt",
+    "conflictTip": "Konflikt mit „$action“",
+    "modifierRequired": "Mindestens eine Modifikatortaste erforderlich (Ctrl / Alt / Shift / ⌘)",
+    "registerFailed": "Registrierung fehlgeschlagen (evtl. belegt)",
+    "clearShortcut": "Tastenkürzel löschen"
   },
   "chain_proxy": {
     "title": "Ketten-Proxy",

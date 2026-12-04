@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "تغییر سریع تنظیمات پروکسی شبکه سیستم",
     "cycleMode": "تغییر دوره‌ای حالت مسیریابی",
     "cycleModeTip": "به ترتیب: قوانین ➔ سراسری ➔ مستقیم",
-    "resetDefault": "بازنشانی به پیش‌فرض"
+    "resetDefault": "بازنشانی به پیش‌فرض",
+    "toggleTun": "تغییر وضعیت حالت TUN",
+    "toggleTunTip": "روشن یا خاموش کردن سریع رابط مجازی TUN",
+    "pressShortcut": "کلید میانبر را بزنید…",
+    "recordHint": "برای ثبت کلیک کنید (Esc لغو، Backspace پاک‌سازی)",
+    "unbound": "تنظیم نشده",
+    "conflictTip": "تداخل با «$action»",
+    "modifierRequired": "حداقل یک کلید ترکیبی (Ctrl / Alt / Shift / ⌘) وارد کنید",
+    "registerFailed": "ثبت ناموفق بود (ممکن است اشغال باشد)",
+    "clearShortcut": "پاک کردن میانبر"
   },
   "chain_proxy": {
     "title": "پروکسی زنجیره‌ای",

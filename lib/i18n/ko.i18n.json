@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "시스템 네트워크 프록시 설정을 빠르게 전환",
     "cycleMode": "라우팅 모드 순환 전환",
     "cycleModeTip": "순차 순환: 규칙 ➔ 글로벌 ➔ 직결",
-    "resetDefault": "기본값 복원"
+    "resetDefault": "기본값 복원",
+    "toggleTun": "TUN 모드 전환",
+    "toggleTunTip": "가상 TUN 어댑터 모드를 빠르게 켜거나 끕니다",
+    "pressShortcut": "단축키 입력…",
+    "recordHint": "단축키를 클릭하여 변경 (Esc 취소, Backspace 해제)",
+    "unbound": "설정 안 됨",
+    "conflictTip": "\"$action\" 단축키와 충돌합니다",
+    "modifierRequired": "최소 하나의 보조 키(Ctrl / Alt / Shift / ⌘)를 포함하세요",
+    "registerFailed": "등록 실패(이미 사용 중일 수 있음)",
+    "clearShortcut": "단축키 지우기"
   },
   "chain_proxy": {
     "title": "체인 프록시",

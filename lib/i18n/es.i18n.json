@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "Activar o desactivar rápidamente el proxy del sistema",
     "cycleMode": "Alternar Modo de Enrutamiento",
     "cycleModeTip": "Secuencia: Regla ➔ Global ➔ Directo",
-    "resetDefault": "Restablecer por Defecto"
+    "resetDefault": "Restablecer por Defecto",
+    "toggleTun": "Alternar modo TUN",
+    "toggleTunTip": "Activa o desactiva rápidamente el adaptador virtual TUN",
+    "pressShortcut": "Pulsa el atajo…",
+    "recordHint": "Haz clic para grabar un atajo (Esc cancela, Backspace borra)",
+    "unbound": "Sin asignar",
+    "conflictTip": "Conflicto con \"$action\"",
+    "modifierRequired": "Incluye al menos una tecla modificadora (Ctrl / Alt / Shift / ⌘)",
+    "registerFailed": "Error al registrar (puede estar en uso)",
+    "clearShortcut": "Borrar atajo"
   },
   "chain_proxy": {
     "title": "Proxy en cadena",

@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "システムネットワークプロキシ設定を素早く切り替え",
     "cycleMode": "ルーティングモードの順次切り替え",
     "cycleModeTip": "順次切り替え：ルール ➔ グローバル ➔ 直接",
-    "resetDefault": "デフォルトに戻す"
+    "resetDefault": "デフォルトに戻す",
+    "toggleTun": "TUN モードを切替",
+    "toggleTunTip": "仮想 TUN ネットワークモードを素早くオン/オフ",
+    "pressShortcut": "キーを入力…",
+    "recordHint": "ショートカットをクリックして再設定（Esc でキャンセル、Backspace で解除）",
+    "unbound": "未設定",
+    "conflictTip": "「$action」と重複しています",
+    "modifierRequired": "修飾キー（Ctrl / Alt / Shift / ⌘）を1つ以上含めてください",
+    "registerFailed": "登録失敗（他のアプリで使用中の可能性）",
+    "clearShortcut": "ショートカットを解除"
   },
   "chain_proxy": {
     "title": "チェーンプロキシ",

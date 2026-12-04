@@ -13,9 +13,9 @@ RepoType: git
 Repo: https://github.com/aimy1/Wmimo.git
 
 Builds:
-  - versionName: 1.4.5
-    versionCode: 1531
-    commit: v1.4.5.1531
+  - versionName: 1.4.6
+    versionCode: 1532
+    commit: v1.4.6.1532
     output: build/app/outputs/apk/fdroid/release/app-fdroid-arm64-v8a-release-unsigned.apk
     srclibs:
       - flutter@3.47.9

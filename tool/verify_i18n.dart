@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 void main() {
-  const locales = ['ar', 'en', 'es', 'fa', 'ja', 'ko', 'ru', 'zh-CN', 'zh-TW'];
+  const locales = ['ar', 'de', 'en', 'es', 'fa', 'ja', 'ko', 'ru', 'zh-CN', 'zh-TW'];
   final Map<String, Map<String, String>> flattenedKeyMaps = {};
 
   Map<String, String> flattenMap(Map<String, dynamic> source, [String prefix = '']) {

@@ -15,6 +15,7 @@ import 'package:wmimo/app/modules/profile_manager.dart';
 import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/screens/rules_screen.dart';
 import 'package:wmimo/screens/logs_screen.dart';
+import 'package:wmimo/app/utils/app_hotkey_manager.dart';
 import 'package:wmimo/app/utils/app_lifecycle_state_notify.dart';
 import 'package:wmimo/app/utils/app_scheme_actions.dart';
 import 'package:wmimo/app/utils/home_widget_service.dart';
@@ -155,6 +156,7 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
     Biz.onEventProxySelected.add(_onProxySelectedEvent);
     SettingManager.onSideBySideLayoutChanged.add(_onLayoutChangedEvent);
     SettingManager.onHomeCardsChanged.add(_onLayoutChangedEvent);
+    AppHotkeyManager.stateChangeTick.addListener(_onLayoutChangedEvent);
     _updateProxyNow();
   }
 
@@ -200,6 +202,7 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
     Biz.onEventProxySelected.remove(_onProxySelectedEvent);
     SettingManager.onSideBySideLayoutChanged.remove(_onLayoutChangedEvent);
     SettingManager.onHomeCardsChanged.remove(_onLayoutChangedEvent);
+    AppHotkeyManager.stateChangeTick.removeListener(_onLayoutChangedEvent);
     VPNService.onEventStateChanged.remove(_onStateChanged);
     AppLifecycleStateNofity.onStateResumed(hashCode, null);
     AppLifecycleStateNofity.onStatePaused(hashCode, null);

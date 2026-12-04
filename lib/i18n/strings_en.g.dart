@@ -2930,6 +2930,33 @@ class Translations$hotkeys$en {
 
 	/// en: 'Reset to Defaults'
 	String get resetDefault => 'Reset to Defaults';
+
+	/// en: 'Toggle TUN Mode'
+	String get toggleTun => 'Toggle TUN Mode';
+
+	/// en: 'Quickly turn virtual TUN adapter mode on or off'
+	String get toggleTunTip => 'Quickly turn virtual TUN adapter mode on or off';
+
+	/// en: 'Press shortcut...'
+	String get pressShortcut => 'Press shortcut...';
+
+	/// en: 'Click a shortcut to rebind. Press Esc to cancel, Backspace to clear.'
+	String get recordHint => 'Click a shortcut to rebind. Press Esc to cancel, Backspace to clear.';
+
+	/// en: 'Not set'
+	String get unbound => 'Not set';
+
+	/// en: 'Shortcut conflicts with "$action"'
+	String conflictTip({required Object action}) => 'Shortcut conflicts with "${action}"';
+
+	/// en: 'Include at least one modifier key (Ctrl / Alt / Shift / ⌘)'
+	String get modifierRequired => 'Include at least one modifier key (Ctrl / Alt / Shift / ⌘)';
+
+	/// en: 'Registration failed (may be in use)'
+	String get registerFailed => 'Registration failed (may be in use)';
+
+	/// en: 'Clear shortcut'
+	String get clearShortcut => 'Clear shortcut';
 }
 
 // Path: chain_proxy
@@ -4171,6 +4198,15 @@ extension on Translations {
 			'hotkeys.cycleMode' => 'Cycle Routing Mode',
 			'hotkeys.cycleModeTip' => 'Cycle sequentially: Rule ➔ Global ➔ Direct',
 			'hotkeys.resetDefault' => 'Reset to Defaults',
+			'hotkeys.toggleTun' => 'Toggle TUN Mode',
+			'hotkeys.toggleTunTip' => 'Quickly turn virtual TUN adapter mode on or off',
+			'hotkeys.pressShortcut' => 'Press shortcut...',
+			'hotkeys.recordHint' => 'Click a shortcut to rebind. Press Esc to cancel, Backspace to clear.',
+			'hotkeys.unbound' => 'Not set',
+			'hotkeys.conflictTip' => ({required Object action}) => 'Shortcut conflicts with "${action}"',
+			'hotkeys.modifierRequired' => 'Include at least one modifier key (Ctrl / Alt / Shift / ⌘)',
+			'hotkeys.registerFailed' => 'Registration failed (may be in use)',
+			'hotkeys.clearShortcut' => 'Clear shortcut',
 			'chain_proxy.title' => 'Chain Proxy',
 			'chain_proxy.desc' => 'Cascade 2+ nodes (Entry Relay ➔ Transit ➔ Exit) via dialer-proxy to combine low latency with residential IP unlocking, and auto-sync into selector groups.',
 			'chain_proxy.add' => 'New Chain Proxy',

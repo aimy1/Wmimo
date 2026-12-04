@@ -498,26 +498,46 @@ jobs:
             fi
           fi
           
-          if [ -f "build/app/outputs/flutter-apk/app-standard-arm64-v8a-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-standard-arm64-v8a-release.apk dist/Wmimo-Android-arm64-v8a-$TAG.apk
-          elif [ -f "build/app/outputs/flutter-apk/app-arm64-v8a-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk dist/Wmimo-Android-arm64-v8a-$TAG.apk
-          fi
-          if [ -f "build/app/outputs/flutter-apk/app-standard-armeabi-v7a-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-standard-armeabi-v7a-release.apk dist/Wmimo-Android-armeabi-v7a-$TAG.apk
-          elif [ -f "build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk dist/Wmimo-Android-armeabi-v7a-$TAG.apk
-          fi
-          if [ -f "build/app/outputs/flutter-apk/app-standard-x86_64-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-standard-x86_64-release.apk dist/Wmimo-Android-x86_64-$TAG.apk
-          elif [ -f "build/app/outputs/flutter-apk/app-x86_64-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-x86_64-release.apk dist/Wmimo-Android-x86_64-$TAG.apk
-          fi
-          if [ -f "build/app/outputs/flutter-apk/app-standard-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-standard-release.apk dist/Wmimo-Android-universal-$TAG.apk
-          elif [ -f "build/app/outputs/flutter-apk/app-release.apk" ]; then
-            cp build/app/outputs/flutter-apk/app-release.apk dist/Wmimo-Android-universal-$TAG.apk
-          fi
+          echo "=== Available APKs in build/app/outputs ==="
+          find build/app/outputs -name "*.apk" -ls || true
+
+          copy_first_existing() {
+            local dest="$1"
+            shift
+            for src in "$@"; do
+              if [ -f "$src" ]; then
+                cp "$src" "$dest"
+                echo "Copied $src -> $dest"
+                return 0
+              fi
+            done
+            echo "Error: Missing expected APK for $dest (checked: $*)" >&2
+            return 1
+          }
+
+          copy_first_existing "dist/Wmimo-Android-arm64-v8a-$TAG.apk" \
+            "build/app/outputs/flutter-apk/app-arm64-v8a-standard-release.apk" \
+            "build/app/outputs/flutter-apk/app-standard-arm64-v8a-release.apk" \
+            "build/app/outputs/apk/standard/release/app-standard-arm64-v8a-release.apk" \
+            "build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+
+          copy_first_existing "dist/Wmimo-Android-armeabi-v7a-$TAG.apk" \
+            "build/app/outputs/flutter-apk/app-armeabi-v7a-standard-release.apk" \
+            "build/app/outputs/flutter-apk/app-standard-armeabi-v7a-release.apk" \
+            "build/app/outputs/apk/standard/release/app-standard-armeabi-v7a-release.apk" \
+            "build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk"
+
+          copy_first_existing "dist/Wmimo-Android-x86_64-$TAG.apk" \
+            "build/app/outputs/flutter-apk/app-x86_64-standard-release.apk" \
+            "build/app/outputs/flutter-apk/app-standard-x86_64-release.apk" \
+            "build/app/outputs/apk/standard/release/app-standard-x86_64-release.apk" \
+            "build/app/outputs/flutter-apk/app-x86_64-release.apk"
+
+          copy_first_existing "dist/Wmimo-Android-universal-$TAG.apk" \
+            "build/app/outputs/flutter-apk/app-standard-release.apk" \
+            "build/app/outputs/apk/standard/release/app-standard-universal-release.apk" \
+            "build/app/outputs/flutter-apk/app-release.apk"
+
           ls -la dist/
 
       - name: Upload Android Artifact

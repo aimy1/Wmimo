@@ -33,23 +33,24 @@ Wmimo uses a zero-block asynchronous architecture that offloads large YAML subsc
 
 ## 2. Internationalization (i18n) Completeness Matrix
 
-Wmimo provides native localization across 9 languages. Language files are validated by automated integrity tests ([`test/i18n_integrity_test.dart`](../test/i18n_integrity_test.dart)) and verification tooling ([`tool/verify_i18n.dart`](../tool/verify_i18n.dart)) to guarantee 0 missing keys and placeholder consistency.
+Wmimo provides native localization across 10 languages. Language files are validated by automated integrity tests ([`test/i18n_integrity_test.dart`](../test/i18n_integrity_test.dart)) and verification tooling ([`tool/verify_i18n.dart`](../tool/verify_i18n.dart)) to guarantee 0 missing keys and placeholder consistency.
 
 ### Completeness Audit
 
 | Locale | Language | JSON File | Total Key Count | Missing Keys | Placeholder Parity | Completeness |
 |:---|:---|:---|:---|:---|:---|:---|
-| `zh-CN` | 简体中文 (Baseline) | `lib/i18n/zh-CN.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `en` | English | `lib/i18n/en.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `zh-TW` | 繁體中文 | `lib/i18n/zh-TW.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `ja` | 日本語 | `lib/i18n/ja.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `ko` | 한국어 | `lib/i18n/ko.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `ru` | Русский | `lib/i18n/ru.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `es` | Español | `lib/i18n/es.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `ar` | العربية | `lib/i18n/ar.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
-| `fa` | فارسی | `lib/i18n/fa.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
+| `zh-CN` | 简体中文 (Baseline) | `lib/i18n/zh-CN.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `en` | English | `lib/i18n/en.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `zh-TW` | 繁體中文 | `lib/i18n/zh-TW.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `ja` | 日本語 | `lib/i18n/ja.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `ko` | 한국어 | `lib/i18n/ko.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `ru` | Русский | `lib/i18n/ru.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `es` | Español | `lib/i18n/es.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `de` | Deutsch | `lib/i18n/de.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `ar` | العربية | `lib/i18n/ar.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
+| `fa` | فارسی | `lib/i18n/fa.i18n.json` | 1007 | 0 | 100.0% | **100.0%** |
 
-*Audit result: 9/9 languages achieve 100.0% key coverage parity with 0 missing translation entries.*
+*Audit result: 10/10 languages achieve 100.0% key coverage parity with 0 missing translation entries.*
 
 ---
 

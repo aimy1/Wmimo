@@ -70,13 +70,11 @@ class SidebarTrafficController {
 class SidebarTrafficCard extends StatelessWidget {
   final ValueListenable<SidebarTrafficSnapshot>? listenable;
   final bool isConnected;
-  final VoidCallback? onTap;
 
   const SidebarTrafficCard({
     super.key,
     this.listenable,
     required this.isConnected,
-    this.onTap,
   });
 
   String _formatSpeed(num bytesPerSec) {
@@ -93,123 +91,100 @@ class SidebarTrafficCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final onSurface = theme.colorScheme.onSurface;
-    final cardBg = isDark
-        ? ThemeDefine.kColorDarkCard
-        : const Color(0xFFE2E8F0).withValues(alpha: 0.45);
-    final borderColor = isDark
+    final dividerColor = isDark
         ? ThemeDefine.kColorDarkBorder
-        : theme.dividerColor.withValues(alpha: 0.4);
+        : theme.dividerColor.withValues(alpha: 0.45);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
-      child: Material(
-        color: cardBg,
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          key: const Key('sidebar_traffic_card'),
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(11, 10, 11, 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: borderColor, width: 0.8),
-            ),
-            child: ValueListenableBuilder<SidebarTrafficSnapshot>(
-              valueListenable: listenable ?? SidebarTrafficController.notifier,
-              builder: (context, data, _) {
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Header row
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.swap_vert_rounded,
-                          size: 13.5,
-                          color: isConnected
-                              ? ThemeDefine.kColorBlue
-                              : onSurface.withValues(alpha: 0.45),
-                        ),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: Text(
-                            tcontext.meta.trafficStats,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: onSurface.withValues(alpha: 0.62),
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 14,
-                          color: onSurface.withValues(alpha: 0.35),
-                        ),
-                      ],
+      key: const Key('sidebar_traffic_card'),
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+      child: ValueListenableBuilder<SidebarTrafficSnapshot>(
+        valueListenable: listenable ?? SidebarTrafficController.notifier,
+        builder: (context, data, _) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Divider(
+                height: 1,
+                thickness: 0.8,
+                color: dividerColor,
+              ),
+              const SizedBox(height: 10),
+              // Header row
+              Row(
+                children: [
+                  Icon(
+                    Icons.swap_vert_rounded,
+                    size: 13.5,
+                    color: isConnected
+                        ? ThemeDefine.kColorBlue
+                        : onSurface.withValues(alpha: 0.45),
+                  ),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      tcontext.meta.trafficStats,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: onSurface.withValues(alpha: 0.56),
+                      ),
                     ),
-                    const SizedBox(height: 9),
-                    // Real-time Upload & Download Speed
-                    _buildSpeedRow(
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              // Real-time Upload & Download Speed
+              _buildSpeedRow(
+                context,
+                icon: Icons.arrow_upward_rounded,
+                accentColor: ThemeDefine.kColorAmber,
+                label: tcontext.meta.realtimeUpload,
+                value: _formatSpeed(data.uploadSpeed),
+                valueKey: const Key('sidebar_upload_speed'),
+              ),
+              const SizedBox(height: 5),
+              _buildSpeedRow(
+                context,
+                icon: Icons.arrow_downward_rounded,
+                accentColor: ThemeDefine.kColorBlue,
+                label: tcontext.meta.realtimeDownload,
+                value: _formatSpeed(data.downloadSpeed),
+                valueKey: const Key('sidebar_download_speed'),
+              ),
+              const SizedBox(height: 7),
+              // Cumulative Session Totals
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildTotalCell(
                       context,
-                      icon: Icons.arrow_upward_rounded,
+                      icon: Icons.north_rounded,
                       accentColor: ThemeDefine.kColorAmber,
-                      label: tcontext.meta.realtimeUpload,
-                      value: _formatSpeed(data.uploadSpeed),
-                      valueKey: const Key('sidebar_upload_speed'),
+                      tooltip: tcontext.meta.sessionUpload,
+                      value: _formatTotal(data.uploadTotal),
+                      valueKey: const Key('sidebar_upload_total'),
                     ),
-                    const SizedBox(height: 5),
-                    _buildSpeedRow(
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: _buildTotalCell(
                       context,
-                      icon: Icons.arrow_downward_rounded,
+                      icon: Icons.south_rounded,
                       accentColor: ThemeDefine.kColorBlue,
-                      label: tcontext.meta.realtimeDownload,
-                      value: _formatSpeed(data.downloadSpeed),
-                      valueKey: const Key('sidebar_download_speed'),
+                      tooltip: tcontext.meta.sessionDownload,
+                      value: _formatTotal(data.downloadTotal),
+                      valueKey: const Key('sidebar_download_total'),
                     ),
-                    const SizedBox(height: 8),
-                    Divider(
-                      height: 1,
-                      thickness: 0.8,
-                      color: borderColor.withValues(alpha: isDark ? 0.7 : 0.8),
-                    ),
-                    const SizedBox(height: 8),
-                    // Cumulative Session Totals
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildTotalCell(
-                            context,
-                            icon: Icons.north_rounded,
-                            accentColor: ThemeDefine.kColorAmber,
-                            tooltip: tcontext.meta.sessionUpload,
-                            value: _formatTotal(data.uploadTotal),
-                            valueKey: const Key('sidebar_upload_total'),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: _buildTotalCell(
-                            context,
-                            icon: Icons.south_rounded,
-                            accentColor: ThemeDefine.kColorBlue,
-                            tooltip: tcontext.meta.sessionDownload,
-                            value: _formatTotal(data.downloadTotal),
-                            valueKey: const Key('sidebar_download_total'),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
+                  ),
+                ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -87,31 +87,38 @@ void main() {
       );
     });
 
-    test('Platform modifier keys mapping', () {
-      if (Platform.isMacOS) {
-        expect(AppHotkeyManager.primaryModifier, equals(HotKeyModifier.meta));
-      } else {
-        expect(AppHotkeyManager.primaryModifier, equals(HotKeyModifier.control));
-      }
-      expect(AppHotkeyManager.secondaryModifier, equals(HotKeyModifier.shift));
-      expect(
-        AppHotkeyManager.defaultModifiers,
-        containsAll([AppHotkeyManager.primaryModifier, HotKeyModifier.shift]),
+    test('Platform default modifier keys mapping', () {
+      final mods = AppHotkeyManager.toHotKeyModifiers(
+        AppHotkeyManager.defaultModifierNames(),
       );
+      if (Platform.isMacOS) {
+        expect(mods, containsAll([HotKeyModifier.meta, HotKeyModifier.alt]));
+      } else {
+        expect(mods, containsAll([HotKeyModifier.control, HotKeyModifier.alt]));
+      }
     });
 
-    test('Hotkey instances configuration and system scope', () {
-      expect(AppHotkeyManager.hotkeyToggleWindow.key, equals(PhysicalKeyboardKey.keyW));
-      expect(AppHotkeyManager.hotkeyToggleWindow.scope, equals(HotKeyScope.system));
-
-      expect(AppHotkeyManager.hotkeyToggleProxy.key, equals(PhysicalKeyboardKey.keyC));
-      expect(AppHotkeyManager.hotkeyToggleProxy.scope, equals(HotKeyScope.system));
-
-      expect(AppHotkeyManager.hotkeyToggleSystemProxy.key, equals(PhysicalKeyboardKey.keyS));
-      expect(AppHotkeyManager.hotkeyToggleSystemProxy.scope, equals(HotKeyScope.system));
-
-      expect(AppHotkeyManager.hotkeyCycleMode.key, equals(PhysicalKeyboardKey.keyM));
-      expect(AppHotkeyManager.hotkeyCycleMode.scope, equals(HotKeyScope.system));
+    test('Default hotkey bindings cover all 5 actions', () {
+      expect(
+        AppHotkeyManager.defaultBinding(HotkeyActionId.toggleWindow).keyId,
+        equals(PhysicalKeyboardKey.keyW.usbHidUsage),
+      );
+      expect(
+        AppHotkeyManager.defaultBinding(HotkeyActionId.toggleProxy).keyId,
+        equals(PhysicalKeyboardKey.keyC.usbHidUsage),
+      );
+      expect(
+        AppHotkeyManager.defaultBinding(HotkeyActionId.toggleSystemProxy).keyId,
+        equals(PhysicalKeyboardKey.keyS.usbHidUsage),
+      );
+      expect(
+        AppHotkeyManager.defaultBinding(HotkeyActionId.toggleTun).keyId,
+        equals(PhysicalKeyboardKey.keyT.usbHidUsage),
+      );
+      expect(
+        AppHotkeyManager.defaultBinding(HotkeyActionId.cycleProxyMode).keyId,
+        equals(PhysicalKeyboardKey.keyM.usbHidUsage),
+      );
     });
   });
 }

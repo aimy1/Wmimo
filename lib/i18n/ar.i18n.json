@@ -969,7 +969,16 @@
     "toggleSystemProxyTip": "تشغيل أو إيقاف وكيل النظام بسرعة",
     "cycleMode": "تبديل وضع التوجيه دورياً",
     "cycleModeTip": "التبديل بالترتيب: القواعد ➔ عام ➔ مباشر",
-    "resetDefault": "استعادة الإعدادات الافتراضية"
+    "resetDefault": "استعادة الإعدادات الافتراضية",
+    "toggleTun": "تبديل وضع TUN",
+    "toggleTunTip": "تشغيل أو إيقاف محول TUN الافتراضي بسرعة",
+    "pressShortcut": "اضغط الاختصار…",
+    "recordHint": "انقر لتسجيل اختصار جديد (Esc للإلغاء، Backspace للمسح)",
+    "unbound": "غير محدد",
+    "conflictTip": "تعارض مع «$action»",
+    "modifierRequired": "يرجى تضمين مفتاح تعديل واحد على الأقل (Ctrl / Alt / Shift / ⌘)",
+    "registerFailed": "فشل التسجيل (قد يكون مستخدماً)",
+    "clearShortcut": "مسح الاختصار"
   },
   "chain_proxy": {
     "title": "بروكسي متسلسل",

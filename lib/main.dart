@@ -16,6 +16,7 @@ import 'package:wmimo/app/modules/profile_manager.dart';
 import 'package:wmimo/app/modules/remote_config_manager.dart';
 import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/app/utils/app_args.dart';
+import 'package:wmimo/app/utils/app_hotkey_manager.dart';
 import 'package:wmimo/app/utils/app_lifecycle_state_notify.dart';
 import 'package:wmimo/app/utils/app_utils.dart';
 import 'package:wmimo/app/utils/device_utils.dart';
@@ -349,6 +350,7 @@ class MyAppState extends State<MyApp>
       windowManager.addListener(this);
       windowManager.setPreventClose(true);
       trayManager.addListener(this);
+      AppHotkeyManager.stateChangeTick.addListener(_onHotkeyStateChanged);
       _setTray(true, false, true);
     }
     if (Platform.isMacOS) {
@@ -394,12 +396,18 @@ class MyAppState extends State<MyApp>
     AppLifecycleStateNofity.uninit();
     WidgetsBinding.instance.removeObserver(this);
     if (PlatformUtils.isPC()) {
+      AppHotkeyManager.stateChangeTick.removeListener(_onHotkeyStateChanged);
       windowManager.removeListener(this);
       trayManager.removeListener(this);
       trayManager.destroy();
     }
 
     super.dispose();
+  }
+
+  void _onHotkeyStateChanged() {
+    if (!mounted) return;
+    _setTrayMenu(_trayGrey);
   }
 
   @override

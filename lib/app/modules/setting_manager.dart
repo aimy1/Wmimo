@@ -248,27 +248,94 @@ class SettingConfigItemWindowState {
   }
 }
 
+class HotkeyBindingSpec {
+  final int keyId;
+  final List<String> modifiers;
+
+  const HotkeyBindingSpec({
+    required this.keyId,
+    required this.modifiers,
+  });
+
+  static const HotkeyBindingSpec empty = HotkeyBindingSpec(
+    keyId: 0,
+    modifiers: [],
+  );
+
+  bool get isEmpty => keyId == 0;
+
+  static const List<String> kCanonicalModifierOrder = [
+    'control',
+    'alt',
+    'shift',
+    'meta',
+  ];
+
+  static List<String> normalizeModifiers(Iterable<String> raw) {
+    final set = raw.map((e) => e.toLowerCase()).toSet();
+    return kCanonicalModifierOrder.where(set.contains).toList(growable: false);
+  }
+
+  String get signature {
+    if (isEmpty) return '';
+    return '${normalizeModifiers(modifiers).join("+")}+$keyId';
+  }
+
+  Map<String, dynamic> toJson() => {
+    'key_id': keyId,
+    'modifiers': normalizeModifiers(modifiers),
+  };
+
+  factory HotkeyBindingSpec.fromJson(dynamic raw) {
+    if (raw is HotkeyBindingSpec) return raw;
+    if (raw is Map) {
+      final keyId = (raw['key_id'] as num?)?.toInt() ?? 0;
+      final modsRaw = raw['modifiers'];
+      final mods = modsRaw is List
+          ? normalizeModifiers(modsRaw.map((e) => e.toString()))
+          : const <String>[];
+      return HotkeyBindingSpec(keyId: keyId, modifiers: mods);
+    }
+    return empty;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is HotkeyBindingSpec && other.signature == signature;
+  }
+
+  @override
+  int get hashCode => signature.hashCode;
+}
+
 class SettingConfigItemHotkeys {
   bool enabled;
   bool toggleWindow;
   bool toggleProxy;
   bool toggleSystemProxy;
+  bool toggleTun;
   bool cycleProxyMode;
+  Map<String, HotkeyBindingSpec> customBindings;
 
   SettingConfigItemHotkeys({
     this.enabled = true,
     this.toggleWindow = true,
     this.toggleProxy = true,
     this.toggleSystemProxy = true,
+    this.toggleTun = true,
     this.cycleProxyMode = true,
-  });
+    Map<String, HotkeyBindingSpec>? customBindings,
+  }) : customBindings = customBindings ?? {};
 
   Map<String, dynamic> toJson() => {
     'enabled': enabled,
     'toggle_window': toggleWindow,
     'toggle_proxy': toggleProxy,
     'toggle_system_proxy': toggleSystemProxy,
+    'toggle_tun': toggleTun,
     'cycle_proxy_mode': cycleProxyMode,
+    'custom_bindings': customBindings.map((k, v) => MapEntry(k, v.toJson())),
   };
 
   void fromJson(Map<String, dynamic>? map) {
@@ -277,7 +344,25 @@ class SettingConfigItemHotkeys {
     toggleWindow = map['toggle_window'] ?? true;
     toggleProxy = map['toggle_proxy'] ?? true;
     toggleSystemProxy = map['toggle_system_proxy'] ?? true;
+    toggleTun = map['toggle_tun'] ?? true;
     cycleProxyMode = map['cycle_proxy_mode'] ?? true;
+    customBindings = {};
+    final rawBindings = map['custom_bindings'];
+    if (rawBindings is Map) {
+      rawBindings.forEach((key, value) {
+        customBindings[key.toString()] = HotkeyBindingSpec.fromJson(value);
+      });
+    }
+  }
+
+  void resetToDefaults() {
+    enabled = true;
+    toggleWindow = true;
+    toggleProxy = true;
+    toggleSystemProxy = true;
+    toggleTun = true;
+    cycleProxyMode = true;
+    customBindings.clear();
   }
 
   factory SettingConfigItemHotkeys.fromJson(dynamic map) {

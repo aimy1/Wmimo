@@ -1,0 +1,4 @@
+- Fixed Android release workflow split-ABI APK packaging (all 4 APKs: arm64-v8a, armeabi-v7a, x86_64, universal)
+- Refactored Global Hotkeys module with custom inline keybinding recorder, low-conflict defaults, Toggle TUN action, conflict/failure alerts, and live Home/Tray sync
+- Refined desktop sidebar live traffic panel to a clean borderless display
+- Completed 10-language i18n parity (1,007 keys across all 10 locales)

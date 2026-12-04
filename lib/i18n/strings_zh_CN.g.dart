@@ -1130,6 +1130,15 @@ class Translations$hotkeys$zh_CN implements Translations$hotkeys$en {
 	@override String get cycleMode => '循环切换分流模式';
 	@override String get cycleModeTip => '按序轮转：规则 ➔ 全局 ➔ 直连';
 	@override String get resetDefault => '恢复默认设置';
+	@override String get toggleTun => '切换 TUN 模式';
+	@override String get toggleTunTip => '快速开启或关闭虚拟网卡全局接管';
+	@override String get pressShortcut => '请按下组合键…';
+	@override String get recordHint => '点击键帽可自定义录制，按 Esc 取消，按 Backspace 清空';
+	@override String get unbound => '未设置';
+	@override String conflictTip({required Object action}) => '快捷键与「${action}」冲突';
+	@override String get modifierRequired => '请至少包含一个修饰键（Ctrl / Alt / Shift / ⌘）';
+	@override String get registerFailed => '注册失败，可能已被占用';
+	@override String get clearShortcut => '清除快捷键';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsZhCn {
 			'hotkeys.cycleMode' => '循环切换分流模式',
 			'hotkeys.cycleModeTip' => '按序轮转：规则 ➔ 全局 ➔ 直连',
 			'hotkeys.resetDefault' => '恢复默认设置',
+			'hotkeys.toggleTun' => '切换 TUN 模式',
+			'hotkeys.toggleTunTip' => '快速开启或关闭虚拟网卡全局接管',
+			'hotkeys.pressShortcut' => '请按下组合键…',
+			'hotkeys.recordHint' => '点击键帽可自定义录制，按 Esc 取消，按 Backspace 清空',
+			'hotkeys.unbound' => '未设置',
+			'hotkeys.conflictTip' => ({required Object action}) => '快捷键与「${action}」冲突',
+			'hotkeys.modifierRequired' => '请至少包含一个修饰键（Ctrl / Alt / Shift / ⌘）',
+			'hotkeys.registerFailed' => '注册失败，可能已被占用',
+			'hotkeys.clearShortcut' => '清除快捷键',
 			'chain_proxy.title' => '链式代理',
 			'chain_proxy.desc' => '通过 dialer-proxy 将 2 跳及以上节点级联转发（前置入口 ➔ 中转 ➔ 落地出口），兼顾低延迟与原生 IP 解锁，开启后自动注入主选择策略组。',
 			'chain_proxy.add' => '新建链式代理',

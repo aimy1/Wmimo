@@ -1130,6 +1130,15 @@ class _Translations$hotkeys$ru implements Translations$hotkeys$en {
 	@override String get cycleMode => 'Циклическое переключение режима';
 	@override String get cycleModeTip => 'Последовательно: Правила ➔ Глобальный ➔ Прямой';
 	@override String get resetDefault => 'Сбросить по умолчанию';
+	@override String get toggleTun => 'Переключить режим TUN';
+	@override String get toggleTunTip => 'Быстро включить или выключить виртуальный адаптер TUN';
+	@override String get pressShortcut => 'Нажмите сочетание…';
+	@override String get recordHint => 'Нажмите на клавиши для записи (Esc — отмена, Backspace — очистить)';
+	@override String get unbound => 'Не задано';
+	@override String conflictTip({required Object action}) => 'Конфликт с «${action}»';
+	@override String get modifierRequired => 'Добавьте хотя бы один модификатор (Ctrl / Alt / Shift / ⌘)';
+	@override String get registerFailed => 'Ошибка регистрации (возможно занято)';
+	@override String get clearShortcut => 'Очистить сочетание';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsRu {
 			'hotkeys.cycleMode' => 'Циклическое переключение режима',
 			'hotkeys.cycleModeTip' => 'Последовательно: Правила ➔ Глобальный ➔ Прямой',
 			'hotkeys.resetDefault' => 'Сбросить по умолчанию',
+			'hotkeys.toggleTun' => 'Переключить режим TUN',
+			'hotkeys.toggleTunTip' => 'Быстро включить или выключить виртуальный адаптер TUN',
+			'hotkeys.pressShortcut' => 'Нажмите сочетание…',
+			'hotkeys.recordHint' => 'Нажмите на клавиши для записи (Esc — отмена, Backspace — очистить)',
+			'hotkeys.unbound' => 'Не задано',
+			'hotkeys.conflictTip' => ({required Object action}) => 'Конфликт с «${action}»',
+			'hotkeys.modifierRequired' => 'Добавьте хотя бы один модификатор (Ctrl / Alt / Shift / ⌘)',
+			'hotkeys.registerFailed' => 'Ошибка регистрации (возможно занято)',
+			'hotkeys.clearShortcut' => 'Очистить сочетание',
 			'chain_proxy.title' => 'Цепочечный прокси',
 			'chain_proxy.desc' => 'Каскад двух узлов (входной ретранслятор ➔ выходной узел) для объединения низкой задержки и разблокировки стриминга.',
 			'chain_proxy.add' => 'Новая цепочка',

@@ -1130,6 +1130,15 @@ class _Translations$hotkeys$ar implements Translations$hotkeys$en {
 	@override String get cycleMode => 'تبديل وضع التوجيه دورياً';
 	@override String get cycleModeTip => 'التبديل بالترتيب: القواعد ➔ عام ➔ مباشر';
 	@override String get resetDefault => 'استعادة الإعدادات الافتراضية';
+	@override String get toggleTun => 'تبديل وضع TUN';
+	@override String get toggleTunTip => 'تشغيل أو إيقاف محول TUN الافتراضي بسرعة';
+	@override String get pressShortcut => 'اضغط الاختصار…';
+	@override String get recordHint => 'انقر لتسجيل اختصار جديد (Esc للإلغاء، Backspace للمسح)';
+	@override String get unbound => 'غير محدد';
+	@override String conflictTip({required Object action}) => 'تعارض مع «${action}»';
+	@override String get modifierRequired => 'يرجى تضمين مفتاح تعديل واحد على الأقل (Ctrl / Alt / Shift / ⌘)';
+	@override String get registerFailed => 'فشل التسجيل (قد يكون مستخدماً)';
+	@override String get clearShortcut => 'مسح الاختصار';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsAr {
 			'hotkeys.cycleMode' => 'تبديل وضع التوجيه دورياً',
 			'hotkeys.cycleModeTip' => 'التبديل بالترتيب: القواعد ➔ عام ➔ مباشر',
 			'hotkeys.resetDefault' => 'استعادة الإعدادات الافتراضية',
+			'hotkeys.toggleTun' => 'تبديل وضع TUN',
+			'hotkeys.toggleTunTip' => 'تشغيل أو إيقاف محول TUN الافتراضي بسرعة',
+			'hotkeys.pressShortcut' => 'اضغط الاختصار…',
+			'hotkeys.recordHint' => 'انقر لتسجيل اختصار جديد (Esc للإلغاء، Backspace للمسح)',
+			'hotkeys.unbound' => 'غير محدد',
+			'hotkeys.conflictTip' => ({required Object action}) => 'تعارض مع «${action}»',
+			'hotkeys.modifierRequired' => 'يرجى تضمين مفتاح تعديل واحد على الأقل (Ctrl / Alt / Shift / ⌘)',
+			'hotkeys.registerFailed' => 'فشل التسجيل (قد يكون مستخدماً)',
+			'hotkeys.clearShortcut' => 'مسح الاختصار',
 			'chain_proxy.title' => 'بروكسي متسلسل',
 			'chain_proxy.desc' => 'ربط عقدتين متتاليتين (نقطة العبور ➔ نقطة الخروج) للجمع بين سرعة الاستجابة وفتح المحتوى الجغرافي.',
 			'chain_proxy.add' => 'إنشاء بروكسي متسلسل',

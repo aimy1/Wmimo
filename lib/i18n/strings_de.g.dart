@@ -1130,6 +1130,15 @@ class _Translations$hotkeys$de implements Translations$hotkeys$en {
 	@override String get cycleMode => 'Routing-Modus durchschalten';
 	@override String get cycleModeTip => 'Nacheinander wechseln: Regel ➔ Global ➔ Direkt';
 	@override String get resetDefault => 'Auf Standard zurücksetzen';
+	@override String get toggleTun => 'TUN-Modus umschalten';
+	@override String get toggleTunTip => 'Virtuellen TUN-Adapter schnell ein- oder ausschalten';
+	@override String get pressShortcut => 'Tastenkürzel drücken…';
+	@override String get recordHint => 'Zum Ändern klicken (Esc abbrechen, Rücktaste löschen)';
+	@override String get unbound => 'Nicht belegt';
+	@override String conflictTip({required Object action}) => 'Konflikt mit „${action}“';
+	@override String get modifierRequired => 'Mindestens eine Modifikatortaste erforderlich (Ctrl / Alt / Shift / ⌘)';
+	@override String get registerFailed => 'Registrierung fehlgeschlagen (evtl. belegt)';
+	@override String get clearShortcut => 'Tastenkürzel löschen';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsDe {
 			'hotkeys.cycleMode' => 'Routing-Modus durchschalten',
 			'hotkeys.cycleModeTip' => 'Nacheinander wechseln: Regel ➔ Global ➔ Direkt',
 			'hotkeys.resetDefault' => 'Auf Standard zurücksetzen',
+			'hotkeys.toggleTun' => 'TUN-Modus umschalten',
+			'hotkeys.toggleTunTip' => 'Virtuellen TUN-Adapter schnell ein- oder ausschalten',
+			'hotkeys.pressShortcut' => 'Tastenkürzel drücken…',
+			'hotkeys.recordHint' => 'Zum Ändern klicken (Esc abbrechen, Rücktaste löschen)',
+			'hotkeys.unbound' => 'Nicht belegt',
+			'hotkeys.conflictTip' => ({required Object action}) => 'Konflikt mit „${action}“',
+			'hotkeys.modifierRequired' => 'Mindestens eine Modifikatortaste erforderlich (Ctrl / Alt / Shift / ⌘)',
+			'hotkeys.registerFailed' => 'Registrierung fehlgeschlagen (evtl. belegt)',
+			'hotkeys.clearShortcut' => 'Tastenkürzel löschen',
 			'chain_proxy.title' => 'Ketten-Proxy',
 			'chain_proxy.desc' => 'Verketten Sie 2+ Knoten (Eingang ➔ Transit ➔ Ausgang) über dialer-proxy, um niedrige Latenz mit Wohn-IP-Freischaltung zu kombinieren und automatisch mit Auswahlgruppen zu synchronisieren.',
 			'chain_proxy.add' => 'Neuer Ketten-Proxy',

@@ -1130,6 +1130,15 @@ class _Translations$hotkeys$es implements Translations$hotkeys$en {
 	@override String get cycleMode => 'Alternar Modo de Enrutamiento';
 	@override String get cycleModeTip => 'Secuencia: Regla ➔ Global ➔ Directo';
 	@override String get resetDefault => 'Restablecer por Defecto';
+	@override String get toggleTun => 'Alternar modo TUN';
+	@override String get toggleTunTip => 'Activa o desactiva rápidamente el adaptador virtual TUN';
+	@override String get pressShortcut => 'Pulsa el atajo…';
+	@override String get recordHint => 'Haz clic para grabar un atajo (Esc cancela, Backspace borra)';
+	@override String get unbound => 'Sin asignar';
+	@override String conflictTip({required Object action}) => 'Conflicto con "${action}"';
+	@override String get modifierRequired => 'Incluye al menos una tecla modificadora (Ctrl / Alt / Shift / ⌘)';
+	@override String get registerFailed => 'Error al registrar (puede estar en uso)';
+	@override String get clearShortcut => 'Borrar atajo';
 }
 
 // Path: chain_proxy
@@ -2191,6 +2200,15 @@ extension on TranslationsEs {
 			'hotkeys.cycleMode' => 'Alternar Modo de Enrutamiento',
 			'hotkeys.cycleModeTip' => 'Secuencia: Regla ➔ Global ➔ Directo',
 			'hotkeys.resetDefault' => 'Restablecer por Defecto',
+			'hotkeys.toggleTun' => 'Alternar modo TUN',
+			'hotkeys.toggleTunTip' => 'Activa o desactiva rápidamente el adaptador virtual TUN',
+			'hotkeys.pressShortcut' => 'Pulsa el atajo…',
+			'hotkeys.recordHint' => 'Haz clic para grabar un atajo (Esc cancela, Backspace borra)',
+			'hotkeys.unbound' => 'Sin asignar',
+			'hotkeys.conflictTip' => ({required Object action}) => 'Conflicto con "${action}"',
+			'hotkeys.modifierRequired' => 'Incluye al menos una tecla modificadora (Ctrl / Alt / Shift / ⌘)',
+			'hotkeys.registerFailed' => 'Error al registrar (puede estar en uso)',
+			'hotkeys.clearShortcut' => 'Borrar atajo',
 			'chain_proxy.title' => 'Proxy en cadena',
 			'chain_proxy.desc' => 'Encadena dos nodos (retransmisión de entrada ➔ salida final) para combinar baja latencia y desbloqueo de servicios.',
 			'chain_proxy.add' => 'Nuevo proxy en cadena',

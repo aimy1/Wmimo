@@ -49,7 +49,9 @@ void main() {
     test('Release workflow targets standard Android flavor', () {
       final workflow = File('.github/workflows/release.yml').readAsStringSync();
       expect(workflow, contains('--flavor standard'));
-      expect(workflow, contains('app-standard-arm64-v8a-release.apk'));
+      expect(workflow, contains('app-arm64-v8a-standard-release.apk'));
+      expect(workflow, contains('app-armeabi-v7a-standard-release.apk'));
+      expect(workflow, contains('app-x86_64-standard-release.apk'));
       expect(workflow, contains('app-standard-release.apk'));
     });
 
