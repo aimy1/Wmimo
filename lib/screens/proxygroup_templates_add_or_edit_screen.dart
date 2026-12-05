@@ -7,6 +7,7 @@ import 'package:wmimo/screens/group_item_options.dart';
 import 'package:wmimo/screens/theme_config.dart';
 import 'package:wmimo/screens/widgets/framework.dart';
 import 'package:flutter/material.dart';
+import 'package:tuple/tuple.dart';
 
 class ProxyGroupTemplatesAddOrEditScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routSettings() {
@@ -192,6 +193,29 @@ class _ProxyGroupTemplatesAddOrEditScreenState
           },
         ),
       ),
+      if (_data.type == "load-balance")
+        GroupItemOptions(
+          stringPickerOptions: GroupItemStringPickerOptions(
+            name: tcontext.meta.loadBalanceStrategy,
+            tips: tcontext.meta.loadBalanceRoundRobinTip,
+            selected: ProxyGroupTemplate.getLoadBalanceStrategies()
+                    .contains(_data.strategy)
+                ? _data.strategy
+                : ProxyGroupTemplate.getLoadBalanceStrategies().first,
+            tupleStrings: [
+              Tuple2("round-robin", tcontext.meta.loadBalanceRoundRobin),
+              Tuple2(
+                "consistent-hashing",
+                tcontext.meta.loadBalanceConsistentHash,
+              ),
+            ],
+            onPicker: (String? selected) async {
+              _data.strategy = selected ??
+                  ProxyGroupTemplate.getLoadBalanceStrategies().first;
+              setState(() {});
+            },
+          ),
+        ),
       GroupItemOptions(
         textFormFieldOptions: GroupItemTextFieldOptions(
           name: "Icon",

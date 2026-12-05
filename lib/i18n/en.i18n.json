@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "An external request wants to disconnect the proxy. Allow?",
     "schemeReconnectConfirm": "An external request wants to reconnect the proxy. Allow?",
     "tvModeTips": "Optimized for Android TV & D-pad remotes: focus traversal guard, popup input on Select, and high-contrast focus ring",
-    "tapQrToEnlarge": "Tap QR code to enlarge"
+    "tapQrToEnlarge": "Tap QR code to enlarge",
+    "keepVpnOnTaskRemoved": "Keep Connected on Task Removal",
+    "keepVpnOnTaskRemovedTips": "Keep VPN connected when swiping away from Recents; tap Disconnect in the notification bar to stop",
+    "tunMtuTips": "Recommended 1280-1500 (default 1500), up to 9000 for jumbo frames; reconnect TUN after changing",
+    "mergeProfiles": "Merge Subscriptions",
+    "mergeProfilesDesc": "Combine nodes from multiple subscriptions into one unified profile with source filtering",
+    "mergeProfilesBadge": "Merged",
+    "mergeSelectSources": "Select Source Profiles (at least 2)",
+    "mergeMinTwoError": "Please select at least 2 source profiles",
+    "mergeRuleSource": "Routing Rules Source",
+    "mergeRuleDefault": "Built-in Default Rules",
+    "loadBalanceStrategy": "Load Balance Strategy",
+    "loadBalanceRoundRobin": "Round-Robin (Switch in Turn)",
+    "loadBalanceConsistentHash": "Consistent Hash (Pin by Target)",
+    "loadBalanceRoundRobinTip": "Distribute requests across healthy nodes sequentially; consistent hashing pins the same destination to one node",
+    "allSources": "All Sources"
   },
   "permission": {
     "camera": "Camera",

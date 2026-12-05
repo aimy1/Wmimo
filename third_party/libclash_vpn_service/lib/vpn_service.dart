@@ -49,6 +49,8 @@ class VpnServiceConfig {
   String config_file_path = "";
   bool tun_mode = false;
   String tun_stack = "mixed";
+  int tun_mtu = 1500;
+  bool keep_vpn_on_task_removed = true;
   bool wake_lock = false;
   bool auto_connect_at_boot = false;
   bool include_all_networks = false;
@@ -78,6 +80,8 @@ class VpnServiceConfig {
         'err_path': err_path,
         'tun_mode': tun_mode,
         'tun_stack': tun_stack,
+        'tun_mtu': tun_mtu,
+        'keep_vpn_on_task_removed': keep_vpn_on_task_removed,
         'per_app_enable': per_app_enable,
         'per_app_whitelist': per_app_whitelist,
         'per_app_packages': per_app_packages,
@@ -96,6 +100,10 @@ class VpnServiceConfig {
     if (json['err_path'] != null) err_path = json['err_path'];
     if (json['tun_mode'] != null) tun_mode = json['tun_mode'];
     if (json['tun_stack'] != null) tun_stack = json['tun_stack'];
+    if (json['tun_mtu'] != null) tun_mtu = json['tun_mtu'];
+    if (json['keep_vpn_on_task_removed'] != null) {
+      keep_vpn_on_task_removed = json['keep_vpn_on_task_removed'];
+    }
     if (json['per_app_enable'] != null) per_app_enable = json['per_app_enable'];
     if (json['per_app_whitelist'] != null) per_app_whitelist = json['per_app_whitelist'];
     if (json['per_app_packages'] != null) {
@@ -475,6 +483,8 @@ class FlutterVpnService {
         'perAppEnable': _savedConfig!.per_app_enable,
         'perAppWhitelist': _savedConfig!.per_app_whitelist,
         'perAppPackages': _savedConfig!.per_app_packages,
+        'mtu': _savedConfig!.tun_mtu,
+        'keepVpnOnTaskRemoved': _savedConfig!.keep_vpn_on_task_removed,
         'notificationContent': _savedConfig!.notification_content,
         'notificationDisconnect': _savedConfig!.notification_disconnect,
       });
@@ -881,12 +891,14 @@ find-process-mode: $findProcessMode
     final tunStack = (_savedConfig?.tun_stack.isNotEmpty == true)
         ? _savedConfig!.tun_stack
         : 'mixed';
+    final tunMtu = (_savedConfig?.tun_mtu ?? 1500).clamp(1280, 9000);
 
     if (tunMode && !Platform.isAndroid) {
       header += '''
 tun:
   enable: true
   stack: $tunStack
+  mtu: $tunMtu
   dns-hijack:
     - "any:53"
     - "tcp://any:53"
@@ -1055,6 +1067,7 @@ dns:
         buf.writeln('    type: select');
         buf.writeln('    proxies:');
         buf.writeln('      - 自动选择');
+        buf.writeln('      - 负载均衡');
         buf.writeln('      - 故障转移');
         for (var p in proxyNames) {
           buf.writeln('      - "$p"');
@@ -1063,6 +1076,16 @@ dns:
 
         buf.writeln('  - name: 自动选择');
         buf.writeln('    type: url-test');
+        buf.writeln('    url: http://www.gstatic.com/generate_204');
+        buf.writeln('    interval: 300');
+        buf.writeln('    proxies:');
+        for (var p in proxyNames) {
+          buf.writeln('      - "$p"');
+        }
+
+        buf.writeln('  - name: 负载均衡');
+        buf.writeln('    type: load-balance');
+        buf.writeln('    strategy: round-robin');
         buf.writeln('    url: http://www.gstatic.com/generate_204');
         buf.writeln('    interval: 300');
         buf.writeln('    proxies:');
@@ -1133,6 +1156,7 @@ dns:
         buf.writeln('    proxies:');
         buf.writeln('      - 节点选择');
         buf.writeln('      - 自动选择');
+        buf.writeln('      - 负载均衡');
         buf.writeln('      - 故障转移');
         for (var p in proxyNames) {
           buf.writeln('      - "$p"');
@@ -1602,16 +1626,11 @@ rules:
 
       if (Platform.isAndroid) {
         try {
-          final mixedPort = _savedConfig?.mixed_port ?? 7890;
           const platform = MethodChannel('com.wmimo.app/native_helper');
-          await platform.invokeMethod('startVpnService', {
-            'mixedPort': mixedPort,
-            'notificationContent': _savedConfig?.notification_content,
-            'notificationDisconnect': _savedConfig?.notification_disconnect,
-            'perAppEnable': _savedConfig?.per_app_enable ?? false,
-            'perAppWhitelist': _savedConfig?.per_app_whitelist ?? false,
-            'perAppPackages': _savedConfig?.per_app_packages ?? [],
-          });
+          await platform.invokeMethod(
+            'startVpnService',
+            _buildAndroidVpnServiceArgs(),
+          );
         } catch (_) {}
       }
 
@@ -1651,6 +1670,44 @@ rules:
     }
   }
 
+  static Map<String, dynamic> _buildAndroidVpnServiceArgs({
+    bool? perAppEnable,
+    bool? perAppWhitelist,
+    List<String>? perAppPackages,
+  }) {
+    final mtu = (_savedConfig?.tun_mtu ?? 1500).clamp(1280, 9000);
+    return {
+      'mixedPort': _savedConfig?.mixed_port ?? 7890,
+      'mtu': mtu,
+      'keepVpnOnTaskRemoved': _savedConfig?.keep_vpn_on_task_removed ?? true,
+      'notificationContent': _savedConfig?.notification_content,
+      'notificationDisconnect': _savedConfig?.notification_disconnect,
+      'perAppEnable': perAppEnable ?? (_savedConfig?.per_app_enable ?? false),
+      'perAppWhitelist':
+          perAppWhitelist ?? (_savedConfig?.per_app_whitelist ?? false),
+      'perAppPackages':
+          perAppPackages ?? (_savedConfig?.per_app_packages ?? []),
+    };
+  }
+
+  /// Updates Android VPN keep-alive preference on task removal.
+  static Future<bool> updateVpnKeepAlive(bool keepAlive) async {
+    if (_savedConfig != null) {
+      _savedConfig!.keep_vpn_on_task_removed = keepAlive;
+    }
+    if (!Platform.isAndroid) return false;
+    unawaited(syncAndroidNativeStartConfig());
+    try {
+      const platform = MethodChannel('com.wmimo.app/native_helper');
+      final ok = await platform.invokeMethod<bool>('updateVpnKeepAlive', {
+        'keepVpnOnTaskRemoved': keepAlive,
+      });
+      return ok ?? true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Updates Android VPN per-app routing live without restarting the Mihomo core process.
   static Future<bool> updateAndroidPerApp({
     required bool enable,
@@ -1671,16 +1728,15 @@ rules:
       return false;
     }
     try {
-      final mixedPort = _savedConfig?.mixed_port ?? 7890;
       const platform = MethodChannel('com.wmimo.app/native_helper');
-      await platform.invokeMethod('startVpnService', {
-        'mixedPort': mixedPort,
-        'notificationContent': _savedConfig?.notification_content,
-        'notificationDisconnect': _savedConfig?.notification_disconnect,
-        'perAppEnable': enable,
-        'perAppWhitelist': whitelist,
-        'perAppPackages': cleaned,
-      });
+      await platform.invokeMethod(
+        'startVpnService',
+        _buildAndroidVpnServiceArgs(
+          perAppEnable: enable,
+          perAppWhitelist: whitelist,
+          perAppPackages: cleaned,
+        ),
+      );
       return true;
     } catch (_) {
       return false;

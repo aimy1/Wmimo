@@ -18,6 +18,7 @@ import 'package:wmimo/app/modules/profile_manager.dart';
 import 'package:wmimo/app/modules/setting_manager.dart';
 import 'package:wmimo/app/utils/home_widget_service.dart';
 import 'package:wmimo/app/utils/node_region_helper.dart';
+import 'package:wmimo/app/utils/profile_merger.dart';
 import 'package:wmimo/app/utils/proxy_node_loader.dart';
 import 'package:wmimo/app/utils/vpn_action_handler.dart';
 import 'package:wmimo/i18n/strings.g.dart';
@@ -57,6 +58,7 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
     with WidgetsBindingObserver, AfterLayoutMixin {
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _regionScrollController = ScrollController();
+  final ScrollController _sourceScrollController = ScrollController();
   List<ClashProxiesNode> _allNodes = [];
   Map<String, ClashProxiesNode> _nodeMap = {};
   bool _loading = false;
@@ -150,6 +152,7 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
   String _sortMode = "default"; // "default", "delay_asc", "name_asc", "region"
   bool _hideTimeoutNodes = false;
   String _selectedRegionCode = "ALL";
+  String _selectedSourceTag = "ALL";
   LatencyTestTarget _activeLatencyTarget = LatencyTestTarget.defaultTarget;
 
   String _getEffectiveTestUrl() {
@@ -244,6 +247,7 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
     Biz.onEventInitAllFinish.remove(_onInitAllFinish);
     _searchController.dispose();
     _regionScrollController.dispose();
+    _sourceScrollController.dispose();
     for (final notifier in _nodeLatencyNotifiers.values) {
       notifier.dispose();
     }
@@ -276,6 +280,10 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
   void _onProfileChanged(String id) {
     _pendingGroupSelections.clear();
     if (mounted) {
+      setState(() {
+        _selectedSourceTag = "ALL";
+        _selectedRegionCode = "ALL";
+      });
       _debouncedFetchProxies();
     }
   }
@@ -1006,6 +1014,14 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
       }).toList();
     }
 
+    // 1.5. Source filter: when a specific subscription source is chosen, keep only its leaf nodes
+    if (_selectedSourceTag != "ALL") {
+      list = list.where((n) {
+        if (!isRealLeafProxy(n)) return false;
+        return ProfileMerger.extractSourceTag(n.name) == _selectedSourceTag;
+      }).toList();
+    }
+
     // 2. Hide timeout nodes filter
     if (_hideTimeoutNodes) {
       list = list.where((n) {
@@ -1150,6 +1166,7 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
                               _sortMode = "default";
                               _hideTimeoutNodes = false;
                               _selectedRegionCode = "ALL";
+                              _selectedSourceTag = "ALL";
                             });
                             setSheetState(() {});
                             Navigator.pop(context);
@@ -1822,6 +1839,153 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
     );
   }
 
+  Widget _buildHorizontalChipBar({
+    required ScrollController controller,
+    required List<Widget> items,
+    EdgeInsetsGeometry margin = const EdgeInsets.only(bottom: 2),
+  }) {
+    return Container(
+      height: 32,
+      margin: margin,
+      child: Listener(
+        onPointerSignal: (pointerSignal) {
+          if (pointerSignal is PointerScrollEvent) {
+            final delta = pointerSignal.scrollDelta.dy != 0
+                ? pointerSignal.scrollDelta.dy
+                : pointerSignal.scrollDelta.dx;
+            if (delta != 0 && controller.hasClients) {
+              controller.position.pointerScroll(delta);
+            }
+          }
+        },
+        child: ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            dragDevices: {
+              PointerDeviceKind.touch,
+              PointerDeviceKind.mouse,
+              PointerDeviceKind.trackpad,
+              PointerDeviceKind.stylus,
+            },
+          ),
+          child: ListView.separated(
+            controller: controller,
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: items.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 6),
+            itemBuilder: (context, index) => items[index],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFilterPill({
+    required bool isSelected,
+    required String label,
+    IconData? icon,
+    Color? accentColor,
+    required VoidCallback onTap,
+  }) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final activeColor = accentColor ?? ThemeDefine.kColorBlue;
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      child: AnimatedContainer(
+        duration: ThemeDefine.duration(const Duration(milliseconds: 200)),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? activeColor
+              : (isDark ? const Color(0xFF262629) : const Color(0xFFF1F5F9)),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isSelected
+                ? activeColor
+                : theme.dividerColor.withValues(alpha: 0.25),
+            width: 0.8,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(
+                icon,
+                size: 13,
+                color: isSelected ? Colors.white : activeColor,
+              ),
+              const SizedBox(width: 4),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                color: isSelected
+                    ? Colors.white
+                    : theme.colorScheme.onSurface.withValues(alpha: 0.85),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSourceFilterBar(List<ClashProxiesNode> leafNodes) {
+    if (leafNodes.isEmpty) return const SizedBox.shrink();
+    final counts = <String, int>{};
+    for (final n in leafNodes) {
+      final tag = ProfileMerger.extractSourceTag(n.name);
+      if (tag != null) {
+        counts[tag] = (counts[tag] ?? 0) + 1;
+      }
+    }
+    final availableSources = ProfileMerger.extractAvailableSources(
+      leafNodes.map((n) => n.name),
+    );
+    if (availableSources.length < 2) return const SizedBox.shrink();
+
+    final tcontext = Translations.of(context);
+    final items = <Widget>[
+      _buildFilterPill(
+        isSelected: _selectedSourceTag == "ALL",
+        label: "${tcontext.meta.allSources} (${leafNodes.length})",
+        icon: Icons.layers_rounded,
+        accentColor: Colors.teal,
+        onTap: () {
+          setState(() {
+            _selectedSourceTag = "ALL";
+          });
+        },
+      ),
+      for (final source in availableSources)
+        _buildFilterPill(
+          isSelected: _selectedSourceTag == source,
+          label: "$source (${counts[source] ?? 0})",
+          accentColor: Colors.teal,
+          onTap: () {
+            setState(() {
+              _selectedSourceTag =
+                  (_selectedSourceTag == source) ? "ALL" : source;
+            });
+          },
+        ),
+    ];
+
+    return _buildHorizontalChipBar(
+      controller: _sourceScrollController,
+      items: items,
+      margin: const EdgeInsets.only(bottom: 6),
+    );
+  }
+
   Widget _buildRegionFilterBar(List<ClashProxiesNode> leafNodes) {
     if (leafNodes.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context);
@@ -2015,39 +2179,9 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
       }
     }
 
-    return Container(
-      height: 32,
-      margin: const EdgeInsets.only(bottom: 2),
-      child: Listener(
-        onPointerSignal: (pointerSignal) {
-          if (pointerSignal is PointerScrollEvent) {
-            final delta = pointerSignal.scrollDelta.dy != 0
-                ? pointerSignal.scrollDelta.dy
-                : pointerSignal.scrollDelta.dx;
-            if (delta != 0 && _regionScrollController.hasClients) {
-              _regionScrollController.position.pointerScroll(delta);
-            }
-          }
-        },
-        child: ScrollConfiguration(
-          behavior: ScrollConfiguration.of(context).copyWith(
-            dragDevices: {
-              PointerDeviceKind.touch,
-              PointerDeviceKind.mouse,
-              PointerDeviceKind.trackpad,
-              PointerDeviceKind.stylus,
-            },
-          ),
-          child: ListView.separated(
-            controller: _regionScrollController,
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: items.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 6),
-            itemBuilder: (context, index) => items[index],
-          ),
-        ),
-      ),
+    return _buildHorizontalChipBar(
+      controller: _regionScrollController,
+      items: items,
     );
   }
 
@@ -2061,17 +2195,29 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final isZh = tcontext.$meta.locale.languageCode.startsWith('zh');
+    final leafNodes = _allNodes.where((n) => isRealLeafProxy(n)).toList();
+    if (_selectedSourceTag != "ALL" && leafNodes.isNotEmpty) {
+      final sources = ProfileMerger.extractAvailableSources(
+        leafNodes.map((n) => n.name),
+      );
+      if (!sources.contains(_selectedSourceTag)) {
+        _selectedSourceTag = "ALL";
+      }
+    }
     final rawGroups = _getProxyGroups();
     final isFilteringNodes = _selectedRegionCode != "ALL" ||
+        _selectedSourceTag != "ALL" ||
         _searchKeyword.isNotEmpty ||
         _hideTimeoutNodes;
     final groups = isFilteringNodes
         ? rawGroups.where((g) => _getNodesForGroup(g).isNotEmpty).toList()
         : rawGroups;
-    final leafNodes = _allNodes.where((n) => isRealLeafProxy(n)).toList();
 
     final hasFilterActive =
-        _sortMode != "default" || _hideTimeoutNodes || _selectedRegionCode != "ALL";
+        _sortMode != "default" ||
+        _hideTimeoutNodes ||
+        _selectedRegionCode != "ALL" ||
+        _selectedSourceTag != "ALL";
 
     return Scaffold(
       appBar: WmimoAppBar(
@@ -2321,6 +2467,9 @@ class _ProxyBoardScreenState extends State<ProxyBoardScreen>
                 ),
               ),
               const SizedBox(height: 10),
+
+              // Source Filter Chips Bar (when 2+ merged sources exist)
+              _buildSourceFilterBar(leafNodes),
 
               // Region Filter Chips Bar
               _buildRegionFilterBar(leafNodes),

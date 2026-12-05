@@ -1,0 +1,5 @@
+- Added Multi-Subscription Profile Merger with source prefixes, per-source & region groups, rule source picker, and Proxy page source filter bar
+- Added Round-Robin Load-Balance strategy picker & auto-synthesized Load-Balance group
+- Added Android background VPN keep-alive toggle on swipe-away (stop via notification Disconnect)
+- Enabled Custom TUN MTU (1280-9000) end-to-end on Android and Desktop
+- Updated 10-language i18n (1,022 keys) and English release notes

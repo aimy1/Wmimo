@@ -1031,6 +1031,19 @@ class GroupHelper {
       List<GroupItemOptions> mobileOptions = [
         if (Platform.isAndroid) ...[
           GroupItemOptions(
+            switchOptions: GroupItemSwitchOptions(
+              name: tcontext.meta.keepVpnOnTaskRemoved,
+              tips: tcontext.meta.keepVpnOnTaskRemovedTips,
+              switchValue: setting.keepVpnOnTaskRemoved,
+              onSwitch: (bool value) async {
+                setting.keepVpnOnTaskRemoved = value;
+                await SettingManager.save();
+                await FlutterVpnService.updateVpnKeepAlive(value);
+                setstate?.call();
+              },
+            ),
+          ),
+          GroupItemOptions(
             pushOptions: GroupItemPushOptions(
               name: tcontext.meta.batteryOptimization,
               text: isIgnoringBattery
@@ -1642,11 +1655,14 @@ class GroupHelper {
         GroupItemOptions(
           textFormFieldOptions: GroupItemTextFieldOptions(
             name: "MTU",
-            text: tun.MTU?.toString() ?? "1280",
+            tips: tcontext.meta.tunMtuTips,
+            hint: "1280-9000",
+            keyboardType: TextInputType.number,
+            text: tun.MTU?.toString() ?? "1500",
             textWidthPercent: 0.6,
             onChanged: (String value) {
-              final mtu = int.tryParse(value);
-              if (mtu == null || mtu <= 0) {
+              final mtu = int.tryParse(value.trim());
+              if (mtu == null || mtu < 1280 || mtu > 9000) {
                 return;
               }
               tun.MTU = mtu;

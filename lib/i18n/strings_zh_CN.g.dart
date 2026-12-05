@@ -958,6 +958,21 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => '外部请求重新连接代理，是否允许？';
 	@override String get tvModeTips => '专为 Android TV 与遥控器优化：方向键防卡焦点、确认键弹窗输入及高对比度焦点边框';
 	@override String get tapQrToEnlarge => '点击二维码放大预览';
+	@override String get keepVpnOnTaskRemoved => '移除后台任务时保持连接';
+	@override String get keepVpnOnTaskRemovedTips => '从最近任务划掉卡片后继续保持代理连接，可在系统通知栏点击“断开”关闭';
+	@override String get tunMtuTips => '建议 1280-1500（默认 1500），最高支持 9000 巨型帧；修改后需重连 TUN';
+	@override String get mergeProfiles => '合并多订阅';
+	@override String get mergeProfilesDesc => '将多个订阅的节点聚合成一个配置，支持同屏筛选与策略组分流';
+	@override String get mergeProfilesBadge => '聚合';
+	@override String get mergeSelectSources => '选择订阅源（至少 2 个）';
+	@override String get mergeMinTwoError => '请至少选择 2 个源订阅配置';
+	@override String get mergeRuleSource => '分流规则来源';
+	@override String get mergeRuleDefault => '内置默认规则';
+	@override String get loadBalanceStrategy => '负载均衡策略';
+	@override String get loadBalanceRoundRobin => '轮询切换 (round-robin)';
+	@override String get loadBalanceConsistentHash => '一致性哈希 (consistent-hashing)';
+	@override String get loadBalanceRoundRobinTip => '按顺序在可用节点间轮流分发请求；一致性哈希会使同一域名固定走同一节点';
+	@override String get allSources => '全部订阅';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsZhCn {
 			'meta.schemeReconnectConfirm' => '外部请求重新连接代理，是否允许？',
 			'meta.tvModeTips' => '专为 Android TV 与遥控器优化：方向键防卡焦点、确认键弹窗输入及高对比度焦点边框',
 			'meta.tapQrToEnlarge' => '点击二维码放大预览',
+			'meta.keepVpnOnTaskRemoved' => '移除后台任务时保持连接',
+			'meta.keepVpnOnTaskRemovedTips' => '从最近任务划掉卡片后继续保持代理连接，可在系统通知栏点击“断开”关闭',
+			'meta.tunMtuTips' => '建议 1280-1500（默认 1500），最高支持 9000 巨型帧；修改后需重连 TUN',
+			'meta.mergeProfiles' => '合并多订阅',
+			'meta.mergeProfilesDesc' => '将多个订阅的节点聚合成一个配置，支持同屏筛选与策略组分流',
+			'meta.mergeProfilesBadge' => '聚合',
+			'meta.mergeSelectSources' => '选择订阅源（至少 2 个）',
+			'meta.mergeMinTwoError' => '请至少选择 2 个源订阅配置',
+			'meta.mergeRuleSource' => '分流规则来源',
+			'meta.mergeRuleDefault' => '内置默认规则',
+			'meta.loadBalanceStrategy' => '负载均衡策略',
+			'meta.loadBalanceRoundRobin' => '轮询切换 (round-robin)',
+			'meta.loadBalanceConsistentHash' => '一致性哈希 (consistent-hashing)',
+			'meta.loadBalanceRoundRobinTip' => '按顺序在可用节点间轮流分发请求；一致性哈希会使同一域名固定走同一节点',
+			'meta.allSources' => '全部订阅',
 			'permission.camera' => '摄像头',
 			'permission.screen' => '屏幕录制',
 			'permission.appQuery' => '获取应用列表',

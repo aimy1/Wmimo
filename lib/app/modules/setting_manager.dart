@@ -414,6 +414,7 @@ class SettingConfig {
   bool excludeFromRecent = false; //android
   bool wakeLock = false; //android
   bool autoConnectAtBoot = false; //android
+  bool keepVpnOnTaskRemoved = true; //android
   bool hideVpn = false; //ios
   List<Map<String, dynamic>>? websiteTestTargets;
 
@@ -439,6 +440,7 @@ class SettingConfig {
     'exclude_from_recent': excludeFromRecent,
     'wake_lock': wakeLock,
     'auto_connect_at_boot': autoConnectAtBoot,
+    'keep_vpn_on_task_removed': keepVpnOnTaskRemoved,
     'hide_vpn': hideVpn,
     'website_test_targets': websiteTestTargets,
     'window': window,
@@ -483,6 +485,7 @@ class SettingConfig {
     excludeFromRecent = map["exclude_from_recent"] ?? false;
     wakeLock = map["wake_lock"] ?? false;
     autoConnectAtBoot = map["auto_connect_at_boot"] ?? false;
+    keepVpnOnTaskRemoved = map["keep_vpn_on_task_removed"] ?? true;
     hideVpn = map["hide_vpn"] ?? false;
     if (map["website_test_targets"] is List) {
       websiteTestTargets = (map["website_test_targets"] as List)

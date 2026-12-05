@@ -958,6 +958,21 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => 'Внешний запрос на переподключение прокси. Разрешить?';
 	@override String get tvModeTips => 'Оптимизировано для Android TV и пульта: защита фокуса, ввод во всплывающем окне по кнопке ОК и яркая рамка фокуса';
 	@override String get tapQrToEnlarge => 'Нажмите на QR-код, чтобы увеличить';
+	@override String get keepVpnOnTaskRemoved => 'Сохранять подключение при закрытии задачи';
+	@override String get keepVpnOnTaskRemovedTips => 'Сохранять VPN при смахивании из недавних приложений; остановить можно кнопкой в уведомлении';
+	@override String get tunMtuTips => 'Рекомендуется 1280-1500 (по умолч. 1500), до 9000 для jumbo-кадров; переподключите TUN';
+	@override String get mergeProfiles => 'Объединить подписки';
+	@override String get mergeProfilesDesc => 'Объединить узлы из нескольких подписок в один профиль с фильтрацией источников';
+	@override String get mergeProfilesBadge => 'Сводный';
+	@override String get mergeSelectSources => 'Выберите источники (минимум 2)';
+	@override String get mergeMinTwoError => 'Выберите не менее 2 исходных профилей';
+	@override String get mergeRuleSource => 'Источник правил маршрутизации';
+	@override String get mergeRuleDefault => 'Встроенные правила по умолчанию';
+	@override String get loadBalanceStrategy => 'Стратегия балансировки';
+	@override String get loadBalanceRoundRobin => 'По очереди (round-robin)';
+	@override String get loadBalanceConsistentHash => 'Консистентное хеширование (consistent-hashing)';
+	@override String get loadBalanceRoundRobinTip => 'Поочередно распределять запросы по рабочим узлам; хеширование закрепляет домен за одним узлом';
+	@override String get allSources => 'Все источники';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsRu {
 			'meta.schemeReconnectConfirm' => 'Внешний запрос на переподключение прокси. Разрешить?',
 			'meta.tvModeTips' => 'Оптимизировано для Android TV и пульта: защита фокуса, ввод во всплывающем окне по кнопке ОК и яркая рамка фокуса',
 			'meta.tapQrToEnlarge' => 'Нажмите на QR-код, чтобы увеличить',
+			'meta.keepVpnOnTaskRemoved' => 'Сохранять подключение при закрытии задачи',
+			'meta.keepVpnOnTaskRemovedTips' => 'Сохранять VPN при смахивании из недавних приложений; остановить можно кнопкой в уведомлении',
+			'meta.tunMtuTips' => 'Рекомендуется 1280-1500 (по умолч. 1500), до 9000 для jumbo-кадров; переподключите TUN',
+			'meta.mergeProfiles' => 'Объединить подписки',
+			'meta.mergeProfilesDesc' => 'Объединить узлы из нескольких подписок в один профиль с фильтрацией источников',
+			'meta.mergeProfilesBadge' => 'Сводный',
+			'meta.mergeSelectSources' => 'Выберите источники (минимум 2)',
+			'meta.mergeMinTwoError' => 'Выберите не менее 2 исходных профилей',
+			'meta.mergeRuleSource' => 'Источник правил маршрутизации',
+			'meta.mergeRuleDefault' => 'Встроенные правила по умолчанию',
+			'meta.loadBalanceStrategy' => 'Стратегия балансировки',
+			'meta.loadBalanceRoundRobin' => 'По очереди (round-robin)',
+			'meta.loadBalanceConsistentHash' => 'Консистентное хеширование (consistent-hashing)',
+			'meta.loadBalanceRoundRobinTip' => 'Поочередно распределять запросы по рабочим узлам; хеширование закрепляет домен за одним узлом',
+			'meta.allSources' => 'Все источники',
 			'permission.camera' => 'Камера',
 			'permission.screen' => 'Запись экрана',
 			'permission.appQuery' => 'Получить список приложений',

@@ -231,21 +231,34 @@ class ProxyGroupTemplate {
     this.name = "",
     this.icon = "",
     this.type = "",
+    this.strategy = "round-robin",
     this.proxies = const [],
   });
   String name = "";
   String icon = "";
   String type = getTypes().first;
+  String strategy = "round-robin";
   List<String> proxies = [];
   //String proxyRegExps;
 
-  Map<String, dynamic> toJson() => {
-    'name': name,
-    'icon': icon,
-    'type': type,
-    'proxies': proxies,
-    // 'proxyRegExps': proxyRegExps,
-  };
+  static List<String> getLoadBalanceStrategies() {
+    return ["round-robin", "consistent-hashing"];
+  }
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{
+      'name': name,
+      'icon': icon,
+      'type': type,
+      'proxies': proxies,
+      // 'proxyRegExps': proxyRegExps,
+    };
+    if (type == "load-balance" && strategy.isNotEmpty) {
+      map['strategy'] = strategy;
+    }
+    return map;
+  }
+
   void fromJson(Map<String, dynamic>? map) {
     if (map == null) {
       return;
@@ -253,6 +266,10 @@ class ProxyGroupTemplate {
     name = map['name'] ?? '';
     icon = map['icon'] ?? '';
     type = map['type'] ?? '';
+    final rawStrategy = map['strategy']?.toString() ?? "round-robin";
+    strategy = getLoadBalanceStrategies().contains(rawStrategy)
+        ? rawStrategy
+        : "round-robin";
     proxies = List<String>.from(map['proxies'] ?? []);
     //proxyRegExps = List<String>.from(map['proxyRegExps'] ?? []);
     if (!ProxyGroupTemplate.getTypes().contains(type)) {
@@ -265,6 +282,7 @@ class ProxyGroupTemplate {
       name: name,
       icon: icon,
       type: type,
+      strategy: strategy,
       proxies: proxies.toList(),
       //proxyRegExps: proxyRegExps.toList(),
     );

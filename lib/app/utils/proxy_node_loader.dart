@@ -300,7 +300,13 @@ class ProxyNodeLoader {
       final List<Map<String, dynamic>> synthesizedGroups = [];
 
       // Synthesize primary selector & region groups
-      final List<String> primaryGroupMembers = ["自动选择", "故障转移", ...allProxyNames, "DIRECT"];
+      final List<String> primaryGroupMembers = [
+        "自动选择",
+        "负载均衡",
+        "故障转移",
+        ...allProxyNames,
+        "DIRECT",
+      ];
       synthesizedGroups.add({
         'name': '节点选择',
         'type': 'select',
@@ -313,6 +319,15 @@ class ProxyNodeLoader {
         'url': 'http://www.gstatic.com/generate_204',
         'interval': 300,
         'tolerance': 50,
+        'proxies': List<String>.from(allProxyNames),
+      });
+
+      synthesizedGroups.add({
+        'name': '负载均衡',
+        'type': 'load-balance',
+        'strategy': 'round-robin',
+        'url': 'http://www.gstatic.com/generate_204',
+        'interval': 300,
         'proxies': List<String>.from(allProxyNames),
       });
 
@@ -344,7 +359,14 @@ class ProxyNodeLoader {
           synthesizedGroups.add({
             'name': target,
             'type': 'select',
-            'proxies': ['节点选择', '自动选择', 'DIRECT', 'REJECT', ...allProxyNames],
+            'proxies': [
+              '节点选择',
+              '自动选择',
+              '负载均衡',
+              'DIRECT',
+              'REJECT',
+              ...allProxyNames,
+            ],
           });
         }
       }
@@ -353,7 +375,14 @@ class ProxyNodeLoader {
         synthesizedGroups.add({
           'name': 'GLOBAL',
           'type': 'select',
-          'proxies': ['节点选择', '自动选择', '故障转移', ...allProxyNames, 'DIRECT'],
+          'proxies': [
+            '节点选择',
+            '自动选择',
+            '负载均衡',
+            '故障转移',
+            ...allProxyNames,
+            'DIRECT',
+          ],
         });
       }
 
@@ -662,13 +691,20 @@ class ProxyNodeLoader {
       final selectGroup = ClashProxiesNode()
         ..name = "节点选择"
         ..type = "Selector"
-        ..all = [...allProxyNames, "DIRECT"]
+        ..all = ["自动选择", "负载均衡", "故障转移", ...allProxyNames, "DIRECT"]
         ..now = allProxyNames.first
         ..delay = null;
 
       final autoGroup = ClashProxiesNode()
         ..name = "自动选择"
         ..type = "URLTest"
+        ..all = List.from(allProxyNames)
+        ..now = allProxyNames.first
+        ..delay = null;
+
+      final loadBalanceGroup = ClashProxiesNode()
+        ..name = "负载均衡"
+        ..type = "LoadBalance"
         ..all = List.from(allProxyNames)
         ..now = allProxyNames.first
         ..delay = null;
@@ -683,11 +719,24 @@ class ProxyNodeLoader {
       final globalGroup = ClashProxiesNode()
         ..name = "GLOBAL"
         ..type = "Selector"
-        ..all = ["节点选择", "自动选择", "故障转移", ...allProxyNames, "DIRECT"]
+        ..all = [
+          "节点选择",
+          "自动选择",
+          "负载均衡",
+          "故障转移",
+          ...allProxyNames,
+          "DIRECT",
+        ]
         ..now = "节点选择"
         ..delay = null;
 
-      result.insertAll(0, [selectGroup, autoGroup, fallbackGroup, globalGroup]);
+      result.insertAll(0, [
+        selectGroup,
+        autoGroup,
+        loadBalanceGroup,
+        fallbackGroup,
+        globalGroup,
+      ]);
     }
 
     // 4. Ensure DIRECT and REJECT node stubs exist

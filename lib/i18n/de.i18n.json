@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "Eine externe Anfrage möchte den Proxy trennen. Erlauben?",
     "schemeReconnectConfirm": "Eine externe Anfrage möchte den Proxy neu verbinden. Erlauben?",
     "tvModeTips": "Optimiert für Android TV & Steuerkreuz-Fernbedienungen: Fokus-Führung, Eingabedialog bei Auswahl und kontrastreicher Fokusrahmen",
-    "tapQrToEnlarge": "QR-Code zum Vergrößern antippen"
+    "tapQrToEnlarge": "QR-Code zum Vergrößern antippen",
+    "keepVpnOnTaskRemoved": "Verbindung beim Entfernen aus letzten Apps halten",
+    "keepVpnOnTaskRemovedTips": "VPN beim Wischen aus den letzten Apps verbunden lassen; über die Benachrichtigung trennen",
+    "tunMtuTips": "Empfohlen 1280-1500 (Standard 1500), bis 9000 für Jumbo-Frames; TUN danach neu verbinden",
+    "mergeProfiles": "Abos zusammenführen",
+    "mergeProfilesDesc": "Knoten mehrerer Abonnements mit Quellenfilter in einem Profil vereinen",
+    "mergeProfilesBadge": "Kombiniert",
+    "mergeSelectSources": "Quellprofile wählen (mindestens 2)",
+    "mergeMinTwoError": "Bitte mindestens 2 Quellprofile auswählen",
+    "mergeRuleSource": "Quelle der Routing-Regeln",
+    "mergeRuleDefault": "Integrierte Standardregeln",
+    "loadBalanceStrategy": "Load-Balance-Strategie",
+    "loadBalanceRoundRobin": "Round-Robin (Reihum wechseln)",
+    "loadBalanceConsistentHash": "Consistent Hashing (Ziel-Bindung)",
+    "loadBalanceRoundRobinTip": "Anfragen der Reihe nach über gesunde Knoten verteilen; Hashing bindet ein Ziel an einen Knoten",
+    "allSources": "Alle Quellen"
   },
   "permission": {
     "camera": "Kamera",

@@ -217,17 +217,20 @@ void main() {
       }
     });
 
-    test('Android VPN service stops cleanly on task removal and MainActivity supports setExcludeFromRecents', () {
+    test('Android VPN service supports configurable background keep-alive, MTU 1280-9000, and setExcludeFromRecents', () {
       final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
       expect(manifest, contains('android:name=".WmimoVpnService"'));
-      expect(manifest, contains('android:stopWithTask="true"'));
+      expect(manifest, contains('android:stopWithTask="false"'));
 
       final vpnServiceKt = File('android/app/src/main/kotlin/com/wmimo/app/WmimoVpnService.kt').readAsStringSync();
       expect(vpnServiceKt, contains('override fun onTaskRemoved'));
+      expect(vpnServiceKt, contains('keepVpnOnTaskRemoved'));
+      expect(vpnServiceKt, contains('.setMtu(vpnMtu.coerceIn(1280, 9000))'));
       expect(vpnServiceKt, contains('isCorePortListening'));
 
       final mainActivityKt = File('android/app/src/main/kotlin/com/wmimo/app/MainActivity.kt').readAsStringSync();
       expect(mainActivityKt, contains('"setExcludeFromRecents"'));
+      expect(mainActivityKt, contains('"updateVpnKeepAlive"'));
       expect(mainActivityKt, contains('task.setExcludeFromRecents(enable)'));
     });
 

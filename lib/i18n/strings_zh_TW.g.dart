@@ -958,6 +958,21 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => '外部請求重新連線代理，是否允許？';
 	@override String get tvModeTips => '專為 Android TV 與遙控器最佳化：方向鍵防卡焦點、確認鍵彈窗輸入及高對比度焦點邊框';
 	@override String get tapQrToEnlarge => '點擊二維碼放大預覽';
+	@override String get keepVpnOnTaskRemoved => '移除背景工作時保持連線';
+	@override String get keepVpnOnTaskRemovedTips => '從最近工作卡片滑掉後繼續保持代理連線，可在系統通知列點擊「中斷」關閉';
+	@override String get tunMtuTips => '建議 1280-1500（預設 1500），最高支援 9000 巨型幀；修改後需重新連線 TUN';
+	@override String get mergeProfiles => '合併多訂閱';
+	@override String get mergeProfilesDesc => '將多個訂閱的節點聚合成一個設定，支援同頁篩選與策略群組分流';
+	@override String get mergeProfilesBadge => '聚合';
+	@override String get mergeSelectSources => '選擇訂閱來源（至少 2 個）';
+	@override String get mergeMinTwoError => '請至少選擇 2 個來源訂閱設定';
+	@override String get mergeRuleSource => '分流規則來源';
+	@override String get mergeRuleDefault => '內建預設規則';
+	@override String get loadBalanceStrategy => '負載平衡策略';
+	@override String get loadBalanceRoundRobin => '輪詢切換 (round-robin)';
+	@override String get loadBalanceConsistentHash => '一致性雜湊 (consistent-hashing)';
+	@override String get loadBalanceRoundRobinTip => '依序在可用節點間輪流分派請求；一致性雜湊會讓相同網域固定走同一節點';
+	@override String get allSources => '全部訂閱';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsZhTw {
 			'meta.schemeReconnectConfirm' => '外部請求重新連線代理，是否允許？',
 			'meta.tvModeTips' => '專為 Android TV 與遙控器最佳化：方向鍵防卡焦點、確認鍵彈窗輸入及高對比度焦點邊框',
 			'meta.tapQrToEnlarge' => '點擊二維碼放大預覽',
+			'meta.keepVpnOnTaskRemoved' => '移除背景工作時保持連線',
+			'meta.keepVpnOnTaskRemovedTips' => '從最近工作卡片滑掉後繼續保持代理連線，可在系統通知列點擊「中斷」關閉',
+			'meta.tunMtuTips' => '建議 1280-1500（預設 1500），最高支援 9000 巨型幀；修改後需重新連線 TUN',
+			'meta.mergeProfiles' => '合併多訂閱',
+			'meta.mergeProfilesDesc' => '將多個訂閱的節點聚合成一個設定，支援同頁篩選與策略群組分流',
+			'meta.mergeProfilesBadge' => '聚合',
+			'meta.mergeSelectSources' => '選擇訂閱來源（至少 2 個）',
+			'meta.mergeMinTwoError' => '請至少選擇 2 個來源訂閱設定',
+			'meta.mergeRuleSource' => '分流規則來源',
+			'meta.mergeRuleDefault' => '內建預設規則',
+			'meta.loadBalanceStrategy' => '負載平衡策略',
+			'meta.loadBalanceRoundRobin' => '輪詢切換 (round-robin)',
+			'meta.loadBalanceConsistentHash' => '一致性雜湊 (consistent-hashing)',
+			'meta.loadBalanceRoundRobinTip' => '依序在可用節點間輪流分派請求；一致性雜湊會讓相同網域固定走同一節點',
+			'meta.allSources' => '全部訂閱',
 			'permission.camera' => '相機',
 			'permission.screen' => '螢幕錄製',
 			'permission.appQuery' => '取得應用程式列表',

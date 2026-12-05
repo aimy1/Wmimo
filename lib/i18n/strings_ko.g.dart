@@ -958,6 +958,21 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => '외부에서 프록시 재연결을 요청했습니다. 허용하시겠습니까?';
 	@override String get tvModeTips => 'Android TV 및 리모컨 최적화: 방향키 포커스 갇힘 방지, 확인 키 팝업 입력 및 고대비 포커스 테두리';
 	@override String get tapQrToEnlarge => 'QR 코드를 탭하여 확대';
+	@override String get keepVpnOnTaskRemoved => '백그라운드 작업 제거 시 연결 유지';
+	@override String get keepVpnOnTaskRemovedTips => '최근 앱에서 스와이프해 닫아도 VPN 연결을 유지하며, 알림 표시줄의 연결 해제로 중지할 수 있습니다';
+	@override String get tunMtuTips => '권장 1280-1500(기본 1500), 점보 프레임용 최대 9000 지원. 변경 후 TUN을 다시 연결하세요';
+	@override String get mergeProfiles => '다중 구독 병합';
+	@override String get mergeProfilesDesc => '여러 구독의 노드를 하나의 프로필로 통합하여 출처 필터링 및 그룹 라우팅을 지원합니다';
+	@override String get mergeProfilesBadge => '병합';
+	@override String get mergeSelectSources => '원본 프로필 선택 (최소 2개)';
+	@override String get mergeMinTwoError => '원본 프로필을 2개 이상 선택하세요';
+	@override String get mergeRuleSource => '라우팅 규칙 출처';
+	@override String get mergeRuleDefault => '기본 내장 규칙';
+	@override String get loadBalanceStrategy => '로드 밸런스 전략';
+	@override String get loadBalanceRoundRobin => '라운드로빈 (round-robin)';
+	@override String get loadBalanceConsistentHash => '일관된 해시 (consistent-hashing)';
+	@override String get loadBalanceRoundRobinTip => '정상 노드 간에 요청을 순차적으로 분산합니다. 일관된 해시는 동일 대상을 같은 노드에 고정합니다';
+	@override String get allSources => '전체 구독';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsKo {
 			'meta.schemeReconnectConfirm' => '외부에서 프록시 재연결을 요청했습니다. 허용하시겠습니까?',
 			'meta.tvModeTips' => 'Android TV 및 리모컨 최적화: 방향키 포커스 갇힘 방지, 확인 키 팝업 입력 및 고대비 포커스 테두리',
 			'meta.tapQrToEnlarge' => 'QR 코드를 탭하여 확대',
+			'meta.keepVpnOnTaskRemoved' => '백그라운드 작업 제거 시 연결 유지',
+			'meta.keepVpnOnTaskRemovedTips' => '최근 앱에서 스와이프해 닫아도 VPN 연결을 유지하며, 알림 표시줄의 연결 해제로 중지할 수 있습니다',
+			'meta.tunMtuTips' => '권장 1280-1500(기본 1500), 점보 프레임용 최대 9000 지원. 변경 후 TUN을 다시 연결하세요',
+			'meta.mergeProfiles' => '다중 구독 병합',
+			'meta.mergeProfilesDesc' => '여러 구독의 노드를 하나의 프로필로 통합하여 출처 필터링 및 그룹 라우팅을 지원합니다',
+			'meta.mergeProfilesBadge' => '병합',
+			'meta.mergeSelectSources' => '원본 프로필 선택 (최소 2개)',
+			'meta.mergeMinTwoError' => '원본 프로필을 2개 이상 선택하세요',
+			'meta.mergeRuleSource' => '라우팅 규칙 출처',
+			'meta.mergeRuleDefault' => '기본 내장 규칙',
+			'meta.loadBalanceStrategy' => '로드 밸런스 전략',
+			'meta.loadBalanceRoundRobin' => '라운드로빈 (round-robin)',
+			'meta.loadBalanceConsistentHash' => '일관된 해시 (consistent-hashing)',
+			'meta.loadBalanceRoundRobinTip' => '정상 노드 간에 요청을 순차적으로 분산합니다. 일관된 해시는 동일 대상을 같은 노드에 고정합니다',
+			'meta.allSources' => '전체 구독',
 			'permission.camera' => '카메라',
 			'permission.screen' => '화면 녹화',
 			'permission.appQuery' => '애플리케이션 목록 가져오기',

@@ -958,6 +958,21 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => 'طلب خارجي يريد إعادة الاتصال بالوكيل. هل تسمح؟';
 	@override String get tvModeTips => 'محسّن لتلفزيون أندرويد وجهاز التحكم: تنقل سلس بالأسهم، إدخال منبثق بزر التأكيد وإطار تركيز واضح';
 	@override String get tapQrToEnlarge => 'اضغط على رمز QR للتكبير';
+	@override String get keepVpnOnTaskRemoved => 'إبقاء الاتصال عند إزالة المهمة بالخلفية';
+	@override String get keepVpnOnTaskRemovedTips => 'يستمر اتصال VPN عند إزالة التطبيق من الأخيرة؛ أوقفه من زر القطع في شريط الإشعارات';
+	@override String get tunMtuTips => 'الموصى به 1280-1500 (الافتراضي 1500) وحتى 9000 للإطارات الضخمة؛ أعد توصيل TUN بعد التغيير';
+	@override String get mergeProfiles => 'دمج الاشتراكات';
+	@override String get mergeProfilesDesc => 'تجميع عقد عدة اشتراكات في ملف واحد مع تصفية حسب المصدر';
+	@override String get mergeProfilesBadge => 'مدمج';
+	@override String get mergeSelectSources => 'اختر الاشتراكات المصدرية (2 على الأقل)';
+	@override String get mergeMinTwoError => 'يرجى اختيار ملفين مصدريين على الأقل';
+	@override String get mergeRuleSource => 'مصدر قواعد التوجيه';
+	@override String get mergeRuleDefault => 'القواعد الافتراضية المدمجة';
+	@override String get loadBalanceStrategy => 'استراتيجية توزيع الحمل';
+	@override String get loadBalanceRoundRobin => 'تبديل دوري (round-robin)';
+	@override String get loadBalanceConsistentHash => 'تجزئة متسقة (consistent-hashing)';
+	@override String get loadBalanceRoundRobinTip => 'توزيع الطلبات بالتناوب بين العقد المتاحة بدلا من تثبيت الوجهة على عقدة واحدة';
+	@override String get allSources => 'جميع المصادر';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsAr {
 			'meta.schemeReconnectConfirm' => 'طلب خارجي يريد إعادة الاتصال بالوكيل. هل تسمح؟',
 			'meta.tvModeTips' => 'محسّن لتلفزيون أندرويد وجهاز التحكم: تنقل سلس بالأسهم، إدخال منبثق بزر التأكيد وإطار تركيز واضح',
 			'meta.tapQrToEnlarge' => 'اضغط على رمز QR للتكبير',
+			'meta.keepVpnOnTaskRemoved' => 'إبقاء الاتصال عند إزالة المهمة بالخلفية',
+			'meta.keepVpnOnTaskRemovedTips' => 'يستمر اتصال VPN عند إزالة التطبيق من الأخيرة؛ أوقفه من زر القطع في شريط الإشعارات',
+			'meta.tunMtuTips' => 'الموصى به 1280-1500 (الافتراضي 1500) وحتى 9000 للإطارات الضخمة؛ أعد توصيل TUN بعد التغيير',
+			'meta.mergeProfiles' => 'دمج الاشتراكات',
+			'meta.mergeProfilesDesc' => 'تجميع عقد عدة اشتراكات في ملف واحد مع تصفية حسب المصدر',
+			'meta.mergeProfilesBadge' => 'مدمج',
+			'meta.mergeSelectSources' => 'اختر الاشتراكات المصدرية (2 على الأقل)',
+			'meta.mergeMinTwoError' => 'يرجى اختيار ملفين مصدريين على الأقل',
+			'meta.mergeRuleSource' => 'مصدر قواعد التوجيه',
+			'meta.mergeRuleDefault' => 'القواعد الافتراضية المدمجة',
+			'meta.loadBalanceStrategy' => 'استراتيجية توزيع الحمل',
+			'meta.loadBalanceRoundRobin' => 'تبديل دوري (round-robin)',
+			'meta.loadBalanceConsistentHash' => 'تجزئة متسقة (consistent-hashing)',
+			'meta.loadBalanceRoundRobinTip' => 'توزيع الطلبات بالتناوب بين العقد المتاحة بدلا من تثبيت الوجهة على عقدة واحدة',
+			'meta.allSources' => 'جميع المصادر',
 			'permission.camera' => 'الكاميرا',
 			'permission.screen' => 'تسجيل الشاشة',
 			'permission.appQuery' => 'الحصول على قائمة التطبيقات',

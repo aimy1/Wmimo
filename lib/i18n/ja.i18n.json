@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "外部からプロキシ切断のリクエストがあります。許可しますか？",
     "schemeReconnectConfirm": "外部からプロキシ再接続のリクエストがあります。許可しますか？",
     "tvModeTips": "Android TV・リモコン操作に最適化：十字キーのフォーカス移動保護、決定キーでのポップアップ入力、高コントラスト枠線",
-    "tapQrToEnlarge": "QR コードをタップして拡大"
+    "tapQrToEnlarge": "QR コードをタップして拡大",
+    "keepVpnOnTaskRemoved": "バックグラウンドタスク削除時も接続を維持",
+    "keepVpnOnTaskRemovedTips": "履歴からアプリをスワイプしてもVPN接続を維持します。通知バーの「切断」で停止できます",
+    "tunMtuTips": "推奨 1280-1500（既定 1500）、ジャンボフレーム向けに最大 9000 まで設定可能。変更後はTUNを再接続してください",
+    "mergeProfiles": "複数サブスク統合",
+    "mergeProfilesDesc": "複数のサブスクリプションを1つの設定に統合し、ソース別フィルタやグループ分けに対応します",
+    "mergeProfilesBadge": "統合",
+    "mergeSelectSources": "統合元プロファイルを選択（2つ以上）",
+    "mergeMinTwoError": "統合元プロファイルを2つ以上選択してください",
+    "mergeRuleSource": "ルーティングルールの引用元",
+    "mergeRuleDefault": "内蔵デフォルトルール",
+    "loadBalanceStrategy": "負荷分散ストラテジー",
+    "loadBalanceRoundRobin": "ラウンドロビン (round-robin)",
+    "loadBalanceConsistentHash": "コンシステントハッシュ (consistent-hashing)",
+    "loadBalanceRoundRobinTip": "正常なノード間でリクエストを順番に振り分けます。ハッシュ方式では同じ宛先を同一ノードに固定します",
+    "allSources": "すべてのソース"
   },
   "permission": {
     "camera": "カメラ",

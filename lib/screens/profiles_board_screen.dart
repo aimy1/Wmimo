@@ -8,6 +8,7 @@ import 'package:wmimo/app/utils/file_utils.dart';
 import 'package:wmimo/app/utils/path_utils.dart';
 import 'package:wmimo/app/utils/platform_utils.dart';
 import 'package:wmimo/i18n/strings.g.dart';
+import 'package:wmimo/screens/add_merged_profile_screen.dart';
 import 'package:wmimo/screens/add_profile_by_import_from_file_screen.dart';
 import 'package:wmimo/screens/add_profile_by_scan_qrcode_screen.dart';
 import 'package:wmimo/screens/add_profile_by_url_screen.dart';
@@ -303,6 +304,26 @@ class _ProfilesBoardScreenState extends State<ProfilesBoardScreen>
               ),
             );
           }
+          await _reloadProfiles();
+        },
+      ),
+      ListTile(
+        leading: const Icon(Icons.layers_outlined),
+        title: Text(tcontext.meta.mergeProfiles),
+        subtitle: Text(
+          tcontext.meta.mergeProfilesDesc,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        onTap: () async {
+          Navigator.of(context).pop();
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              settings: AddMergedProfileScreen.routSettings(),
+              builder: (context) => const AddMergedProfileScreen(),
+            ),
+          );
           await _reloadProfiles();
         },
       ),

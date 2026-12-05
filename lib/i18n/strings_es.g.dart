@@ -958,6 +958,21 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => 'Una solicitud externa desea reconectar el proxy. ¿Permitir?';
 	@override String get tvModeTips => 'Optimizado para Android TV y control remoto: navegación fluida con cruceta, entrada emergente y borde de enfoque';
 	@override String get tapQrToEnlarge => 'Toca el código QR para ampliar';
+	@override String get keepVpnOnTaskRemoved => 'Mantener conexión al quitar tarea en segundo plano';
+	@override String get keepVpnOnTaskRemovedTips => 'Mantiene la VPN al deslizar la app en recientes; toca Desconectar en la notificación para detener';
+	@override String get tunMtuTips => 'Recomendado 1280-1500 (por defecto 1500), hasta 9000 para tramas jumbo; reconecta TUN tras cambiar';
+	@override String get mergeProfiles => 'Combinar suscripciones';
+	@override String get mergeProfilesDesc => 'Unifica nodos de varias suscripciones en un perfil con filtro por origen';
+	@override String get mergeProfilesBadge => 'Combinado';
+	@override String get mergeSelectSources => 'Seleccionar orígenes (mínimo 2)';
+	@override String get mergeMinTwoError => 'Selecciona al menos 2 perfiles de origen';
+	@override String get mergeRuleSource => 'Origen de reglas de enrutamiento';
+	@override String get mergeRuleDefault => 'Reglas predeterminadas integradas';
+	@override String get loadBalanceStrategy => 'Estrategia de balanceo';
+	@override String get loadBalanceRoundRobin => 'Round-Robin (por turnos)';
+	@override String get loadBalanceConsistentHash => 'Hash consistente (por destino)';
+	@override String get loadBalanceRoundRobinTip => 'Distribuye peticiones por turnos entre nodos sanos; el hash fija cada destino a un nodo';
+	@override String get allSources => 'Todos los orígenes';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsEs {
 			'meta.schemeReconnectConfirm' => 'Una solicitud externa desea reconectar el proxy. ¿Permitir?',
 			'meta.tvModeTips' => 'Optimizado para Android TV y control remoto: navegación fluida con cruceta, entrada emergente y borde de enfoque',
 			'meta.tapQrToEnlarge' => 'Toca el código QR para ampliar',
+			'meta.keepVpnOnTaskRemoved' => 'Mantener conexión al quitar tarea en segundo plano',
+			'meta.keepVpnOnTaskRemovedTips' => 'Mantiene la VPN al deslizar la app en recientes; toca Desconectar en la notificación para detener',
+			'meta.tunMtuTips' => 'Recomendado 1280-1500 (por defecto 1500), hasta 9000 para tramas jumbo; reconecta TUN tras cambiar',
+			'meta.mergeProfiles' => 'Combinar suscripciones',
+			'meta.mergeProfilesDesc' => 'Unifica nodos de varias suscripciones en un perfil con filtro por origen',
+			'meta.mergeProfilesBadge' => 'Combinado',
+			'meta.mergeSelectSources' => 'Seleccionar orígenes (mínimo 2)',
+			'meta.mergeMinTwoError' => 'Selecciona al menos 2 perfiles de origen',
+			'meta.mergeRuleSource' => 'Origen de reglas de enrutamiento',
+			'meta.mergeRuleDefault' => 'Reglas predeterminadas integradas',
+			'meta.loadBalanceStrategy' => 'Estrategia de balanceo',
+			'meta.loadBalanceRoundRobin' => 'Round-Robin (por turnos)',
+			'meta.loadBalanceConsistentHash' => 'Hash consistente (por destino)',
+			'meta.loadBalanceRoundRobinTip' => 'Distribuye peticiones por turnos entre nodos sanos; el hash fija cada destino a un nodo',
+			'meta.allSources' => 'Todos los orígenes',
 			'permission.camera' => 'Cámara',
 			'permission.screen' => 'Grabación de Pantalla',
 			'permission.appQuery' => 'Obtener Lista de Aplicaciones',

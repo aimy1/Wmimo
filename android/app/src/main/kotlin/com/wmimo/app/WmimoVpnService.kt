@@ -26,6 +26,8 @@ class WmimoVpnService : VpnService() {
     private var vpnInterface: ParcelFileDescriptor? = null
     private var isRunning = false
     private var mixedPort = 7890
+    private var vpnMtu = 1500
+    private var keepVpnOnTaskRemoved = true
     private var perAppEnable = false
     private var perAppWhitelist = false
     private var perAppPackages: ArrayList<String> = ArrayList()
@@ -156,6 +158,7 @@ class WmimoVpnService : VpnService() {
 
     override fun onCreate() {
         super.onCreate()
+        keepVpnOnTaskRemoved = WmimoWidgetUpdater.loadVpnKeepAlive(this)
         createNotificationChannel()
     }
 
@@ -167,6 +170,15 @@ class WmimoVpnService : VpnService() {
                 isStarting = false
                 if (intent?.hasExtra("mixedPort") == true) {
                     mixedPort = intent.getIntExtra("mixedPort", 7890)
+                }
+                if (intent?.hasExtra("mtu") == true) {
+                    vpnMtu = intent.getIntExtra("mtu", 1500).coerceIn(1280, 9000)
+                }
+                if (intent?.hasExtra("keepVpnOnTaskRemoved") == true) {
+                    keepVpnOnTaskRemoved = intent.getBooleanExtra("keepVpnOnTaskRemoved", true)
+                    WmimoWidgetUpdater.saveVpnKeepAlive(this, keepVpnOnTaskRemoved)
+                } else {
+                    keepVpnOnTaskRemoved = WmimoWidgetUpdater.loadVpnKeepAlive(this)
                 }
                 if (intent?.hasExtra("perAppEnable") == true) {
                     perAppEnable = intent.getBooleanExtra("perAppEnable", false)
@@ -200,6 +212,10 @@ class WmimoVpnService : VpnService() {
                 }
                 intent?.getStringExtra("notificationDisconnect")?.let {
                     if (it.isNotEmpty()) currentNotificationDisconnect = it
+                }
+                if (intent?.hasExtra("keepVpnOnTaskRemoved") == true) {
+                    keepVpnOnTaskRemoved = intent.getBooleanExtra("keepVpnOnTaskRemoved", true)
+                    WmimoWidgetUpdater.saveVpnKeepAlive(this, keepVpnOnTaskRemoved)
                 }
                 updateNotification()
             }
@@ -308,6 +324,9 @@ class WmimoVpnService : VpnService() {
                 }
 
                 mixedPort = cfg.mixedPort
+                vpnMtu = cfg.mtu.coerceIn(1280, 9000)
+                keepVpnOnTaskRemoved = cfg.keepVpnOnTaskRemoved
+                WmimoWidgetUpdater.saveVpnKeepAlive(this, keepVpnOnTaskRemoved)
                 perAppEnable = cfg.perAppEnable
                 perAppWhitelist = cfg.perAppWhitelist
                 perAppPackages = ArrayList(cfg.perAppPackages)
@@ -532,7 +551,7 @@ class WmimoVpnService : VpnService() {
         try {
             val builder = Builder()
                 .setSession("Wmimo")
-                .setMtu(1500)
+                .setMtu(vpnMtu.coerceIn(1280, 9000))
                 .addAddress("172.19.0.1", 30)
                 .addDnsServer("223.5.5.5")
                 .addDnsServer("1.1.1.1")
@@ -658,7 +677,10 @@ class WmimoVpnService : VpnService() {
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
-        stopVpn()
+        val shouldKeep = keepVpnOnTaskRemoved && WmimoWidgetUpdater.loadVpnKeepAlive(this)
+        if (!shouldKeep) {
+            stopVpn()
+        }
         super.onTaskRemoved(rootIntent)
     }
 

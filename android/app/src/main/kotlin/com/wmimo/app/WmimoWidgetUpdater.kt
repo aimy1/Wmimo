@@ -32,6 +32,7 @@ object WmimoWidgetUpdater {
     private const val KEY_OVERRIDE_NODE = "override_node"
     private const val KEY_OVERRIDE_VPN_STOPPED = "override_vpn_stopped"
     private const val KEY_NATIVE_START_CONFIG = "native_start_config"
+    private const val KEY_KEEP_VPN_ON_TASK_REMOVED = "keep_vpn_on_task_removed"
 
     data class NativeStartConfig(
         val configPath: String,
@@ -44,6 +45,8 @@ object WmimoWidgetUpdater {
         val perAppEnable: Boolean,
         val perAppWhitelist: Boolean,
         val perAppPackages: ArrayList<String>,
+        val mtu: Int = 1500,
+        val keepVpnOnTaskRemoved: Boolean = true,
         val notificationContent: String,
         val notificationDisconnect: String
     )
@@ -146,10 +149,39 @@ object WmimoWidgetUpdater {
                 if (s.isNotEmpty()) pkgArr.put(s)
             }
             obj.put("perAppPackages", pkgArr)
+            val rawMtu = (map["mtu"] as? Number)?.toInt() ?: 1500
+            val mtu = rawMtu.coerceIn(1280, 9000)
+            val keepVpnOnTaskRemoved = map["keepVpnOnTaskRemoved"] as? Boolean ?: loadVpnKeepAlive(context)
+            obj.put("mtu", mtu)
+            obj.put("keepVpnOnTaskRemoved", keepVpnOnTaskRemoved)
             obj.put("notificationContent", map["notificationContent"]?.toString() ?: "")
             obj.put("notificationDisconnect", map["notificationDisconnect"]?.toString() ?: "")
-            prefs(context).edit().putString(KEY_NATIVE_START_CONFIG, obj.toString()).apply()
+            prefs(context).edit()
+                .putString(KEY_NATIVE_START_CONFIG, obj.toString())
+                .putBoolean(KEY_KEEP_VPN_ON_TASK_REMOVED, keepVpnOnTaskRemoved)
+                .apply()
         } catch (_: Throwable) {}
+    }
+
+    fun saveVpnKeepAlive(context: Context, keepAlive: Boolean) {
+        try {
+            val edit = prefs(context).edit().putBoolean(KEY_KEEP_VPN_ON_TASK_REMOVED, keepAlive)
+            val raw = prefs(context).getString(KEY_NATIVE_START_CONFIG, null)
+            if (!raw.isNullOrEmpty()) {
+                val obj = JSONObject(raw)
+                obj.put("keepVpnOnTaskRemoved", keepAlive)
+                edit.putString(KEY_NATIVE_START_CONFIG, obj.toString())
+            }
+            edit.apply()
+        } catch (_: Throwable) {}
+    }
+
+    fun loadVpnKeepAlive(context: Context): Boolean {
+        return try {
+            prefs(context).getBoolean(KEY_KEEP_VPN_ON_TASK_REMOVED, true)
+        } catch (_: Throwable) {
+            true
+        }
     }
 
     fun loadNativeStartConfig(context: Context): NativeStartConfig? {
@@ -172,6 +204,8 @@ object WmimoWidgetUpdater {
             }
             val mixedPort = obj.optInt("mixedPort", 7890).let { if (it > 0) it else 7890 }
             val controlPort = obj.optInt("controlPort", 9090).let { if (it > 0) it else 9090 }
+            val mtu = obj.optInt("mtu", 1500).coerceIn(1280, 9000)
+            val keepVpnOnTaskRemoved = obj.optBoolean("keepVpnOnTaskRemoved", loadVpnKeepAlive(context))
             NativeStartConfig(
                 configPath = configPath,
                 workDir = obj.optString("workDir", "").trim(),
@@ -183,6 +217,8 @@ object WmimoWidgetUpdater {
                 perAppEnable = obj.optBoolean("perAppEnable", false),
                 perAppWhitelist = obj.optBoolean("perAppWhitelist", false),
                 perAppPackages = pkgs,
+                mtu = mtu,
+                keepVpnOnTaskRemoved = keepVpnOnTaskRemoved,
                 notificationContent = obj.optString("notificationContent", ""),
                 notificationDisconnect = obj.optString("notificationDisconnect", "")
             )

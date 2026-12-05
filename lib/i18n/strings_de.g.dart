@@ -958,6 +958,21 @@ class _Translations$meta$de implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => 'Eine externe Anfrage möchte den Proxy neu verbinden. Erlauben?';
 	@override String get tvModeTips => 'Optimiert für Android TV & Steuerkreuz-Fernbedienungen: Fokus-Führung, Eingabedialog bei Auswahl und kontrastreicher Fokusrahmen';
 	@override String get tapQrToEnlarge => 'QR-Code zum Vergrößern antippen';
+	@override String get keepVpnOnTaskRemoved => 'Verbindung beim Entfernen aus letzten Apps halten';
+	@override String get keepVpnOnTaskRemovedTips => 'VPN beim Wischen aus den letzten Apps verbunden lassen; über die Benachrichtigung trennen';
+	@override String get tunMtuTips => 'Empfohlen 1280-1500 (Standard 1500), bis 9000 für Jumbo-Frames; TUN danach neu verbinden';
+	@override String get mergeProfiles => 'Abos zusammenführen';
+	@override String get mergeProfilesDesc => 'Knoten mehrerer Abonnements mit Quellenfilter in einem Profil vereinen';
+	@override String get mergeProfilesBadge => 'Kombiniert';
+	@override String get mergeSelectSources => 'Quellprofile wählen (mindestens 2)';
+	@override String get mergeMinTwoError => 'Bitte mindestens 2 Quellprofile auswählen';
+	@override String get mergeRuleSource => 'Quelle der Routing-Regeln';
+	@override String get mergeRuleDefault => 'Integrierte Standardregeln';
+	@override String get loadBalanceStrategy => 'Load-Balance-Strategie';
+	@override String get loadBalanceRoundRobin => 'Round-Robin (Reihum wechseln)';
+	@override String get loadBalanceConsistentHash => 'Consistent Hashing (Ziel-Bindung)';
+	@override String get loadBalanceRoundRobinTip => 'Anfragen der Reihe nach über gesunde Knoten verteilen; Hashing bindet ein Ziel an einen Knoten';
+	@override String get allSources => 'Alle Quellen';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsDe {
 			'meta.schemeReconnectConfirm' => 'Eine externe Anfrage möchte den Proxy neu verbinden. Erlauben?',
 			'meta.tvModeTips' => 'Optimiert für Android TV & Steuerkreuz-Fernbedienungen: Fokus-Führung, Eingabedialog bei Auswahl und kontrastreicher Fokusrahmen',
 			'meta.tapQrToEnlarge' => 'QR-Code zum Vergrößern antippen',
+			'meta.keepVpnOnTaskRemoved' => 'Verbindung beim Entfernen aus letzten Apps halten',
+			'meta.keepVpnOnTaskRemovedTips' => 'VPN beim Wischen aus den letzten Apps verbunden lassen; über die Benachrichtigung trennen',
+			'meta.tunMtuTips' => 'Empfohlen 1280-1500 (Standard 1500), bis 9000 für Jumbo-Frames; TUN danach neu verbinden',
+			'meta.mergeProfiles' => 'Abos zusammenführen',
+			'meta.mergeProfilesDesc' => 'Knoten mehrerer Abonnements mit Quellenfilter in einem Profil vereinen',
+			'meta.mergeProfilesBadge' => 'Kombiniert',
+			'meta.mergeSelectSources' => 'Quellprofile wählen (mindestens 2)',
+			'meta.mergeMinTwoError' => 'Bitte mindestens 2 Quellprofile auswählen',
+			'meta.mergeRuleSource' => 'Quelle der Routing-Regeln',
+			'meta.mergeRuleDefault' => 'Integrierte Standardregeln',
+			'meta.loadBalanceStrategy' => 'Load-Balance-Strategie',
+			'meta.loadBalanceRoundRobin' => 'Round-Robin (Reihum wechseln)',
+			'meta.loadBalanceConsistentHash' => 'Consistent Hashing (Ziel-Bindung)',
+			'meta.loadBalanceRoundRobinTip' => 'Anfragen der Reihe nach über gesunde Knoten verteilen; Hashing bindet ein Ziel an einen Knoten',
+			'meta.allSources' => 'Alle Quellen',
 			'permission.camera' => 'Kamera',
 			'permission.screen' => 'Bildschirmaufnahme',
 			'permission.appQuery' => 'App-Liste abrufen',

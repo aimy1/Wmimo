@@ -2540,6 +2540,51 @@ class Translations$meta$en {
 
 	/// en: 'Tap QR code to enlarge'
 	String get tapQrToEnlarge => 'Tap QR code to enlarge';
+
+	/// en: 'Keep Connected on Task Removal'
+	String get keepVpnOnTaskRemoved => 'Keep Connected on Task Removal';
+
+	/// en: 'Keep VPN connected when swiping away from Recents; tap Disconnect in the notification bar to stop'
+	String get keepVpnOnTaskRemovedTips => 'Keep VPN connected when swiping away from Recents; tap Disconnect in the notification bar to stop';
+
+	/// en: 'Recommended 1280-1500 (default 1500), up to 9000 for jumbo frames; reconnect TUN after changing'
+	String get tunMtuTips => 'Recommended 1280-1500 (default 1500), up to 9000 for jumbo frames; reconnect TUN after changing';
+
+	/// en: 'Merge Subscriptions'
+	String get mergeProfiles => 'Merge Subscriptions';
+
+	/// en: 'Combine nodes from multiple subscriptions into one unified profile with source filtering'
+	String get mergeProfilesDesc => 'Combine nodes from multiple subscriptions into one unified profile with source filtering';
+
+	/// en: 'Merged'
+	String get mergeProfilesBadge => 'Merged';
+
+	/// en: 'Select Source Profiles (at least 2)'
+	String get mergeSelectSources => 'Select Source Profiles (at least 2)';
+
+	/// en: 'Please select at least 2 source profiles'
+	String get mergeMinTwoError => 'Please select at least 2 source profiles';
+
+	/// en: 'Routing Rules Source'
+	String get mergeRuleSource => 'Routing Rules Source';
+
+	/// en: 'Built-in Default Rules'
+	String get mergeRuleDefault => 'Built-in Default Rules';
+
+	/// en: 'Load Balance Strategy'
+	String get loadBalanceStrategy => 'Load Balance Strategy';
+
+	/// en: 'Round-Robin (Switch in Turn)'
+	String get loadBalanceRoundRobin => 'Round-Robin (Switch in Turn)';
+
+	/// en: 'Consistent Hash (Pin by Target)'
+	String get loadBalanceConsistentHash => 'Consistent Hash (Pin by Target)';
+
+	/// en: 'Distribute requests across healthy nodes sequentially; consistent hashing pins the same destination to one node'
+	String get loadBalanceRoundRobinTip => 'Distribute requests across healthy nodes sequentially; consistent hashing pins the same destination to one node';
+
+	/// en: 'All Sources'
+	String get allSources => 'All Sources';
 }
 
 // Path: permission
@@ -4076,6 +4121,21 @@ extension on Translations {
 			'meta.schemeReconnectConfirm' => 'An external request wants to reconnect the proxy. Allow?',
 			'meta.tvModeTips' => 'Optimized for Android TV & D-pad remotes: focus traversal guard, popup input on Select, and high-contrast focus ring',
 			'meta.tapQrToEnlarge' => 'Tap QR code to enlarge',
+			'meta.keepVpnOnTaskRemoved' => 'Keep Connected on Task Removal',
+			'meta.keepVpnOnTaskRemovedTips' => 'Keep VPN connected when swiping away from Recents; tap Disconnect in the notification bar to stop',
+			'meta.tunMtuTips' => 'Recommended 1280-1500 (default 1500), up to 9000 for jumbo frames; reconnect TUN after changing',
+			'meta.mergeProfiles' => 'Merge Subscriptions',
+			'meta.mergeProfilesDesc' => 'Combine nodes from multiple subscriptions into one unified profile with source filtering',
+			'meta.mergeProfilesBadge' => 'Merged',
+			'meta.mergeSelectSources' => 'Select Source Profiles (at least 2)',
+			'meta.mergeMinTwoError' => 'Please select at least 2 source profiles',
+			'meta.mergeRuleSource' => 'Routing Rules Source',
+			'meta.mergeRuleDefault' => 'Built-in Default Rules',
+			'meta.loadBalanceStrategy' => 'Load Balance Strategy',
+			'meta.loadBalanceRoundRobin' => 'Round-Robin (Switch in Turn)',
+			'meta.loadBalanceConsistentHash' => 'Consistent Hash (Pin by Target)',
+			'meta.loadBalanceRoundRobinTip' => 'Distribute requests across healthy nodes sequentially; consistent hashing pins the same destination to one node',
+			'meta.allSources' => 'All Sources',
 			'permission.camera' => 'Camera',
 			'permission.screen' => 'Screen Recording',
 			'permission.appQuery' => 'Get Application List',

@@ -262,6 +262,9 @@ class VPNService {
     config.mode = setting.Mode ?? "rule";
     config.tun_mode = setting.Tun?.Enable == true;
     config.tun_stack = setting.Tun?.Stack ?? "mixed";
+    config.tun_mtu = (setting.Tun?.MTU ?? 1500).clamp(1280, 9000);
+    config.keep_vpn_on_task_removed =
+        SettingManager.getConfig().keepVpnOnTaskRemoved;
     config.notification_content = t.meta.notifVpnConnected;
     config.notification_disconnect = t.meta.notifDisconnect;
     config.base_dir = await PathUtils.profileDir();

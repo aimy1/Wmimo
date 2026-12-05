@@ -560,6 +560,11 @@ class NodeRegionHelper {
     if (nodeName.contains("自动") || upper.contains("AUTO") || upper.contains("URL-TEST")) {
       return const NodeRegion(code: "AUTO", name: "自动选择", nameEn: "Auto", flag: "⚡", keywords: []);
     }
+    if (nodeName.contains("负载均衡") ||
+        upper.contains("LOAD-BALANCE") ||
+        upper.contains("LOADBALANCE")) {
+      return const NodeRegion(code: "LB", name: "负载均衡", nameEn: "Load Balance", flag: "⚖️", keywords: []);
+    }
     if (nodeName.contains("故障") || upper.contains("FALLBACK")) {
       return const NodeRegion(code: "FALLBACK", name: "故障转移", nameEn: "Fallback", flag: "🛡️", keywords: []);
     }

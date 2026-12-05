@@ -539,6 +539,8 @@ class MainActivity : FlutterActivity() {
                 }
                 "startVpnService" -> {
                     val mixedPort = call.argument<Int>("mixedPort") ?: 7890
+                    val mtu = (call.argument<Int>("mtu") ?: 1500).coerceIn(1280, 9000)
+                    val keepVpnOnTaskRemoved = call.argument<Boolean>("keepVpnOnTaskRemoved") ?: true
                     val content = call.argument<String>("notificationContent")
                     val disconnect = call.argument<String>("notificationDisconnect")
                     val perAppEnable = call.argument<Boolean>("perAppEnable") ?: false
@@ -548,9 +550,12 @@ class MainActivity : FlutterActivity() {
                         .filter { it.isNotEmpty() }
                         .distinct()
 
+                    WmimoWidgetUpdater.saveVpnKeepAlive(this, keepVpnOnTaskRemoved)
                     val intent = Intent(this, WmimoVpnService::class.java).apply {
                         action = WmimoVpnService.ACTION_START
                         putExtra("mixedPort", mixedPort)
+                        putExtra("mtu", mtu)
+                        putExtra("keepVpnOnTaskRemoved", keepVpnOnTaskRemoved)
                         if (content != null) putExtra("notificationContent", content)
                         if (disconnect != null) putExtra("notificationDisconnect", disconnect)
                         putExtra("perAppEnable", perAppEnable)
@@ -573,6 +578,18 @@ class MainActivity : FlutterActivity() {
                         if (disconnect != null) putExtra("notificationDisconnect", disconnect)
                     }
                     if (WmimoVpnService.isServiceRunning) {
+                        startService(intent)
+                    }
+                    result.success(true)
+                }
+                "updateVpnKeepAlive" -> {
+                    val keepAlive = call.argument<Boolean>("keepVpnOnTaskRemoved") ?: true
+                    WmimoWidgetUpdater.saveVpnKeepAlive(this, keepAlive)
+                    if (WmimoVpnService.isServiceRunning) {
+                        val intent = Intent(this, WmimoVpnService::class.java).apply {
+                            action = WmimoVpnService.ACTION_UPDATE
+                            putExtra("keepVpnOnTaskRemoved", keepAlive)
+                        }
                         startService(intent)
                     }
                     result.success(true)

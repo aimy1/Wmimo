@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "Внешний запрос на отключение прокси. Разрешить?",
     "schemeReconnectConfirm": "Внешний запрос на переподключение прокси. Разрешить?",
     "tvModeTips": "Оптимизировано для Android TV и пульта: защита фокуса, ввод во всплывающем окне по кнопке ОК и яркая рамка фокуса",
-    "tapQrToEnlarge": "Нажмите на QR-код, чтобы увеличить"
+    "tapQrToEnlarge": "Нажмите на QR-код, чтобы увеличить",
+    "keepVpnOnTaskRemoved": "Сохранять подключение при закрытии задачи",
+    "keepVpnOnTaskRemovedTips": "Сохранять VPN при смахивании из недавних приложений; остановить можно кнопкой в уведомлении",
+    "tunMtuTips": "Рекомендуется 1280-1500 (по умолч. 1500), до 9000 для jumbo-кадров; переподключите TUN",
+    "mergeProfiles": "Объединить подписки",
+    "mergeProfilesDesc": "Объединить узлы из нескольких подписок в один профиль с фильтрацией источников",
+    "mergeProfilesBadge": "Сводный",
+    "mergeSelectSources": "Выберите источники (минимум 2)",
+    "mergeMinTwoError": "Выберите не менее 2 исходных профилей",
+    "mergeRuleSource": "Источник правил маршрутизации",
+    "mergeRuleDefault": "Встроенные правила по умолчанию",
+    "loadBalanceStrategy": "Стратегия балансировки",
+    "loadBalanceRoundRobin": "По очереди (round-robin)",
+    "loadBalanceConsistentHash": "Консистентное хеширование (consistent-hashing)",
+    "loadBalanceRoundRobinTip": "Поочередно распределять запросы по рабочим узлам; хеширование закрепляет домен за одним узлом",
+    "allSources": "Все источники"
   },
   "permission": {
     "camera": "Камера",

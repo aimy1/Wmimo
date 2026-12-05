@@ -35,18 +35,18 @@ def main():
                 continue
             checksums.append(f"{compute_sha256(fpath)}  {fname}")
 
-    checksum_block = "\n".join(checksums) if checksums else "详见附件 SHA256SUMS.txt"
+    checksum_block = "\n".join(checksums) if checksums else "See attached SHA256SUMS.txt"
 
-    markdown = f"""## 选包建议
+    markdown = f"""## Download Guide
 
-- **Windows**：提供 `x64` 与 `arm64` 架构，可选 `Setup.exe`（安装版）或 `.zip`（便携版）
-- **Android**：提供 `arm64-v8a`（主流推荐）、`armeabi-v7a`、`x86_64` 与 `universal`（通用版）
-- **macOS**：`universal.dmg` / `.zip`（Apple Silicon `arm64` 与 Intel `x64` 双架构通用，如遇拦截执行 `sudo xattr -rd com.apple.quarantine /Applications/Wmimo.app`）
-- **Linux**：提供 `x64` 与 `arm64` 架构，含 `.AppImage` / `.deb` / `.rpm` / `.pkg.tar.zst` / `.tar.gz`
-- **iOS**：`universal.ipa`（`arm64`，支持 TrollStore / AltStore 安装）
+- **Windows**: `x64` and `arm64` builds available — choose `Setup.exe` (installer) or `.zip` (portable)
+- **Android**: `arm64-v8a` (recommended for most devices), `armeabi-v7a`, `x86_64`, and `universal`
+- **macOS**: `universal.dmg` / `.zip` (universal binary for Apple Silicon `arm64` and Intel `x64`; if blocked by Gatekeeper, run `sudo xattr -rd com.apple.quarantine /Applications/Wmimo.app`)
+- **Linux**: `x64` and `arm64` builds available in `.AppImage` / `.deb` / `.rpm` / `.pkg.tar.zst` / `.tar.gz`
+- **iOS**: `universal.ipa` (`arm64`, installable via TrollStore / AltStore)
 
 <details>
-<summary>SHA-256 校验和</summary>
+<summary>SHA-256 Checksums</summary>
 
 ```text
 {checksum_block}

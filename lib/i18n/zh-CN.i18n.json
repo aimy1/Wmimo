@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "外部请求断开代理，是否允许？",
     "schemeReconnectConfirm": "外部请求重新连接代理，是否允许？",
     "tvModeTips": "专为 Android TV 与遥控器优化：方向键防卡焦点、确认键弹窗输入及高对比度焦点边框",
-    "tapQrToEnlarge": "点击二维码放大预览"
+    "tapQrToEnlarge": "点击二维码放大预览",
+    "keepVpnOnTaskRemoved": "移除后台任务时保持连接",
+    "keepVpnOnTaskRemovedTips": "从最近任务划掉卡片后继续保持代理连接，可在系统通知栏点击“断开”关闭",
+    "tunMtuTips": "建议 1280-1500（默认 1500），最高支持 9000 巨型帧；修改后需重连 TUN",
+    "mergeProfiles": "合并多订阅",
+    "mergeProfilesDesc": "将多个订阅的节点聚合成一个配置，支持同屏筛选与策略组分流",
+    "mergeProfilesBadge": "聚合",
+    "mergeSelectSources": "选择订阅源（至少 2 个）",
+    "mergeMinTwoError": "请至少选择 2 个源订阅配置",
+    "mergeRuleSource": "分流规则来源",
+    "mergeRuleDefault": "内置默认规则",
+    "loadBalanceStrategy": "负载均衡策略",
+    "loadBalanceRoundRobin": "轮询切换 (round-robin)",
+    "loadBalanceConsistentHash": "一致性哈希 (consistent-hashing)",
+    "loadBalanceRoundRobinTip": "按顺序在可用节点间轮流分发请求；一致性哈希会使同一域名固定走同一节点",
+    "allSources": "全部订阅"
   },
   "permission": {
     "camera": "摄像头",

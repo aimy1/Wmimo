@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "Una solicitud externa desea desconectar el proxy. ¿Permitir?",
     "schemeReconnectConfirm": "Una solicitud externa desea reconectar el proxy. ¿Permitir?",
     "tvModeTips": "Optimizado para Android TV y control remoto: navegación fluida con cruceta, entrada emergente y borde de enfoque",
-    "tapQrToEnlarge": "Toca el código QR para ampliar"
+    "tapQrToEnlarge": "Toca el código QR para ampliar",
+    "keepVpnOnTaskRemoved": "Mantener conexión al quitar tarea en segundo plano",
+    "keepVpnOnTaskRemovedTips": "Mantiene la VPN al deslizar la app en recientes; toca Desconectar en la notificación para detener",
+    "tunMtuTips": "Recomendado 1280-1500 (por defecto 1500), hasta 9000 para tramas jumbo; reconecta TUN tras cambiar",
+    "mergeProfiles": "Combinar suscripciones",
+    "mergeProfilesDesc": "Unifica nodos de varias suscripciones en un perfil con filtro por origen",
+    "mergeProfilesBadge": "Combinado",
+    "mergeSelectSources": "Seleccionar orígenes (mínimo 2)",
+    "mergeMinTwoError": "Selecciona al menos 2 perfiles de origen",
+    "mergeRuleSource": "Origen de reglas de enrutamiento",
+    "mergeRuleDefault": "Reglas predeterminadas integradas",
+    "loadBalanceStrategy": "Estrategia de balanceo",
+    "loadBalanceRoundRobin": "Round-Robin (por turnos)",
+    "loadBalanceConsistentHash": "Hash consistente (por destino)",
+    "loadBalanceRoundRobinTip": "Distribuye peticiones por turnos entre nodos sanos; el hash fija cada destino a un nodo",
+    "allSources": "Todos los orígenes"
   },
   "permission": {
     "camera": "Cámara",

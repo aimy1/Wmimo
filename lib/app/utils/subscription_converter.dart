@@ -173,6 +173,15 @@ class SubscriptionConverter {
       'proxies': List.from(allProxyNames),
     };
 
+    final loadBalanceGroup = <String, dynamic>{
+      'name': '负载均衡',
+      'type': 'load-balance',
+      'strategy': 'round-robin',
+      'url': 'http://www.gstatic.com/generate_204',
+      'interval': 300,
+      'proxies': List.from(allProxyNames),
+    };
+
     final fallbackGroup = <String, dynamic>{
       'name': '故障转移',
       'type': 'fallback',
@@ -181,7 +190,7 @@ class SubscriptionConverter {
       'proxies': List.from(allProxyNames),
     };
 
-    final selectorProxies = <String>['自动选择', '故障转移'];
+    final selectorProxies = <String>['自动选择', '负载均衡', '故障转移'];
     for (var rg in proxyGroups) {
       selectorProxies.add(rg['name'].toString());
     }
@@ -194,14 +203,28 @@ class SubscriptionConverter {
       'proxies': selectorProxies,
     };
 
-    final globalProxies = <String>['节点选择', '自动选择', '故障转移', ...allProxyNames, 'DIRECT'];
+    final globalProxies = <String>[
+      '节点选择',
+      '自动选择',
+      '负载均衡',
+      '故障转移',
+      ...allProxyNames,
+      'DIRECT',
+    ];
     final globalGroup = <String, dynamic>{
       'name': 'GLOBAL',
       'type': 'select',
       'proxies': globalProxies,
     };
 
-    final fullGroups = [selectGroup, autoGroup, fallbackGroup, ...proxyGroups, globalGroup];
+    final fullGroups = [
+      selectGroup,
+      autoGroup,
+      loadBalanceGroup,
+      fallbackGroup,
+      ...proxyGroups,
+      globalGroup,
+    ];
 
     final yamlMap = {
       'port': 7890,

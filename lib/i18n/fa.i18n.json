@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "یک درخواست خارجی می‌خواهد اتصال پروکسی را قطع کند. اجازه می‌دهید؟",
     "schemeReconnectConfirm": "یک درخواست خارجی می‌خواهد دوباره به پروکسی متصل شود. اجازه می‌دهید؟",
     "tvModeTips": "بهینه‌شده برای تلویزیون اندروید و ریموت کنترل: پیمایش روان با دکمه‌های جهت‌نما، پنجره ورودی متن و کادر تمرکز واضح",
-    "tapQrToEnlarge": "برای بزرگ‌نمایی روی کد QR ضربه بزنید"
+    "tapQrToEnlarge": "برای بزرگ‌نمایی روی کد QR ضربه بزنید",
+    "keepVpnOnTaskRemoved": "حفظ اتصال هنگام حذف از وظایف پس‌زمینه",
+    "keepVpnOnTaskRemovedTips": "با بستن برنامه از فهرست اخیر، VPN قطع نمی‌شود؛ برای توقف از اعلان گزینه قطع را بزنید",
+    "tunMtuTips": "پیشنهادی 1280 تا 1500 (پیش‌فرض 1500) و پشتیبانی تا 9000؛ پس از تغییر TUN را دوباره متصل کنید",
+    "mergeProfiles": "ادغام اشتراک‌ها",
+    "mergeProfilesDesc": "ترکیب نودهای چند اشتراک در یک پروفایل یکپارچه با فیلتر بر اساس منبع",
+    "mergeProfilesBadge": "ادغامی",
+    "mergeSelectSources": "انتخاب اشتراک‌های مبدا (حداقل 2 مورد)",
+    "mergeMinTwoError": "لطفاً حداقل 2 پروفایل مبدا انتخاب کنید",
+    "mergeRuleSource": "منبع قوانین مسیریابی",
+    "mergeRuleDefault": "قوانین پیش‌فرض داخلی",
+    "loadBalanceStrategy": "استراتژی توزیع بار",
+    "loadBalanceRoundRobin": "گردشی (round-robin)",
+    "loadBalanceConsistentHash": "هش پایدار (consistent-hashing)",
+    "loadBalanceRoundRobinTip": "توزیع نوبتی درخواست‌ها بین نودهای سالم به‌جای ثابت نگه‌داشتن مقصد روی یک نود",
+    "allSources": "همه منابع"
   },
   "permission": {
     "camera": "دوربین",

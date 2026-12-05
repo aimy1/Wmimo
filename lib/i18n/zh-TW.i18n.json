@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "外部請求斷開代理，是否允許？",
     "schemeReconnectConfirm": "外部請求重新連線代理，是否允許？",
     "tvModeTips": "專為 Android TV 與遙控器最佳化：方向鍵防卡焦點、確認鍵彈窗輸入及高對比度焦點邊框",
-    "tapQrToEnlarge": "點擊二維碼放大預覽"
+    "tapQrToEnlarge": "點擊二維碼放大預覽",
+    "keepVpnOnTaskRemoved": "移除背景工作時保持連線",
+    "keepVpnOnTaskRemovedTips": "從最近工作卡片滑掉後繼續保持代理連線，可在系統通知列點擊「中斷」關閉",
+    "tunMtuTips": "建議 1280-1500（預設 1500），最高支援 9000 巨型幀；修改後需重新連線 TUN",
+    "mergeProfiles": "合併多訂閱",
+    "mergeProfilesDesc": "將多個訂閱的節點聚合成一個設定，支援同頁篩選與策略群組分流",
+    "mergeProfilesBadge": "聚合",
+    "mergeSelectSources": "選擇訂閱來源（至少 2 個）",
+    "mergeMinTwoError": "請至少選擇 2 個來源訂閱設定",
+    "mergeRuleSource": "分流規則來源",
+    "mergeRuleDefault": "內建預設規則",
+    "loadBalanceStrategy": "負載平衡策略",
+    "loadBalanceRoundRobin": "輪詢切換 (round-robin)",
+    "loadBalanceConsistentHash": "一致性雜湊 (consistent-hashing)",
+    "loadBalanceRoundRobinTip": "依序在可用節點間輪流分派請求；一致性雜湊會讓相同網域固定走同一節點",
+    "allSources": "全部訂閱"
   },
   "permission": {
     "camera": "相機",

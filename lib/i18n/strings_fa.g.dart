@@ -958,6 +958,21 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => 'یک درخواست خارجی می‌خواهد دوباره به پروکسی متصل شود. اجازه می‌دهید؟';
 	@override String get tvModeTips => 'بهینه‌شده برای تلویزیون اندروید و ریموت کنترل: پیمایش روان با دکمه‌های جهت‌نما، پنجره ورودی متن و کادر تمرکز واضح';
 	@override String get tapQrToEnlarge => 'برای بزرگ‌نمایی روی کد QR ضربه بزنید';
+	@override String get keepVpnOnTaskRemoved => 'حفظ اتصال هنگام حذف از وظایف پس‌زمینه';
+	@override String get keepVpnOnTaskRemovedTips => 'با بستن برنامه از فهرست اخیر، VPN قطع نمی‌شود؛ برای توقف از اعلان گزینه قطع را بزنید';
+	@override String get tunMtuTips => 'پیشنهادی 1280 تا 1500 (پیش‌فرض 1500) و پشتیبانی تا 9000؛ پس از تغییر TUN را دوباره متصل کنید';
+	@override String get mergeProfiles => 'ادغام اشتراک‌ها';
+	@override String get mergeProfilesDesc => 'ترکیب نودهای چند اشتراک در یک پروفایل یکپارچه با فیلتر بر اساس منبع';
+	@override String get mergeProfilesBadge => 'ادغامی';
+	@override String get mergeSelectSources => 'انتخاب اشتراک‌های مبدا (حداقل 2 مورد)';
+	@override String get mergeMinTwoError => 'لطفاً حداقل 2 پروفایل مبدا انتخاب کنید';
+	@override String get mergeRuleSource => 'منبع قوانین مسیریابی';
+	@override String get mergeRuleDefault => 'قوانین پیش‌فرض داخلی';
+	@override String get loadBalanceStrategy => 'استراتژی توزیع بار';
+	@override String get loadBalanceRoundRobin => 'گردشی (round-robin)';
+	@override String get loadBalanceConsistentHash => 'هش پایدار (consistent-hashing)';
+	@override String get loadBalanceRoundRobinTip => 'توزیع نوبتی درخواست‌ها بین نودهای سالم به‌جای ثابت نگه‌داشتن مقصد روی یک نود';
+	@override String get allSources => 'همه منابع';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsFa {
 			'meta.schemeReconnectConfirm' => 'یک درخواست خارجی می‌خواهد دوباره به پروکسی متصل شود. اجازه می‌دهید؟',
 			'meta.tvModeTips' => 'بهینه‌شده برای تلویزیون اندروید و ریموت کنترل: پیمایش روان با دکمه‌های جهت‌نما، پنجره ورودی متن و کادر تمرکز واضح',
 			'meta.tapQrToEnlarge' => 'برای بزرگ‌نمایی روی کد QR ضربه بزنید',
+			'meta.keepVpnOnTaskRemoved' => 'حفظ اتصال هنگام حذف از وظایف پس‌زمینه',
+			'meta.keepVpnOnTaskRemovedTips' => 'با بستن برنامه از فهرست اخیر، VPN قطع نمی‌شود؛ برای توقف از اعلان گزینه قطع را بزنید',
+			'meta.tunMtuTips' => 'پیشنهادی 1280 تا 1500 (پیش‌فرض 1500) و پشتیبانی تا 9000؛ پس از تغییر TUN را دوباره متصل کنید',
+			'meta.mergeProfiles' => 'ادغام اشتراک‌ها',
+			'meta.mergeProfilesDesc' => 'ترکیب نودهای چند اشتراک در یک پروفایل یکپارچه با فیلتر بر اساس منبع',
+			'meta.mergeProfilesBadge' => 'ادغامی',
+			'meta.mergeSelectSources' => 'انتخاب اشتراک‌های مبدا (حداقل 2 مورد)',
+			'meta.mergeMinTwoError' => 'لطفاً حداقل 2 پروفایل مبدا انتخاب کنید',
+			'meta.mergeRuleSource' => 'منبع قوانین مسیریابی',
+			'meta.mergeRuleDefault' => 'قوانین پیش‌فرض داخلی',
+			'meta.loadBalanceStrategy' => 'استراتژی توزیع بار',
+			'meta.loadBalanceRoundRobin' => 'گردشی (round-robin)',
+			'meta.loadBalanceConsistentHash' => 'هش پایدار (consistent-hashing)',
+			'meta.loadBalanceRoundRobinTip' => 'توزیع نوبتی درخواست‌ها بین نودهای سالم به‌جای ثابت نگه‌داشتن مقصد روی یک نود',
+			'meta.allSources' => 'همه منابع',
 			'permission.camera' => 'دوربین',
 			'permission.screen' => 'ضبط صفحه',
 			'permission.appQuery' => 'دریافت فهرست برنامه‌ها',

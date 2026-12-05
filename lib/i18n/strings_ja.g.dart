@@ -958,6 +958,21 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get schemeReconnectConfirm => '外部からプロキシ再接続のリクエストがあります。許可しますか？';
 	@override String get tvModeTips => 'Android TV・リモコン操作に最適化：十字キーのフォーカス移動保護、決定キーでのポップアップ入力、高コントラスト枠線';
 	@override String get tapQrToEnlarge => 'QR コードをタップして拡大';
+	@override String get keepVpnOnTaskRemoved => 'バックグラウンドタスク削除時も接続を維持';
+	@override String get keepVpnOnTaskRemovedTips => '履歴からアプリをスワイプしてもVPN接続を維持します。通知バーの「切断」で停止できます';
+	@override String get tunMtuTips => '推奨 1280-1500（既定 1500）、ジャンボフレーム向けに最大 9000 まで設定可能。変更後はTUNを再接続してください';
+	@override String get mergeProfiles => '複数サブスク統合';
+	@override String get mergeProfilesDesc => '複数のサブスクリプションを1つの設定に統合し、ソース別フィルタやグループ分けに対応します';
+	@override String get mergeProfilesBadge => '統合';
+	@override String get mergeSelectSources => '統合元プロファイルを選択（2つ以上）';
+	@override String get mergeMinTwoError => '統合元プロファイルを2つ以上選択してください';
+	@override String get mergeRuleSource => 'ルーティングルールの引用元';
+	@override String get mergeRuleDefault => '内蔵デフォルトルール';
+	@override String get loadBalanceStrategy => '負荷分散ストラテジー';
+	@override String get loadBalanceRoundRobin => 'ラウンドロビン (round-robin)';
+	@override String get loadBalanceConsistentHash => 'コンシステントハッシュ (consistent-hashing)';
+	@override String get loadBalanceRoundRobinTip => '正常なノード間でリクエストを順番に振り分けます。ハッシュ方式では同じ宛先を同一ノードに固定します';
+	@override String get allSources => 'すべてのソース';
 }
 
 // Path: permission
@@ -2078,6 +2093,21 @@ extension on TranslationsJa {
 			'meta.schemeReconnectConfirm' => '外部からプロキシ再接続のリクエストがあります。許可しますか？',
 			'meta.tvModeTips' => 'Android TV・リモコン操作に最適化：十字キーのフォーカス移動保護、決定キーでのポップアップ入力、高コントラスト枠線',
 			'meta.tapQrToEnlarge' => 'QR コードをタップして拡大',
+			'meta.keepVpnOnTaskRemoved' => 'バックグラウンドタスク削除時も接続を維持',
+			'meta.keepVpnOnTaskRemovedTips' => '履歴からアプリをスワイプしてもVPN接続を維持します。通知バーの「切断」で停止できます',
+			'meta.tunMtuTips' => '推奨 1280-1500（既定 1500）、ジャンボフレーム向けに最大 9000 まで設定可能。変更後はTUNを再接続してください',
+			'meta.mergeProfiles' => '複数サブスク統合',
+			'meta.mergeProfilesDesc' => '複数のサブスクリプションを1つの設定に統合し、ソース別フィルタやグループ分けに対応します',
+			'meta.mergeProfilesBadge' => '統合',
+			'meta.mergeSelectSources' => '統合元プロファイルを選択（2つ以上）',
+			'meta.mergeMinTwoError' => '統合元プロファイルを2つ以上選択してください',
+			'meta.mergeRuleSource' => 'ルーティングルールの引用元',
+			'meta.mergeRuleDefault' => '内蔵デフォルトルール',
+			'meta.loadBalanceStrategy' => '負荷分散ストラテジー',
+			'meta.loadBalanceRoundRobin' => 'ラウンドロビン (round-robin)',
+			'meta.loadBalanceConsistentHash' => 'コンシステントハッシュ (consistent-hashing)',
+			'meta.loadBalanceRoundRobinTip' => '正常なノード間でリクエストを順番に振り分けます。ハッシュ方式では同じ宛先を同一ノードに固定します',
+			'meta.allSources' => 'すべてのソース',
 			'permission.camera' => 'カメラ',
 			'permission.screen' => '画面録画',
 			'permission.appQuery' => 'アプリケーションリストを取得',

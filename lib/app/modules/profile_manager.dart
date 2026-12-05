@@ -29,6 +29,7 @@ import 'package:libclash_vpn_service/state.dart';
 import 'package:path/path.dart' as path;
 import 'package:tuple/tuple.dart';
 import 'package:wmimo/app/utils/proxy_node_loader.dart';
+import 'package:wmimo/app/utils/profile_merger.dart';
 import 'package:wmimo/app/utils/subscription_converter.dart';
 
 const int kRemarkMaxLength = 32;
@@ -104,6 +105,8 @@ class ProfileSetting {
   Map<String, String> rules = {};
   Map<String, String> rulesForProxyGroups = {};
   bool appendApplePushRules = false;
+  List<String> mergedSourceIds = [];
+  String mergedRuleSourceId = "";
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -128,6 +131,9 @@ class ProfileSetting {
     'rules': rules,
     'rules_for_proxy_groups': rulesForProxyGroups,
     'append_apple_push_rules': appendApplePushRules,
+    if (mergedSourceIds.isNotEmpty) 'merged_source_ids': mergedSourceIds,
+    if (mergedRuleSourceId.isNotEmpty)
+      'merged_rule_source_id': mergedRuleSourceId,
   };
   void fromJson(Map<String, dynamic>? map) {
     if (map == null) {
@@ -187,9 +193,24 @@ class ProfileSetting {
       return key.isEmpty || value.isEmpty;
     });
     appendApplePushRules = map['append_apple_push_rules'] ?? false;
+    mergedSourceIds =
+        ConvertUtils.getListStringFromDynamic(
+          map['merged_source_ids'],
+          true,
+          [],
+        ) ??
+        [];
+    mergedRuleSourceId = map['merged_rule_source_id'] ?? '';
+  }
+
+  bool isMerged() {
+    return mergedSourceIds.isNotEmpty;
   }
 
   String getType() {
+    if (isMerged()) {
+      return "Merged";
+    }
     if (url.isNotEmpty) {
       return "URL";
     }
@@ -197,7 +218,7 @@ class ProfileSetting {
   }
 
   bool isRemote() {
-    return url.isNotEmpty;
+    return url.isNotEmpty && !isMerged();
   }
 
   String getShowName() {
@@ -316,6 +337,8 @@ class ProfileSetting {
       ps.rulesForProxyGroups[key] = value;
     });
     ps.appendApplePushRules = appendApplePushRules;
+    ps.mergedSourceIds = mergedSourceIds.toList();
+    ps.mergedRuleSourceId = mergedRuleSourceId;
     return ps;
   }
 }
@@ -542,6 +565,40 @@ class ProfileManager {
     String dir = await PathUtils.profilesDir();
     final filePath = path.join(dir, profile.id);
     try {
+      if (profile.isMerged()) {
+        for (final srcId in profile.mergedSourceIds) {
+          final src = getProfile(srcId);
+          if (src != null && !src.isMerged() && src.isRemote()) {
+            final srcFile = File(path.join(dir, src.id));
+            if (!await srcFile.exists()) {
+              await update(src.id);
+            }
+          }
+        }
+        bool needsRebuild = !await File(filePath).exists();
+        if (!needsRebuild) {
+          final mergedStat = await File(filePath).stat();
+          for (final srcId in profile.mergedSourceIds) {
+            final srcFile = File(path.join(dir, srcId));
+            if (await srcFile.exists()) {
+              final srcStat = await srcFile.stat();
+              if (srcStat.modified.isAfter(mergedStat.modified)) {
+                needsRebuild = true;
+                break;
+              }
+            }
+          }
+        }
+        if (needsRebuild) {
+          final mergeErr = await _rebuildMergedProfileFile(profile);
+          if (mergeErr != null) {
+            return mergeErr;
+          }
+          await save();
+        }
+        await ChainProxyManager.applyToProfile(filePath);
+        return await validFileContentFormat(filePath);
+      }
       if (!await File(filePath).exists()) {
         if (profile.isRemote()) {
           return await update(profile.id);
@@ -1047,6 +1104,9 @@ class ProfileManager {
       return null;
     }
     ProfileSetting profile = _config.profiles[index];
+    if (profile.isMerged()) {
+      return await _updateMergedProfileSources(profile);
+    }
     if (!profile.isRemote()) {
       return null;
     }
@@ -1289,6 +1349,14 @@ class ProfileManager {
 
   static Future<void> remove(String id) async {
     _config.profiles.removeWhere((p) => p.id == id);
+    for (final p in _config.profiles) {
+      if (p.mergedSourceIds.contains(id)) {
+        p.mergedSourceIds.remove(id);
+        if (p.mergedRuleSourceId == id) {
+          p.mergedRuleSourceId = "";
+        }
+      }
+    }
     for (var event in onEventRemove) {
       event(id);
     }
@@ -1421,5 +1489,203 @@ class ProfileManager {
       event(newId);
     }
     return ReturnResult(data: newId);
+  }
+
+  static Future<ReturnResultError?> _rebuildMergedProfileFile(
+    ProfileSetting profile,
+  ) async {
+    final profilesDir = await PathUtils.profilesDir();
+    final inputs = <MergeSourceInput>[];
+    for (final srcId in profile.mergedSourceIds) {
+      final src = getProfile(srcId);
+      if (src == null || src.isMerged()) {
+        continue;
+      }
+      final srcFile = File(path.join(profilesDir, src.id));
+      if (!await srcFile.exists()) {
+        continue;
+      }
+      final rawContent = await srcFile.readAsString();
+      if (rawContent.trim().isEmpty) {
+        continue;
+      }
+      inputs.add(
+        MergeSourceInput(
+          id: src.id,
+          name: src.getShowName(),
+          yamlContent: rawContent,
+        ),
+      );
+    }
+    if (inputs.length < 2) {
+      return ReturnResultError("Need at least 2 valid source profiles to merge");
+    }
+    try {
+      final merged = ProfileMerger.merge(
+        sources: inputs,
+        ruleSourceId: profile.mergedRuleSourceId,
+      );
+      final savePath = path.join(profilesDir, profile.id);
+      await File(savePath).writeAsString(merged.yamlContent, flush: true);
+      await ChainProxyManager.applyToProfile(savePath);
+      ProxyNodeLoader.clearCache(profile.id);
+      profile.update = DateTime.now();
+      profile.updateFailed = null;
+      return null;
+    } catch (err) {
+      return ReturnResultError("Merge failed: ${err.toString()}");
+    }
+  }
+
+  static Future<ReturnResultError?> _updateMergedProfileSources(
+    ProfileSetting profile,
+  ) async {
+    final id = profile.id;
+    if (updating.contains(id)) {
+      return null;
+    }
+    updating.add(id);
+    Future.delayed(const Duration(milliseconds: 10), () async {
+      for (var event in onEventUpdate) {
+        event(id, false);
+      }
+    });
+
+    ReturnResultError? childError;
+    try {
+      for (final srcId in profile.mergedSourceIds) {
+        if (srcId == id) continue;
+        final src = getProfile(srcId);
+        if (src == null || src.isMerged() || !src.isRemote()) continue;
+        if (updating.contains(srcId)) {
+          for (var i = 0; i < 60 && updating.contains(srcId); i++) {
+            await Future.delayed(const Duration(milliseconds: 500));
+          }
+          continue;
+        }
+        final err = await update(srcId);
+        if (err != null) {
+          childError = err;
+        }
+      }
+      final rebuildErr = await _rebuildMergedProfileFile(profile);
+      if (rebuildErr != null) {
+        profile.updateFailed = DateTime.now();
+        return rebuildErr;
+      }
+      await save();
+      return childError;
+    } finally {
+      updating.remove(id);
+      Future.delayed(const Duration(milliseconds: 10), () async {
+        for (var event in onEventUpdate) {
+          event(id, true);
+        }
+      });
+    }
+  }
+
+  static Future<ReturnResult<String>> addMergedProfile({
+    required String remark,
+    required List<String> sourceIds,
+    String ruleSourceId = "",
+  }) async {
+    final cleanIds = sourceIds.toSet().toList();
+    if (cleanIds.length < 2) {
+      return ReturnResult(
+        error: ReturnResultError("Need at least 2 source profiles"),
+      );
+    }
+
+    String cleanRemark = remark.trim();
+    if (cleanRemark.isEmpty) {
+      final names = cleanIds
+          .map((id) => getProfile(id)?.getShowName() ?? "")
+          .where((n) => n.isNotEmpty)
+          .take(3)
+          .toList();
+      cleanRemark = names.isNotEmpty ? names.join(" + ") : "Merged";
+    }
+    if (cleanRemark.length > kRemarkMaxLength) {
+      cleanRemark = cleanRemark.substring(0, kRemarkMaxLength);
+    }
+
+    final id = "merged_${DateTime.now().millisecondsSinceEpoch}.yaml";
+    final profilesDir = await PathUtils.profilesDir();
+    for (final srcId in cleanIds) {
+      final src = getProfile(srcId);
+      if (src != null && !src.isMerged() && src.isRemote()) {
+        final srcFile = File(path.join(profilesDir, src.id));
+        if (!await srcFile.exists()) {
+          await update(src.id);
+        }
+      }
+    }
+
+    final profile = ProfileSetting(
+      id: id,
+      remark: cleanRemark,
+      update: DateTime.now(),
+    )
+      ..mergedSourceIds = cleanIds
+      ..mergedRuleSourceId =
+          cleanIds.contains(ruleSourceId) ? ruleSourceId : "";
+
+    final err = await _rebuildMergedProfileFile(profile);
+    if (err != null) {
+      return ReturnResult(error: err);
+    }
+
+    _config.profiles.add(profile);
+    await save();
+    for (var event in onEventAdd) {
+      event(id);
+    }
+    setCurrent(id, force: true);
+    return ReturnResult(data: id);
+  }
+
+  static Future<ReturnResultError?> updateMergedProfile({
+    required String id,
+    required String remark,
+    required List<String> sourceIds,
+    String ruleSourceId = "",
+  }) async {
+    final profile = getProfile(id);
+    if (profile == null) {
+      return ReturnResultError("Profile not found");
+    }
+    final cleanIds = sourceIds.where((sid) => sid != id).toSet().toList();
+    if (cleanIds.length < 2) {
+      return ReturnResultError("Need at least 2 source profiles");
+    }
+
+    String cleanRemark = remark.trim();
+    if (cleanRemark.isEmpty) {
+      final names = cleanIds
+          .map((sid) => getProfile(sid)?.getShowName() ?? "")
+          .where((n) => n.isNotEmpty)
+          .take(3)
+          .toList();
+      cleanRemark = names.isNotEmpty ? names.join(" + ") : "Merged";
+    }
+    if (cleanRemark.length > kRemarkMaxLength) {
+      cleanRemark = cleanRemark.substring(0, kRemarkMaxLength);
+    }
+
+    profile.remark = cleanRemark;
+    profile.mergedSourceIds = cleanIds;
+    profile.mergedRuleSourceId =
+        cleanIds.contains(ruleSourceId) ? ruleSourceId : "";
+
+    final err = await _rebuildMergedProfileFile(profile);
+    if (err != null) {
+      return err;
+    }
+    await save();
+    for (var event in onEventUpdate) {
+      event(id, true);
+    }
+    return null;
   }
 }

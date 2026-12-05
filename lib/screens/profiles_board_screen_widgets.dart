@@ -16,6 +16,7 @@ import 'package:wmimo/app/utils/file_utils.dart';
 import 'package:wmimo/app/utils/platform_utils.dart';
 import 'package:wmimo/app/utils/proxy_node_loader.dart';
 import 'package:wmimo/i18n/strings.g.dart';
+import 'package:wmimo/screens/add_merged_profile_screen.dart';
 import 'package:wmimo/screens/dialog_utils.dart';
 import 'package:wmimo/screens/file_view_screen.dart';
 import 'package:wmimo/screens/profile_settings_edit_screen.dart';
@@ -260,15 +261,15 @@ class ProfilesBoardItem extends StatelessWidget {
       if (setting.expire.isNotEmpty) {
         trafficExpire = setting.getExpireTime(settings.languageTag);
       }
-      if (setting.update != null) {
-        final interval = DateTime.now().difference(setting.update!);
-        if (interval.inDays > 0) {
-          updateInterval = tcontext.meta.daysAgo(p: interval.inDays.toString());
-        } else if (interval.inHours > 0) {
-          updateInterval = tcontext.meta.hoursAgo(p: interval.inHours.toString());
-        } else {
-          updateInterval = tcontext.meta.lessThanOneHourAgo;
-        }
+    }
+    if ((setting.isRemote() || setting.isMerged()) && setting.update != null) {
+      final interval = DateTime.now().difference(setting.update!);
+      if (interval.inDays > 0) {
+        updateInterval = tcontext.meta.daysAgo(p: interval.inDays.toString());
+      } else if (interval.inHours > 0) {
+        updateInterval = tcontext.meta.hoursAgo(p: interval.inHours.toString());
+      } else {
+        updateInterval = tcontext.meta.lessThanOneHourAgo;
       }
     }
 
@@ -349,13 +350,19 @@ class ProfilesBoardItem extends StatelessWidget {
                                 ),
                               )
                             : Icon(
-                                setting.isRemote()
-                                    ? Icons.cloud_outlined
-                                    : Icons.description_outlined,
+                                setting.isMerged()
+                                    ? Icons.layers_rounded
+                                    : (setting.isRemote()
+                                        ? Icons.cloud_outlined
+                                        : Icons.description_outlined),
                                 size: 20,
                                 color: selected
                                     ? ThemeDefine.kColorBlue
-                                    : (isDark ? Colors.white70 : Colors.black54),
+                                    : (setting.isMerged()
+                                        ? Colors.teal
+                                        : (isDark
+                                            ? Colors.white70
+                                            : Colors.black54)),
                               ),
                       ),
                     ),
@@ -430,21 +437,29 @@ class ProfilesBoardItem extends StatelessWidget {
                                   vertical: 1.5,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: setting.isRemote()
-                                      ? ThemeDefine.kColorBlue.withValues(alpha: 0.12)
-                                      : Colors.purple.withValues(alpha: 0.12),
+                                  color: setting.isMerged()
+                                      ? Colors.teal.withValues(alpha: 0.14)
+                                      : (setting.isRemote()
+                                          ? ThemeDefine.kColorBlue
+                                              .withValues(alpha: 0.12)
+                                          : Colors.purple
+                                              .withValues(alpha: 0.12)),
                                   borderRadius: BorderRadius.circular(5),
                                 ),
                                 child: Text(
-                                  setting.isRemote()
-                                      ? tcontext.meta.remoteSubscription
-                                      : tcontext.meta.localProfile,
+                                  setting.isMerged()
+                                      ? "${tcontext.meta.mergeProfilesBadge} (${setting.mergedSourceIds.length})"
+                                      : (setting.isRemote()
+                                          ? tcontext.meta.remoteSubscription
+                                          : tcontext.meta.localProfile),
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w600,
-                                    color: setting.isRemote()
-                                        ? ThemeDefine.kColorBlue
-                                        : Colors.purple,
+                                    color: setting.isMerged()
+                                        ? Colors.teal
+                                        : (setting.isRemote()
+                                            ? ThemeDefine.kColorBlue
+                                            : Colors.purple),
                                   ),
                                 ),
                               ),
@@ -543,8 +558,8 @@ class ProfilesBoardItem extends StatelessWidget {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Update button (if remote)
-                        if (setting.isRemote())
+                        // Update button (if remote or merged)
+                        if (setting.isRemote() || setting.isMerged())
                           Tooltip(
                             message: tcontext.meta.update,
                             child: InkWell(
@@ -1166,13 +1181,27 @@ class _ProfilesBoardScreenWidget extends State<ProfilesBoardScreenWidget> {
         if (mounted) setState(() {});
       },
       onTapEdit: () async {
-        await Navigator.push(
-          context,
-          MaterialPageRoute(
-            settings: ProfilesSettingsEditScreen.routSettings(),
-            builder: (context) => ProfilesSettingsEditScreen(profile: setting),
-          ),
-        );
+        if (setting.isMerged()) {
+          final updated = await Navigator.push<bool>(
+            context,
+            MaterialPageRoute(
+              settings: AddMergedProfileScreen.routSettings(),
+              builder: (context) =>
+                  AddMergedProfileScreen(editingProfile: setting),
+            ),
+          );
+          if (updated == true) {
+            await _loadNodeCounts(forceId: setting.id);
+          }
+        } else {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              settings: ProfilesSettingsEditScreen.routSettings(),
+              builder: (context) => ProfilesSettingsEditScreen(profile: setting),
+            ),
+          );
+        }
         if (mounted) setState(() {});
       },
       onTapDelete: () async {
@@ -1196,7 +1225,7 @@ class _ProfilesBoardScreenWidget extends State<ProfilesBoardScreenWidget> {
             builder: (context) => FileViewScreen(
               title: setting.getShowName(),
               content: content,
-              onSave: setting.isRemote()
+              onSave: (setting.isRemote() || setting.isMerged())
                   ? null
                   : (BuildContext context, String content) async {
                       await File(path).writeAsString(content);

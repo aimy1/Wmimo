@@ -831,7 +831,22 @@
     "schemeDisconnectConfirm": "طلب خارجي يريد قطع الاتصال بالوكيل. هل تسمح؟",
     "schemeReconnectConfirm": "طلب خارجي يريد إعادة الاتصال بالوكيل. هل تسمح؟",
     "tvModeTips": "محسّن لتلفزيون أندرويد وجهاز التحكم: تنقل سلس بالأسهم، إدخال منبثق بزر التأكيد وإطار تركيز واضح",
-    "tapQrToEnlarge": "اضغط على رمز QR للتكبير"
+    "tapQrToEnlarge": "اضغط على رمز QR للتكبير",
+    "keepVpnOnTaskRemoved": "إبقاء الاتصال عند إزالة المهمة بالخلفية",
+    "keepVpnOnTaskRemovedTips": "يستمر اتصال VPN عند إزالة التطبيق من الأخيرة؛ أوقفه من زر القطع في شريط الإشعارات",
+    "tunMtuTips": "الموصى به 1280-1500 (الافتراضي 1500) وحتى 9000 للإطارات الضخمة؛ أعد توصيل TUN بعد التغيير",
+    "mergeProfiles": "دمج الاشتراكات",
+    "mergeProfilesDesc": "تجميع عقد عدة اشتراكات في ملف واحد مع تصفية حسب المصدر",
+    "mergeProfilesBadge": "مدمج",
+    "mergeSelectSources": "اختر الاشتراكات المصدرية (2 على الأقل)",
+    "mergeMinTwoError": "يرجى اختيار ملفين مصدريين على الأقل",
+    "mergeRuleSource": "مصدر قواعد التوجيه",
+    "mergeRuleDefault": "القواعد الافتراضية المدمجة",
+    "loadBalanceStrategy": "استراتيجية توزيع الحمل",
+    "loadBalanceRoundRobin": "تبديل دوري (round-robin)",
+    "loadBalanceConsistentHash": "تجزئة متسقة (consistent-hashing)",
+    "loadBalanceRoundRobinTip": "توزيع الطلبات بالتناوب بين العقد المتاحة بدلا من تثبيت الوجهة على عقدة واحدة",
+    "allSources": "جميع المصادر"
   },
   "permission": {
     "camera": "الكاميرا",
